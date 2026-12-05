@@ -12,7 +12,7 @@
     <li><a href="#contacto">Contacto</a></li>
   </ul>
   <a href="#contacto" class="nav-cta">Trabajemos juntos</a>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO -->
@@ -181,9 +181,16 @@
 <!-- SERVICES -->
 <section class="services-sec sistema-sec" id="servicios" aria-labelledby="servicios-titulo">
   <div class="sec-inner">
-    <div class="sec-tag">Cómo funciona</div>
+    <div class="sec-tag">Cómo funciona · Método Maestro</div>
     <h2 id="servicios-titulo">De tu obra a una <span class="accent">reunión agendada</span></h2>
-    <p class="sec-sub">No vendemos videos sueltos ni campañas aisladas. El sistema acompaña a cada interesado desde que ve tu obra hasta que llega a tu agenda.</p>
+    <p class="sec-sub">No vendemos videos sueltos ni campañas aisladas. El Método Maestro acompaña a cada interesado en tres etapas, desde que ve tu obra hasta que llega a tu agenda.</p>
+
+    <ol class="metodo-etapas" aria-label="Las tres etapas del Método Maestro">
+      <li><span class="me-n">Etapa 1 · Atención</span><h3>Te descubren</h3><p>Videos de tus obras llegan a gente de tu zona que de verdad puede contratarte.</p></li>
+      <li><span class="me-n">Etapa 2 · Confianza</span><h3>Te prefieren</h3><p>Muestran cómo trabajas: el antes y después, las terminaciones y los clientes contentos.</p></li>
+      <li><span class="me-n">Etapa 3 · Decisión</span><h3>Te escriben</h3><p>Una oferta clara que lleva a tu WhatsApp o a un formulario, con un proyecto real detrás.</p></li>
+    </ol>
+    <p class="metodo-ciclo"><strong>Cada mes</strong> producimos contenido nuevo, probamos anuncios y ajustamos con lo que trajo consultas. Sin permanencia, y todo a la vista en <a href="/selder/">Selder, tu app</a>.</p>
 
     <ol class="sistema-pasos">
       <li class="sis-paso">
@@ -317,9 +324,7 @@
             <input type="email" name="email" required placeholder="nombre@empresa.cl" autocomplete="email" /></label>
           <label class="diag-campo"><span>Comuna o zona donde trabajas</span>
             <input type="text" name="zona" required placeholder="Ej: Rancagua y alrededores" /></label>
-        </div>
-        <div class="diag-fila">
-          <label class="diag-campo"><span>Qué tipo de obra haces</span>
+          <label class="diag-campo diag-ancho"><span>Qué tipo de obra haces</span>
             <select name="obra">
               <option value="">Elige una</option>
               <option>Casas y ampliaciones</option>
@@ -329,8 +334,6 @@
               <option>Paisajismo y exteriores</option>
               <option>Otro</option>
             </select></label>
-          <label class="diag-campo"><span>Teléfono <em>(opcional)</em></span>
-            <input type="tel" name="telefono" placeholder="+56 9 ..." autocomplete="tel" /></label>
         </div>
         <button type="submit" class="btn btn-grad">Mándame los números</button>
         <p class="diag-legal">Te escribimos solo por esto. No compartimos tu correo con nadie.</p>
@@ -338,6 +341,7 @@
       <div class="diag-aviso" id="diagAviso" role="status" hidden></div>
     </div>
 
+    <a class="btn btn-grad calendly-movil" href="https://calendly.com/sebastian-vrique/reunion-manyobra-marketing-1-1?utm_source=web&amp;utm_content=contacto-movil" target="_blank" rel="noopener">Elegir día y hora para la reunión →</a>
     <div class="calendly-wrap">
       <div class="calendly-inline-widget" data-url="https://calendly.com/sebastian-vrique/reunion-manyobra-marketing-1-1?hide_gdpr_banner=1&amp;background_color=111111&amp;text_color=ffffff&amp;primary_color=ffffff" style="min-width:320px;height:700px;"></div>
       <noscript>
