@@ -13,10 +13,14 @@ if (ham && navLinks) {
   document.addEventListener('click', e => { if (navLinks.classList.contains('open') && !e.target.closest('#navbar')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); ham.focus(); } });
 }
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').style.borderBottomColor =
-    window.scrollY > 20 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.08)';
-});
+// Barra superior: transparente sobre la portada, con fondo al bajar.
+(function () {
+  var nav = document.getElementById('navbar');
+  if (!nav) return;
+  function marcar() { nav.classList.toggle('scrolled', window.scrollY > 20); }
+  marcar();
+  window.addEventListener('scroll', marcar, { passive: true });
+})();
 
 // Testimonial tabs
 function switchTab(panel, btn) {
@@ -68,21 +72,24 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
 // Form
 
 
-// Reveal on scroll (las clases se agregan por JS: sin JS nada queda oculto)
+// Aparición al hacer scroll. La clase .js se pone aquí: sin JS nada queda oculto.
+// Respaldo por tiempo: si el observador no dispara, todo se muestra igual.
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-  const grids = document.querySelectorAll('.svc-grid, .process-grid, .why-grid, .video-grid, .lp-grid, .stats-grid, .faq-list');
-  grids.forEach(g => Array.from(g.children).forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
-  }));
-  document.querySelectorAll('.sec-inner > .sec-tag, .sec-inner > h2, .sec-inner > .sec-sub, .lp-banner, .planes-more, .founder-card, .contact-form')
-    .forEach(el => el.classList.add('reveal'));
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-  }), { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  var els = document.querySelectorAll('.rv');
+  if (!els.length) return;
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.rv.stagger').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 6)); });
+  });
+  function mostrar(el) { el.classList.add('in'); }
+  if (!('IntersectionObserver' in window)) { els.forEach(mostrar); return; }
+  var disparo = false;
+  var io = new IntersectionObserver(function (es) {
+    disparo = true;
+    es.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { if (!disparo) els.forEach(mostrar); }, 4000);
 })();
 
 // Video del hero: solo se descarga en pantallas grandes y sin movimiento reducido.
