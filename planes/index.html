@@ -1470,8 +1470,8 @@
   </div>
   <div class="wrap">
     <div class="datos-clave">
-      <div><b data-count="90" data-suf=" días">90 días</b><span>de sistema completo, paso a paso</span></div>
-      <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>probados en 90 días</span></div>
+      <div><b>Mes a mes</b><span>ajustamos el sistema cada mes, sin permanencia</span></div>
+      <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>probados en Meta y Google</span></div>
       <div><b data-count="7" data-suf=" días">7 días</b><span>para tener tus anuncios funcionando</span></div>
       <div class="dato-selder"><b><img src="/selder/logo-selder.png" alt="Selder" width="540" height="120" /></b><span>tu app con todo a la vista</span></div>
     </div>
@@ -1516,7 +1516,7 @@
     <div class="head rv">
       <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>02 · El Método Maestro</div>
       <h2>De desconocido a cliente, <span class="dim">en tres etapas.</span></h2>
-      <p class="lead">En los 90 días producimos <b>hasta 12 videos, 4 para cada etapa</b>, y 12 piezas gráficas. Con ellos armamos <b>10, 20 o 30 anuncios</b>, según tu plan, en Instagram, Facebook y Google para la gente de tu zona.</p>
+      <p class="lead">Cada mes producimos <b>videos y piezas gráficas para las tres etapas</b>, hasta 4 + 4 según tu plan. Con ellos armamos <b>10, 20 o 30 anuncios</b>, según tu plan, en Instagram, Facebook y Google para la gente de tu zona.</p>
 
     </div>
 
@@ -1779,7 +1779,7 @@
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>05 · Cómo partimos</div>
-      <h2>Tus primeros 90 días, <span class="dim">en tres pasos.</span></h2>
+      <h2>Tu primer mes, <span class="dim">en tres pasos.</span></h2>
     </div>
     <ol class="linea-tiempo tres rv">
       <li>
@@ -1804,13 +1804,13 @@
         </ol>
       </li>
       <li>
-        <span class="label">Días 7 a 90</span>
+        <span class="label">Desde el día 7, cada mes</span>
         <h3>Ajustamos y crecemos</h3>
         <ol class="pasos-lt">
           <li><span class="cuando">Cada semana</span><b>Anuncios nuevos</b><span class="txt">Probamos ganchos y textos nuevos, apagamos lo que no trae consultas y le damos más a lo que sí.</span></li>
           <li><span class="cuando">Cada mes</span><b>Contenido nuevo</b><span class="txt">Te mandamos los guiones del mes, grabas y nosotros editamos y publicamos.</span></li>
-          <li><span class="cuando">Días 30 y 60</span><b>Reporte y ajuste</b><span class="txt">Revisamos juntos las consultas, el costo por contacto y las obras cerradas, y decidimos qué cambiar.</span></li>
-          <li><span class="cuando">Día 90</span><b>Reporte final</b><span class="txt">Vemos los resultados de los 90 días y planificamos los próximos tres meses.</span></li>
+          <li><span class="cuando">Fin de mes</span><b>Reporte y ajuste</b><span class="txt">Revisamos juntos las consultas, el costo por contacto y las obras cerradas, y decidimos qué cambiar.</span></li>
+          <li><span class="cuando">Cada mes</span><b>Tú decides</b><span class="txt">Con los resultados a la vista, sigues, cambias de plan o terminas avisando con 15 días.</span></li>
         </ol>
       </li>
     </ol>
@@ -2039,8 +2039,8 @@
     </div>
     <div class="faq rv">
       <details>
-        <summary>Si es mes a mes, ¿por qué hablan de 90 días?</summary>
-        <p>Porque es lo que tarda un sistema así en mostrar su potencial: las campañas aprenden en 7 a 14 días, el primer mes se ajusta y los meses 2 y 3 son para escalar. Te lo recomendamos, pero no te obligamos: pagas mes a mes.</p>
+        <summary>¿Cuándo empiezo a ver resultados?</summary>
+        <p>Los anuncios salen el día 7 y las campañas aprenden en 7 a 14 días. El primer mes es para ajustar y desde ahí se escala lo que trae consultas. Cada mes ves en Selder qué funcionó y decides si sigues.</p>
       </details>
       <details>
         <summary>¿Cómo se paga?</summary>
@@ -2123,7 +2123,7 @@
             </table>
             <div class="cz-totales">
               <div><span>Cada mes</span><b id="cz-t-mes">$390.000</b><small>Plan + pauta del mes</small></div>
-              <div><span>Primeros 90 días</span><b id="cz-t-90">$1.170.000</b><small>Lo que recomendamos para ver resultados</small></div>
+              <div><span>Pagas a Manyobra</span><b id="cz-t-90">$240.000</b><small>La pauta va directo a Meta y Google</small></div>
             </div>
             <div class="cz-incluye"><span class="cz-inc-tit" id="cz-inc-tit">Qué incluye el plan</span><div id="cz-inc"></div></div>
             <p class="cz-letra">Valores en pesos chilenos. La pauta no incluye impuestos que apliquen Meta o Google. Cotización válida por 30 días.</p>
@@ -2183,7 +2183,7 @@
       $('cz-v-plan').textContent = peso(precio) + ' / mes';
       $('cz-v-pauta').textContent = peso(pauta) + ' / mes';
       $('cz-t-mes').textContent = peso(mes);
-      $('cz-t-90').textContent = peso(mes * 3);
+      $('cz-t-90').textContent = peso(precio);
       $('cz-conv').textContent = 'entre ' + Math.round(pauta / 2055) + ' y ' + Math.round(pauta / 750) + ' conversaciones al mes';
       cz.querySelectorAll('.cz-rapidos button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === pauta); });
       var msg = 'Hola Sebastián, revisé la propuesta' + (para ? ' para ' + para : '') + '. Quiero partir con:\n' +
