@@ -9,11 +9,11 @@ function manyobra_enqueue() {
     );
     wp_enqueue_style('manyobra-main',
         get_template_directory_uri() . '/assets/main.css',
-        ['google-fonts'], '3.6'
+        ['google-fonts'], '3.7'
     );
     wp_enqueue_script('manyobra-main',
         get_template_directory_uri() . '/assets/main.js',
-        [], '3.1', true
+        [], '3.2', true
     );
 }
 add_action('wp_enqueue_scripts', 'manyobra_enqueue');

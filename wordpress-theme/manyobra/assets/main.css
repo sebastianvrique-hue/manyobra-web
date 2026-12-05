@@ -1373,3 +1373,34 @@ a:focus-visible, button:focus-visible { outline-color:#f6f6f2; }
 #propuesta .svc-num { color:#8c7a45; }
 .clientes-lista .client-logo img { background:#f4f4f2; }
 .cupos-home { background:#ebebe8; border-color:#d4d4d0; }
+
+/* ── Mejoras de experiencia en celular (2026-12) ─────────────────────────── */
+/* Botón del menú: ahora es un <button> real; se le quita el estilo de botón. */
+.hamburger { background:none; border:0; padding:11px 8px; margin:-11px -8px; color:inherit; font:inherit; }
+.hamburger:focus-visible, .nav-links a:focus-visible, .svc-link:focus-visible { outline:2px solid #d6c48f; outline-offset:3px; border-radius:4px; }
+.hamburger[aria-expanded="true"] span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+.hamburger span { transition:transform .2s, opacity .2s; }
+@media (max-width: 900px) {
+  /* Enlaces del menú desplegable con área de toque cómoda (antes ~18 px). */
+  .nav-links.open { gap:0; }
+  .nav-links.open a { display:flex; align-items:center; min-height:48px; }
+}
+.svc-link { display:inline-block; padding:.55rem 0; }
+
+@media (max-width: 760px) {
+  /* Portafolio: carrusel horizontal en vez de 8 videos apilados (~7 pantallas). */
+  .reel-grid { display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:72%; gap:14px; max-width:none; margin-inline:-6vw; padding:0 6vw 10px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:6vw; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .reel-grid::-webkit-scrollbar { display:none; }
+  .reel-grid .video-card { scroll-snap-align:start; }
+  .reel-grid .video-card:nth-child(even) { margin-top:0; }
+  .reel-sec .sec-sub::after { content:'Desliza para ver más →'; display:block; margin-top:12px; font-size:13px; font-weight:600; color:#0f0f0f; }
+
+  /* WhatsApp dentro de la barra fija, alineado con "Agendar reunión", en vez
+     de flotar encima del contenido. */
+  .wa-float { bottom:calc(.7rem + env(safe-area-inset-bottom)); right:1rem; width:48px; height:48px; z-index:96; box-shadow:0 2px 10px rgba(37,211,102,.35); }
+  .wa-float .wa-tip { display:none; }
+  .cta-movil { padding-bottom:calc(.7rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .hamburger span { transition:none; } }

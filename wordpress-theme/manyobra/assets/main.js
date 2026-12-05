@@ -1,7 +1,18 @@
 // Nav
 const ham = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
-if (ham) ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+// El menú del celular se cierra al elegir una sección, al tocar fuera o con Escape.
+function setMenu(abierto) {
+  navLinks.classList.toggle('open', abierto);
+  ham.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  ham.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+}
+if (ham && navLinks) {
+  ham.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (navLinks.classList.contains('open') && !e.target.closest('#navbar')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); ham.focus(); } });
+}
 window.addEventListener('scroll', () => {
   document.getElementById('navbar').style.borderBottomColor =
     window.scrollY > 20 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.08)';
