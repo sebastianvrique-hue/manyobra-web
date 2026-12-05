@@ -141,6 +141,18 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
     });
   }, true);
 
+  // Botones que abren Calendly en otra pestaña (barra del celular, botón del
+  // contacto): ahí la reserva no avisa a esta página, así que al menos se
+  // mide la intención. La reserva hecha en el calendario incrustado sí
+  // dispara Schedule más arriba.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="calendly.com"]');
+    if (!a) return;
+    var origen = a.closest('.cta-movil') ? 'barra_movil' : a.classList.contains('calendly-movil') ? 'contacto_movil' : 'otro';
+    if (window.gtag) gtag('event', 'agendar_click', { origen: origen });
+    if (window.fbq) fbq('trackCustom', 'AgendarClick', { origen: origen });
+  }, true);
+
   // Quien llega a comparar planes es intención alta: habilita el público de
   // "miró planes y no agendó".
   if (/\/planes\/?$/.test(location.pathname)) {

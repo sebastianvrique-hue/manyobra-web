@@ -13,7 +13,7 @@ function manyobra_enqueue() {
     );
     wp_enqueue_script('manyobra-main',
         get_template_directory_uri() . '/assets/main.js',
-        [], '3.2', true
+        [], '3.3', true
     );
 }
 add_action('wp_enqueue_scripts', 'manyobra_enqueue');
