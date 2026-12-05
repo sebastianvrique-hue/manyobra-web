@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Meta Pixel. main.js dispara ViewContent en esta ruta para construir el
-       publico de "miro los planes y no agendo", que es el mas valioso del
-       sitio. Sin el Pixel aqui ese codigo corria sin crear nada. -->
+  <!-- Meta Pixel. Los eventos de esta página (ViewContent, Contact y los
+       propios: VerPlanes, AbrirCotizador...) se disparan al final del <body>. -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -23,6 +22,23 @@
 
   <meta name="robots" content="noindex, nofollow" />
   <title>Propuesta Manyobra</title>
+  <!-- Vista previa al compartir el link (WhatsApp, Facebook, correo). Las
+       redes leen el HTML sin JavaScript, por eso el título no lleva el
+       nombre de ?para=; ese se ve al abrir la página. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Manyobra" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:url" content="https://manyobra.cl/planes/" />
+  <meta property="og:title" content="Propuesta Manyobra · Método Maestro" />
+  <meta property="og:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta property="og:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Propuesta comercial Manyobra: Método Maestro, mes a mes y sin permanencia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Propuesta Manyobra · Método Maestro" />
+  <meta name="twitter:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta name="twitter:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
   <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro, mes a mes y sin permanencia, con contenido, Meta Ads, Google Ads, página web, agente IA en WhatsApp y Selder, nuestra app." />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -2574,6 +2590,69 @@
     var p = document.createElement('p'); p.className = 'desliza-hint'; p.setAttribute('aria-hidden', 'true');
     p.textContent = 'Desliza para ver más →'; c.parentNode.insertBefore(p, c);
   });
+
+  // ── Medición: qué hace la gente en la propuesta ──
+  // Meta (Pixel) y Google Analytics 4. Nunca se manda el nombre de ?para=:
+  // es el nombre de la empresa del prospecto y no tiene por qué salir de aquí.
+  (function () {
+    function ga(nombre, datos) { if (window.gtag) gtag('event', nombre, datos || {}); }
+    function meta(nombre, datos, propio) { if (window.fbq) fbq(propio ? 'trackCustom' : 'track', nombre, datos || {}); }
+    var planDe = function (el) {
+      var card = el && el.closest && el.closest('.plan');
+      var h = card && card.querySelector('h3');
+      return h ? h.firstChild.textContent.trim() : '';
+    };
+    var origenDe = function (el) {
+      if (el.closest('.hero')) return 'portada';
+      if (el.closest('.topbar')) return 'barra_superior';
+      if (el.closest('.barra-accion')) return 'barra_movil';
+      if (el.closest('.cz-modal')) return 'cotizador';
+      if (el.closest('.plan')) return 'tarjeta_plan';
+      if (el.closest('.cierre')) return 'cierre';
+      return 'otro';
+    };
+
+    // Abrir la propuesta: público "vio la propuesta y no escribió".
+    meta('ViewContent', { content_category: 'Propuesta', content_name: 'Método Maestro' });
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      if (/wa\.me\//.test(href)) {
+        var plan = el.id === 'cz-wa' ? ((document.querySelector('input[name=cz-plan]:checked') || {}).value || '') : planDe(el);
+        var datos = { content_name: plan || 'General', content_category: el.id === 'cz-wa' ? 'Cotización' : 'Propuesta' };
+        meta('Contact', datos);
+        ga('whatsapp_click', { plan: plan || 'general', origen: origenDe(el) });
+        return;
+      }
+      if (href === '#planes') { ga('ver_planes', { origen: origenDe(el) }); meta('VerPlanes', { origen: origenDe(el) }, true); return; }
+      if (el.matches('.plan-tabs button')) { var n = el.firstChild.textContent; ga('ver_plan', { plan: n }); meta('VerPlan', { plan: n }, true); return; }
+      if (el.hasAttribute('data-cotizar')) { var pc = el.getAttribute('data-cotizar') || 'sin_elegir'; ga('abrir_cotizador', { plan: pc, origen: origenDe(el) }); meta('AbrirCotizador', { plan: pc }, true); return; }
+      if (el.hasAttribute('data-pdf-cot')) { ga('descargar_cotizacion'); meta('DescargarCotizacion', {}, true); return; }
+      if (el.hasAttribute('data-pdf')) { ga('descargar_propuesta'); return; }
+      if (el.classList.contains('pp-link')) { ga('ver_resultados', { origen: 'bajo_planes' }); }
+    }, true);
+
+    // Llegar a ver los precios es intención alta (una vez por visita).
+    var planes = document.getElementById('planes');
+    if (planes && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        ga('llego_a_planes'); meta('LlegoAPlanes', {}, true);
+      }, { threshold: 0.15 });
+      io.observe(planes);
+    }
+
+    // Ver un video (testimonio) es señal de interés real.
+    document.addEventListener('play', function (e) {
+      var v = e.target;
+      if (v.tagName !== 'VIDEO' || v.dataset.medido) return;
+      v.dataset.medido = '1';
+      ga('ver_testimonio'); meta('VerTestimonio', {}, true);
+    }, true);
+  })();
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
