@@ -15,7 +15,7 @@
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#portafolio">Portafolio</a></li>
-      <li><a href="#servicios">Cómo funciona</a></li>
+      <li><a href="#servicios">Método Maestro</a></li>
       <li><a href="#faq">Preguntas</a></li>
     </ul>
     <a href="#contacto" class="btn btn-main nav-cta">Agendar diagnóstico</a>
@@ -36,7 +36,7 @@
     <p class="lead">Convertimos el registro de tus obras en campañas que llegan a quien puede contratarte. A tu WhatsApp llega gente con un proyecto real, no curiosos.</p>
     <div class="hero-cta">
       <a href="#contacto" class="btn btn-main">Agenda tu diagnóstico gratis <svg aria-hidden="true"><use href="#flecha"/></svg></a>
-      <a href="#servicios" class="btn btn-line">Ver cómo funciona</a>
+      <a href="#servicios" class="btn btn-line">Conoce el Método Maestro</a>
     </div>
   </div>
   <div class="wrap">
@@ -187,56 +187,28 @@
   </div>
 </section>
 
-<!-- 03 COMO FUNCIONA -->
-<section class="sec" id="servicios" aria-labelledby="servicios-titulo">
+<!-- 03 METODO MAESTRO (a grandes rasgos: el detalle vive en /planes/) -->
+<section class="sec metodo" id="servicios" aria-labelledby="servicios-titulo">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg>03 · Cómo funciona</div>
-      <h2 id="servicios-titulo">Método Maestro: <span class="dim">de tu obra a una reunión agendada.</span></h2>
-      <p class="lead">No vendemos videos sueltos ni campañas aisladas. Como en una obra bien hecha, cada etapa tiene su orden.</p>
+      <div class="eyebrow"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg>03 · Cómo trabajamos</div>
+      <h2 id="servicios-titulo">Método <span class="oro">Maestro</span>.</h2>
+      <p class="lead">Convierte tu trabajo en clientes. Como en una obra bien hecha, cada etapa tiene su orden.</p>
     </div>
-
     <ol class="etapas rv stagger" aria-label="Las tres etapas del Método Maestro">
-      <li><span class="label">Etapa 1 · Atención</span><h3>Te descubren</h3><p>Videos de tus obras llegan a gente de tu zona que de verdad puede contratarte.</p></li>
-      <li><span class="label">Etapa 2 · Confianza</span><h3>Te prefieren</h3><p>Muestran cómo trabajas: el antes y después, las terminaciones y los clientes contentos.</p></li>
-      <li class="final"><span class="label">Etapa 3 · Decisión</span><h3>Te escriben</h3><p>Una oferta clara que lleva a tu WhatsApp o a un formulario, con un proyecto real detrás.</p></li>
+      <li><span class="label">Etapa 1</span><h3>Te descubren</h3></li>
+      <li><span class="label">Etapa 2</span><h3>Te prefieren</h3></li>
+      <li class="final"><span class="label">Etapa 3</span><h3>Te escriben</h3></li>
     </ol>
-
+    <div class="metodo-cta rv"><a href="#contacto" class="btn btn-main">Agenda tu diagnóstico gratis <svg aria-hidden="true"><use href="#flecha"/></svg></a><span>Te lo explicamos en la reunión.</span></div>
   </div>
 </section>
 
-    <p class="ciclo rv"><b>Cada mes</b> producimos contenido nuevo, probamos anuncios y ajustamos con lo que trajo consultas. Sin permanencia, y todo a la vista en <a href="/selder/">Selder, tu app</a>. <a href="/agente-ia/">Conoce el Agente IA <svg aria-hidden="true"><use href="#flecha"/></svg></a></p>
-  </div>
-</section>
-
-<!-- 04 TESTIMONIO -->
-<section class="sec" id="testimonios" aria-labelledby="testi-titulo">
-  <div class="wrap testi">
-    <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg>04 · Testimonio</div>
-      <h2 id="testi-titulo">No te pedimos que nos creas. <span class="dim">Escúchalo de un cliente.</span></h2>
-      <blockquote class="cita">
-        <p>Pedro Campos hace carpintería y obras menores en Temuco. Trabaja con nosotros y cuenta, en sus palabras, cómo le ha ido desde que sus obras salen en campaña.</p>
-        <footer><img src="/assets/marcas/pedro-campos.png" alt="" loading="lazy" /><span><b>Pedro Campos</b>Obras Menores · Temuco</span></footer>
-      </blockquote>
-    </div>
-    <div class="video-card testi-video rv">
-      <div class="video-wrap">
-        <video src="/testimonios/reels/testimonio-pedro.mp4" data-poster="/testimonios/reels/testimonio-pedro.jpg" preload="none" playsinline></video>
-        <button type="button" class="video-play" onclick="playVideo(this)" aria-label="Reproducir testimonio de Pedro Campos">
-          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        </button>
-      </div>
-      <div class="video-info"><div class="client-name">Pedro Campos</div><div class="client-biz">Obras Menores · Temuco</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 PREGUNTAS -->
+<!-- 04 PREGUNTAS -->
 <section class="sec" id="faq" aria-labelledby="faq-titulo">
   <div class="wrap faq-wrap">
     <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg>05 · Antes de agendar</div>
+      <div class="eyebrow"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg>04 · Antes de agendar</div>
       <h2 id="faq-titulo">Lo que más nos preguntan.</h2>
     </div>
     <div class="faq rv">
@@ -325,7 +297,7 @@
       </div>
       <ul class="pie-links">
           <li><a href="#portafolio">Portafolio</a></li>
-        <li><a href="#servicios">Cómo funciona</a></li>
+        <li><a href="#servicios">Método Maestro</a></li>
         <li><a href="/agente-ia/">Agente IA</a></li>
         <li><a href="/selder/">Selder</a></li>
         <li><a href="#contacto">Agendar reunión</a></li>
