@@ -1404,3 +1404,34 @@ a:focus-visible, button:focus-visible { outline-color:#f6f6f2; }
   .cta-movil { padding-bottom:calc(.7rem + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .hamburger span { transition:none; } }
+
+/* ── Método Maestro a grandes rasgos (sección "Cómo funciona") ──────────── */
+.metodo-etapas { list-style:none; margin:2.2rem 0 1.4rem; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border:1px solid #2e2e2e; border-radius:6px; overflow:hidden; counter-reset:none; }
+.metodo-etapas li { padding:26px 24px; border-left:1px solid #2e2e2e; position:relative; }
+.metodo-etapas li:first-child { border-left:0; }
+.metodo-etapas li:not(:last-child)::after { content:'→'; position:absolute; right:-9px; top:26px; z-index:1; background:#0a0a0a; color:#d6c48f; font-size:15px; line-height:1; padding:2px 0; }
+.metodo-etapas .me-n { display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#d6c48f; margin-bottom:10px; }
+.metodo-etapas h3 { font-size:22px; margin:0 0 8px; color:#fff; }
+.metodo-etapas p { font-size:15px; line-height:1.55; color:#b8b8b0; margin:0; }
+.metodo-ciclo { margin:0 0 2.4rem; font-size:15px; line-height:1.6; color:#b8b8b0; max-width:720px; }
+.metodo-ciclo strong { color:#fff; }
+.metodo-ciclo a { color:#d6c48f; text-underline-offset:3px; }
+@media (max-width:760px) {
+  .metodo-etapas { grid-template-columns:1fr; }
+  .metodo-etapas li { border-left:0; border-top:1px solid #2e2e2e; padding:18px 18px; }
+  .metodo-etapas li:first-child { border-top:0; }
+  .metodo-etapas li:not(:last-child)::after { display:none; }
+  .metodo-etapas h3 { font-size:19px; }
+}
+
+/* ── Contacto más corto en celular ─────────────────────────────────────── */
+.diag-fila .diag-ancho { grid-column:1 / -1; }
+.calendly-movil { display:none; }
+@media (max-width:760px) {
+  .diag-fila { grid-template-columns:1fr; }
+  .diag-box { padding:1.4rem 1.1rem; }
+  /* El calendario incrustado mide 700 px y en celular es incómodo: se
+     reemplaza por un botón que abre Calendly a pantalla completa. */
+  .calendly-wrap { display:none; }
+  .calendly-movil { display:flex; justify-content:center; text-align:center; width:100%; max-width:640px; margin:0 auto 1.2rem; min-height:48px; }
+}
