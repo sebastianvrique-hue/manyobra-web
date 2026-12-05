@@ -4,16 +4,18 @@ add_theme_support('post-thumbnails');
 
 function manyobra_enqueue() {
     wp_enqueue_style('google-fonts',
-        'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400..900&display=swap',
+        'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
         [], null
     );
+    // Desde 2026-12 la portada usa inicio.css (mismo diseño que la propuesta).
+    // main.css queda en el repo solo como respaldo para volver atrás.
     wp_enqueue_style('manyobra-main',
-        get_template_directory_uri() . '/assets/main.css',
-        ['google-fonts'], '3.8'
+        get_template_directory_uri() . '/assets/inicio.css',
+        ['google-fonts'], '4.0'
     );
     wp_enqueue_script('manyobra-main',
         get_template_directory_uri() . '/assets/main.js',
-        [], '3.3', true
+        [], '4.0', true
     );
 }
 add_action('wp_enqueue_scripts', 'manyobra_enqueue');
