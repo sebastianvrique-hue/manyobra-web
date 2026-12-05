@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Meta Pixel. main.js dispara ViewContent en esta ruta para construir el
-       publico de "miro los planes y no agendo", que es el mas valioso del
-       sitio. Sin el Pixel aqui ese codigo corria sin crear nada. -->
+  <!-- Meta Pixel. Los eventos de esta página (ViewContent, Contact y los
+       propios: VerPlanes, AbrirCotizador...) se disparan al final del <body>. -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -23,7 +22,24 @@
 
   <meta name="robots" content="noindex, nofollow" />
   <title>Propuesta Manyobra</title>
-  <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro de 90 días, con contenido, Meta Ads, Google Ads, página web, agente IA en WhatsApp y Selder, nuestra app." />
+  <!-- Vista previa al compartir el link (WhatsApp, Facebook, correo). Las
+       redes leen el HTML sin JavaScript, por eso el título no lleva el
+       nombre de ?para=; ese se ve al abrir la página. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Manyobra" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:url" content="https://manyobra.cl/planes/" />
+  <meta property="og:title" content="Propuesta Manyobra · Método Maestro" />
+  <meta property="og:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta property="og:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Propuesta comercial Manyobra: Método Maestro, mes a mes y sin permanencia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Propuesta Manyobra · Método Maestro" />
+  <meta name="twitter:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta name="twitter:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
+  <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro, mes a mes y sin permanencia, con contenido, Meta Ads, Google Ads, página web, agente IA en WhatsApp y Selder, nuestra app." />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -1381,6 +1397,71 @@
     .pa-nota { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); font-size: .84rem; color: var(--muted); }
     .valor-pauta { font-style: normal; font-size: .76rem; color: var(--gold); margin-top: 2px; }
     @media (max-width: 820px) { .pa-partes { grid-template-columns: 1fr; gap: 10px; } .pa-mas { text-align: center; line-height: 1; } }
+
+    /* ── Mejoras de experiencia (2026-12) ──────────────────────────────────
+       Accesos directos a los planes, selector de plan en celular, barra de
+       acción fija en celular y áreas de toque de al menos 44 px. */
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 28px; }
+    .hero-cta small { color: var(--muted); font-size: .9rem; }
+    .btn-ver-planes { display: none; }
+    @media (min-width: 821px) { .btn-ver-planes { display: inline-flex; } }
+    .cz-link { min-height: 44px; display: flex; align-items: center; justify-content: center; margin-top: 4px; border-radius: 100px; }
+    .cz-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .cz-link:focus-visible, .plan-tabs button:focus-visible, .barra-accion a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    details.guion summary { min-height: 44px; display: flex; align-items: center; }
+    .plan-tabs { display: none; }
+    @media (max-width: 760px) {
+      .plan-tabs { position: sticky; top: 8px; z-index: 6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 0 0 22px; border: 1px solid var(--line-2); border-radius: 100px; background: rgba(12,12,12,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .plan-tabs button { all: unset; cursor: pointer; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 100px; font-size: .8rem; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.15; }
+      .plan-tabs button small { font-size: .7rem; font-weight: 600; color: var(--faint); }
+      .plan-tabs button[aria-selected="true"] { background: var(--bone); color: var(--ink); }
+      .plan-tabs button[aria-selected="true"] small { color: #555; }
+      .js .planes.con-tabs > .plan:not(.activo) { display: none; }
+      .planes.con-tabs { row-gap: 0; }
+    }
+    .barra-accion { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: 1px solid var(--line-2); border-radius: 100px; background: rgba(12,12,12,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 40px rgba(0,0,0,.45); transform: translateY(140%); transition: transform .3s ease; }
+    .barra-accion.ver { transform: none; }
+    .barra-accion p { flex: 1; min-width: 0; margin: 0; font-size: .8rem; line-height: 1.3; color: var(--muted); }
+    .barra-accion p b { display: block; color: var(--bone); font-size: .92rem; }
+    .barra-accion .btn { padding: .7rem 1.1rem; font-size: .88rem; min-height: 44px; }
+    .barra-accion .wa-ico { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+    .barra-accion .wa-ico svg { width: 20px; height: 20px; }
+    @media (min-width: 761px) { .barra-accion { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .barra-accion { transition: none; } }
+    @media print { .hero-cta, .plan-tabs, .barra-accion { display: none !important; } .js .planes.con-tabs > .plan { display: flex !important; } }
+
+    /* ── Confianza junto a los precios y secciones compactas en celular ── */
+    #clientes .prueba { grid-template-columns: 1fr; }
+    .prueba-planes { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: center; max-width: 1200px; margin: 48px 0 8px; padding: 32px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--ink-2); }
+    .prueba-planes .testimonio { justify-self: stretch; max-width: none; }
+    .prueba-planes .testimonio video { max-height: 460px; }
+    .pp-datos h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.15; margin: .6rem 0 1.4rem; }
+    .pp-datos ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 10px; }
+    .pp-datos li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .pp-datos li b { font-size: 1.9rem; letter-spacing: -.02em; color: var(--gold); min-width: 3.2ch; }
+    .pp-datos li span { color: var(--muted); font-size: .95rem; line-height: 1.4; }
+    .pp-datos li span strong { color: var(--bone); font-weight: 700; }
+    .pp-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--bone); font-weight: 700; text-underline-offset: 4px; }
+    .pp-nota { font-size: .8rem; color: var(--faint); margin: 0; }
+    .desliza-hint { display: none; }
+    @media (max-width: 760px) {
+      .prueba-planes { grid-template-columns: 1fr; gap: 24px; padding: 20px; margin-top: 32px; }
+      .prueba-planes .pp-datos { order: -1; }
+      .prueba-planes .testimonio { max-width: 220px; justify-self: center; }
+      .prueba-planes .testimonio video { max-height: 340px; }
+      .pp-datos li b { font-size: 1.55rem; }
+      /* Carruseles en vez de tarjetas apiladas */
+      .casos, .modulos.beneficios { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none; }
+      .casos::-webkit-scrollbar, .modulos.beneficios::-webkit-scrollbar { display: none; }
+      .casos > *, .modulos.beneficios > * { scroll-snap-align: start; }
+      .desliza-hint { display: block; margin: 0 0 12px; font-size: .82rem; font-weight: 700; color: var(--gold); }
+      .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .logos figure { padding: 8px; }
+      .logos figcaption span { display: none; }
+      .logos img { width: 100%; height: 64px; aspect-ratio: auto; object-fit: contain; }
+      .logos figcaption { margin-top: 6px; font-size: .78rem; }
+    }
+    @media print { .prueba-planes { display: none; } .desliza-hint { display: none !important; } }
   </style>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9JF1L3ZJD"></script>
@@ -1418,7 +1499,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Manyobra"><img class="logo-simbolo" src="/assets/marca/manyobra-onda-simbolo.jpg" alt="" width="524" height="176" /><img class="logo-texto" src="/assets/marca/manyobra-onda-texto.jpg" alt="Manyobra" width="684" height="70" /></a>
-    <div class="top-der"><span>Propuesta comercial · Valores válidos por 30 días</span><button class="btn btn-line btn-pdf" type="button" data-pdf>Descargar PDF</button></div>
+    <div class="top-der"><span>Propuesta comercial · Valores válidos por 30 días</span><a class="btn btn-line btn-ver-planes" href="#planes">Ver planes</a><button class="btn btn-line btn-pdf" type="button" data-pdf>Descargar PDF</button></div>
   </div>
 </header>
 
@@ -1429,16 +1510,17 @@
   <div class="wrap">
     <div>
       <div class="para">Preparada para <b id="para">tu empresa</b></div>
-      <p class="label metodo-label">Sistema de 90 días · Manyobra</p>
+      <p class="label metodo-label">Mes a mes, sin permanencia · Manyobra</p>
       <h1 class="metodo">Método <span class="oro">Maestro</span></h1>
       <p class="sub">Convierte tu trabajo en clientes.</p>
       <p class="lead">Como en una obra bien hecha, cada etapa tiene su orden: te descubren, te prefieren y te escriben con un proyecto real. Tú lo ves todo en tu propia app.</p>
+      <div class="hero-cta"><a class="btn btn-main" href="#planes">Ver planes y valores</a><small data-desde>Mes a mes, sin permanencia</small></div>
     </div>
   </div>
   <div class="wrap">
     <div class="datos-clave">
-      <div><b data-count="90" data-suf=" días">90 días</b><span>de sistema completo, paso a paso</span></div>
-      <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>probados en 90 días</span></div>
+      <div><b>Mes a mes</b><span>ajustamos el sistema cada mes, sin permanencia</span></div>
+      <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>al mes, probados en Meta y Google</span></div>
       <div><b data-count="7" data-suf=" días">7 días</b><span>para tener tus anuncios funcionando</span></div>
       <div class="dato-selder"><b><img src="/selder/logo-selder.png" alt="Selder" width="540" height="120" /></b><span>tu app con todo a la vista</span></div>
     </div>
@@ -1483,7 +1565,7 @@
     <div class="head rv">
       <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>02 · El Método Maestro</div>
       <h2>De desconocido a cliente, <span class="dim">en tres etapas.</span></h2>
-      <p class="lead">En los 90 días producimos <b>hasta 12 videos, 4 para cada etapa</b>, y 12 piezas gráficas. Con ellos armamos <b>10, 20 o 30 anuncios</b>, según tu plan, en Instagram, Facebook y Google para la gente de tu zona.</p>
+      <p class="lead">Cada mes producimos <b>videos y piezas gráficas para las tres etapas</b>, hasta 4 + 4 según tu plan. Con ellos armamos <b>10, 20 o 30 anuncios al mes</b>, según tu plan, en Instagram, Facebook y Google para la gente de tu zona.</p>
 
     </div>
 
@@ -1731,12 +1813,6 @@
         <figure><img src="/assets/marcas/landspace.png" alt="Logo de Landspace" loading="lazy" /><figcaption><b>Landspace</b><span>Arquitectura y construcción de casas llave en mano</span></figcaption></figure>
         <figure><img src="/assets/marcas/pedro-campos.png" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><figcaption><b>Pedro Campos</b><span>Carpintería y obras menores en Temuco</span></figcaption></figure>
       </div>
-      <figure class="testimonio rv">
-        <video controls preload="none" playsinline poster="/testimonios/reels/testimonio-pedro.jpg">
-          <source src="/testimonios/reels/testimonio-pedro.mp4" type="video/mp4" />
-        </video>
-        <div><b>Pedro Campos</b><span>Obras Menores · Temuco. Cuenta en sus palabras cómo le ha ido.</span></div>
-      </figure>
     </div>
   </div>
 </section>
@@ -1746,7 +1822,7 @@
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>05 · Cómo partimos</div>
-      <h2>Tus 90 días, <span class="dim">en tres pasos.</span></h2>
+      <h2>Tu primer mes, <span class="dim">en tres pasos.</span></h2>
     </div>
     <ol class="linea-tiempo tres rv">
       <li>
@@ -1771,13 +1847,13 @@
         </ol>
       </li>
       <li>
-        <span class="label">Días 7 a 90</span>
+        <span class="label">Desde el día 7, cada mes</span>
         <h3>Ajustamos y crecemos</h3>
         <ol class="pasos-lt">
           <li><span class="cuando">Cada semana</span><b>Anuncios nuevos</b><span class="txt">Probamos ganchos y textos nuevos, apagamos lo que no trae consultas y le damos más a lo que sí.</span></li>
           <li><span class="cuando">Cada mes</span><b>Contenido nuevo</b><span class="txt">Te mandamos los guiones del mes, grabas y nosotros editamos y publicamos.</span></li>
-          <li><span class="cuando">Días 30 y 60</span><b>Reporte y ajuste</b><span class="txt">Revisamos juntos las consultas, el costo por contacto y las obras cerradas, y decidimos qué cambiar.</span></li>
-          <li><span class="cuando">Día 90</span><b>Reporte final</b><span class="txt">Vemos los resultados de los 90 días y eliges: otro ciclo, seguir mes a mes o terminar.</span></li>
+          <li><span class="cuando">Fin de mes</span><b>Reporte y ajuste</b><span class="txt">Revisamos juntos las consultas, el costo por contacto y las obras cerradas, y decidimos qué cambiar.</span></li>
+          <li><span class="cuando">Cada mes</span><b>Tú decides</b><span class="txt">Con los resultados a la vista, sigues, cambias de plan o terminas avisando con 15 días.</span></li>
         </ol>
       </li>
     </ol>
@@ -1794,7 +1870,7 @@
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>06 · Planes y valores</div>
-      <h2>Tres planes. <span class="dim">Un sistema de 90 días.</span></h2>
+      <h2>Tres planes. <span class="dim">Mes a mes, sin permanencia.</span></h2>
       <p class="lead">Los tres traen clientes desde el primer mes. Base es para partir, Constructor suma más contenido, más anuncios y tu página web, y en Llave en Mano también atendemos y hacemos seguimiento por ti.</p>
     </div>
 
@@ -1811,7 +1887,7 @@
       <article class="plan rv">
         <h3>Base</h3>
         <p class="lema">Para partir con anuncios y contenido, con lo justo y necesario.</p>
-        <div class="valor"><s>$250.000</s><b>$200.000</b><span>+ IVA · sistema de 90 días</span><small>o 3 cuotas sin interés de $66.667</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
+        <div class="valor"><b>$60.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
         <div class="app-selder">
           <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
           <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
@@ -1819,9 +1895,9 @@
         </div>
         <ul class="entregables pro">
           <li class="grupo">Contenido</li>
-          <li class="it"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div class="tx"><b>6 videos + 6 piezas gráficas</b><p>2 + 2 al mes, con guion y tomas para cada video.</p></div></li>
+          <li class="it"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div class="tx"><b>2 videos + 2 piezas gráficas al mes</b><p>Con guion y tomas para cada video.</p></div></li>
           <li class="grupo">Anuncios</li>
-          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+10 anuncios en Meta y Google</b><p>Textos y ganchos nuevos cada dos semanas.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span></div></div></li>
+          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+10 anuncios al mes en Meta y Google</b><p>Textos y ganchos nuevos cada dos semanas.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span></div></div></li>
           <li class="grupo">Redes</li>
           <li class="it"><span class="ico ig"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><div class="tx"><b>Instagram optimizado</b><p>Perfil, destacados y biografía que invitan a escribirte.</p></div></li>
           <li class="it"><span class="ico fb"><svg viewBox="0 0 24 24"><use href="#i-fb"/></svg></span><div class="tx"><b>Facebook optimizado</b><p>Página con portada, datos de contacto y botón a tu WhatsApp.</p></div></li>
@@ -1835,7 +1911,7 @@
       <article class="plan rv">
         <h3>Constructor</h3>
         <p class="lema">Para empezar a recibir consultas de gente que busca lo que haces.</p>
-        <div class="valor"><s>$450.000</s><b>$360.000</b><span>+ IVA · sistema de 90 días</span><small>o 3 cuotas sin interés de $120.000</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
+        <div class="valor"><b>$120.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
         <div class="app-selder">
           <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
           <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
@@ -1845,9 +1921,9 @@
           <li class="grupo">Google Maps</li>
           <li class="destacado google"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span><b>Google Mi Negocio gestionado</b>: apareces en Google Maps cuando buscan lo que haces en tu comuna. Optimizamos tu ficha, la actualizamos cada mes con fotos de tus obras y te damos el sistema para sumar reseñas.<span class="estrellas" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><em>Más reseñas, más arriba en Maps</em></span></span></li>
           <li class="grupo">Contenido</li>
-          <li class="it"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div class="tx"><b>12 videos + 12 piezas gráficas</b><p>4 + 4 al mes para las 3 etapas, con guion y tomas para cada video.</p></div></li>
+          <li class="it"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div class="tx"><b>4 videos + 4 piezas gráficas al mes</b><p>Para las 3 etapas, con guion y tomas para cada video.</p></div></li>
           <li class="grupo">Anuncios</li>
-          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+20 anuncios en Meta y Google</b><p>Ganchos nuevos cada semana y retargeting a quien ya te vio.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span><span>Retargeting</span></div></div></li>
+          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+20 anuncios al mes en Meta y Google</b><p>Ganchos nuevos cada semana y retargeting a quien ya te vio.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span><span>Retargeting</span></div></div></li>
           <li class="grupo">Tu página web</li>
           <li class="it caja"><span class="ico web"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></span><div class="tx"><b>Página web profesional</b><p>La hacemos y la mantenemos todo el año ante cualquier eventualidad. Con botón de WhatsApp y conectada a Selder.</p><div class="spec"><span><svg viewBox="0 0 24 24"><use href="#i-link"/></svg>Dominio<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-server"/></svg>Hosting<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-tool"/></svg>Soporte<em>1 año</em></span></div></div></li>
           <li class="grupo">Redes</li>
@@ -1864,16 +1940,16 @@
         <span class="badge">Recomendado</span>
         <h3>Llave en Mano <span class="chip-ia">Con IA</span></h3>
         <p class="lema">Te entregamos el sistema funcionando. Tú solo cierras.</p>
-        <div class="valor"><s>$900.000</s><b>$720.000</b><span>+ IVA · sistema de 90 días</span><small>o 3 cuotas sin interés de $240.000</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
+        <div class="valor"><b>$240.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
         <div class="app-selder">
           <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
           <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
           <div class="app-ves"><span><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg>Inversión y resultados</span><span><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Contactos que llegan</span><span><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg>Costo por contacto</span><span><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg>Clientes por etapa</span></div><p class="app-mas"><b>+ En tu plan:</b> todo lo de Constructor, más cada conversación y cita que agenda tu agente IA.</p>
         </div>
         <ul class="entregables pro">
-          <li class="todo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg></span><div class="tx"><b>Todo lo de Constructor</b><div class="chips"><span><svg class="gc" viewBox="0 0 48 48"><use href="#i-g"/></svg>Google Mi Negocio</span><span><svg viewBox="0 0 24 24"><use href="#i-web"/></svg>Web, dominio y hosting</span><span><svg viewBox="0 0 24 24"><use href="#i-video"/></svg>12 + 12 contenidos</span><span><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Instagram y Facebook</span></div><p class="ademas">y además:</p></div></li>
+          <li class="todo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg></span><div class="tx"><b>Todo lo de Constructor</b><div class="chips"><span><svg class="gc" viewBox="0 0 48 48"><use href="#i-g"/></svg>Google Mi Negocio</span><span><svg viewBox="0 0 24 24"><use href="#i-web"/></svg>Web, dominio y hosting</span><span><svg viewBox="0 0 24 24"><use href="#i-video"/></svg>4 + 4 contenidos al mes</span><span><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Instagram y Facebook</span></div><p class="ademas">y además:</p></div></li>
           <li class="grupo">Anuncios</li>
-          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+30 anuncios en Meta y Google</b><p>El máximo de pruebas para encontrar más rápido lo que trae obras.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span><span>Retargeting</span></div></div></li>
+          <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+30 anuncios al mes en Meta y Google</b><p>El máximo de pruebas para encontrar más rápido lo que trae obras.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span><span>Retargeting</span></div></div></li>
           <li class="grupo">Inteligencia artificial</li>
           <li class="ia">
             <div class="ia-cab"><span class="ia-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor"/></svg></span><b>Agente IA en tu WhatsApp</b><em>24/7</em></div>
@@ -1905,9 +1981,29 @@
       </article>
     </div>
 
+    <div class="prueba-planes rv">
+      <figure class="testimonio">
+        <video controls preload="none" playsinline poster="/testimonios/reels/testimonio-pedro.jpg">
+          <source src="/testimonios/reels/testimonio-pedro.mp4" type="video/mp4" />
+        </video>
+        <div><b>Pedro Campos</b><span>Obras Menores · Temuco. Cuenta en sus palabras cómo le ha ido.</span></div>
+      </figure>
+      <div class="pp-datos">
+        <span class="label">Clientes que ya trabajan con el método</span>
+        <h3>No te pedimos que nos creas. <span class="dim">Mira cómo les fue a ellos.</span></h3>
+        <ul>
+          <li><b>886</b><span>conversaciones en 90 días · <strong>Pavimentos M&amp;C</strong>, Santiago</span></li>
+          <li><b>262</b><span>conversaciones en 90 días · <strong>Landspace</strong>, casas llave en mano</span></li>
+          <li><b>242</b><span>conversaciones en 90 días · <strong>Pedro Campos</strong>, Temuco</span></li>
+        </ul>
+        <a class="pp-link" href="#clientes">Ver los resultados completos ↑</a>
+        <p class="pp-nota">Datos de Meta Ads, 22 de agosto al 20 de noviembre de 2026.</p>
+      </div>
+    </div>
+
     <ul class="notas-plan rv">
       <li><b>De regalo al contratar:</b> los 3 playbooks de ventas de Manyobra para el rubro: WhatsApp, cotización y cierre.</li>
-      <li><b>¿Prefieres mes a mes?</b> Constructor a $150.000 o Llave en Mano a $300.000 + IVA al mes, sin permanencia.</li>
+      <li><b>Sin letra chica:</b> se paga al inicio de cada mes y puedes terminar cuando quieras avisando con 15 días.</li>
     </ul>
 
     <div class="cz-cta rv">
@@ -1966,7 +2062,7 @@
       <div class="objecion">
         <q>Es caro.</q>
         <h3>Basta un proyecto para pagarlo</h3>
-        <p>Una cocina, una ampliación o una piscina que cierres cubre el sistema completo. Y puedes partir desde $200.000 + IVA por los 90 días, en cuotas sin interés.</p>
+        <p>Una cocina, una ampliación o una piscina que cierres cubre el sistema completo. Y puedes partir desde $60.000 al mes, IVA incluido, sin permanencia.</p>
       </div>
       <div class="objecion">
         <q>Me llegan puros curiosos que preguntan precio.</q>
@@ -1990,8 +2086,8 @@
       </div>
       <div class="objecion">
         <q>¿Y si me amarro y no me gusta?</q>
-        <h3>Todo queda a tu nombre</h3>
-        <p>El contenido es tuyo y los anuncios se pagan desde tus propias cuentas. Si prefieres no comprometerte, también hay mes a mes sin permanencia.</p>
+        <h3>No te amarras: es mes a mes</h3>
+        <p>Sin permanencia: terminas avisando con 15 días. El contenido es tuyo y los anuncios se pagan desde tus propias cuentas.</p>
       </div>
     </div>
   </div>
@@ -2006,20 +2102,20 @@
     </div>
     <div class="faq rv">
       <details>
-        <summary>¿Por qué 90 días?</summary>
-        <p>Es lo que tarda un sistema así en mostrar su potencial: las campañas aprenden en 7 a 14 días, el primer mes se ajusta y los meses 2 y 3 son para escalar. Por eso sale 20% más barato que ir mes a mes.</p>
+        <summary>¿Cuándo empiezo a ver resultados?</summary>
+        <p>Los anuncios salen el día 7 y las campañas aprenden en 7 a 14 días. El primer mes es para ajustar y desde ahí se escala lo que trae consultas. Cada mes ves en Selder qué funcionó y decides si sigues.</p>
       </details>
       <details>
         <summary>¿Cómo se paga?</summary>
-        <p>Con tarjeta de crédito, hasta 3 cuotas sin interés por Mercado Pago. Por transferencia, al contado o en 3 pagos: al firmar, a los 30 y a los 60 días. Mes a mes se paga al inicio de cada mes y terminas avisando con 15 días.</p>
+        <p>Al inicio de cada mes, por transferencia o con tarjeta por Mercado Pago. Los valores ya incluyen IVA. Para terminar, nos avisas con 15 días.</p>
       </details>
       <details>
         <summary>¿El agente IA va a sonar como robot?</summary>
         <p>No. Lo entrenamos con tu rubro, tus servicios y las preguntas que te hacen siempre, y lo ajustamos cada semana. Si algo se sale de lo que sabe, te pasa la conversación a ti.</p>
       </details>
       <details>
-        <summary>¿Qué pasa al terminar los 90 días?</summary>
-        <p>Revisamos los resultados juntos y eliges: otro ciclo, seguir mes a mes o terminar. El contenido es tuyo, y los anuncios siempre se pagan desde tus propias cuentas.</p>
+        <summary>¿Qué pasa si quiero terminar?</summary>
+        <p>Nos avisas con 15 días y cerramos el mes. El contenido es tuyo, y los anuncios siempre se pagan desde tus propias cuentas.</p>
       </details>
       <details>
         <summary>¿Incluye grabación en mi obra?</summary>
@@ -2041,10 +2137,16 @@
     </div>
     <div class="firma">
       <div><b>Sebastián</b> · Fundador y director, Manyobra<br/>+56 9 5674 7949 · contacto@manyobra.cl · manyobra.cl</div>
-      <div>Manyobra SpA · Imagine Lux SpA · RUT 78.213.349-7<br/>Valores en pesos chilenos + IVA, válidos por 30 días.</div>
+      <div>Manyobra SpA · Imagine Lux SpA · RUT 78.213.349-7<br/>Valores mensuales en pesos chilenos, IVA incluido, válidos por 30 días.</div>
     </div>
   </div>
 </section>
+
+<div class="barra-accion" aria-label="Acceso rápido a los planes">
+  <p><b data-desde>Mes a mes</b>Sin permanencia</p>
+  <a class="btn btn-main" href="#planes">Ver planes</a>
+  <a class="btn btn-line wa-ico" data-plan="" href="https://wa.me/56956747949" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+</div>
 
 <dialog class="cz-modal" id="cz-modal" aria-labelledby="cz-titulo">
   <button class="cz-cerrar" type="button" aria-label="Cerrar cotizador">×</button>
@@ -2057,15 +2159,11 @@
       <div class="cz-grid">
         <div class="cz-in">
           <fieldset class="cz-planes"><legend>1 · Tu plan</legend>
-            <label><input type="radio" name="cz-plan" value="Base" data-precio="200000" data-cuota="66667"><span><b>Base</b><small>$200.000 + IVA</small></span></label>
-            <label><input type="radio" name="cz-plan" value="Constructor" data-precio="360000" data-cuota="120000"><span><b>Constructor</b><small>$360.000 + IVA</small></span></label>
-            <label><input type="radio" name="cz-plan" value="Llave en Mano" data-precio="720000" data-cuota="240000" checked><span><b>Llave en Mano</b><small>$720.000 + IVA</small></span></label>
+            <label><input type="radio" name="cz-plan" value="Base" data-precio="60000"><span><b>Base</b><small>$60.000 al mes</small></span></label>
+            <label><input type="radio" name="cz-plan" value="Constructor" data-precio="120000"><span><b>Constructor</b><small>$120.000 al mes</small></span></label>
+            <label><input type="radio" name="cz-plan" value="Llave en Mano" data-precio="240000" checked><span><b>Llave en Mano</b><small>$240.000 al mes</small></span></label>
           </fieldset>
-          <fieldset class="cz-pago"><legend>2 · Forma de pago</legend>
-            <label><input type="radio" name="cz-pago" value="contado"><span>Al contado</span></label>
-            <label><input type="radio" name="cz-pago" value="cuotas" checked><span>3 cuotas sin interés</span></label>
-          </fieldset>
-          <fieldset class="cz-pauta"><legend>3 · Pauta en anuncios al mes</legend>
+          <fieldset class="cz-pauta"><legend>2 · Pauta en anuncios al mes</legend>
             <output class="cz-monto" id="cz-monto">$150.000</output>
             <input type="range" id="cz-rango" min="50000" max="1000000" step="10000" value="150000" aria-label="Pauta mensual en anuncios">
             <div class="cz-marcas"><span>$50.000<small>Mínimo</small></span><span>$1.000.000</span></div>
@@ -2082,15 +2180,13 @@
             <div class="cz-marca"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#onda"/></svg><b>MANYOBRA</b><span>Marketing para empresas de construcción</span></div>
             <div class="cz-doc-cab"><div><span class="label">Cotización para</span><b id="cz-para">Tu empresa</b></div><small id="cz-fecha"></small></div>
             <table>
-              <tr><th id="cz-l-plan">Plan Llave en Mano · sistema de 90 días</th><td id="cz-v-plan">$720.000</td></tr>
-              <tr><th>IVA 19%</th><td id="cz-v-iva">$136.800</td></tr>
-              <tr class="cz-sub"><th>Total plan</th><td id="cz-v-totplan">$856.800</td></tr>
-              <tr class="cz-nota"><th colspan="2" id="cz-l-pago">En 3 cuotas sin interés de $285.600 (IVA incluido)</th></tr>
+              <tr><th id="cz-l-plan">Plan Llave en Mano · mensual, IVA incluido</th><td id="cz-v-plan">$240.000 / mes</td></tr>
+              <tr class="cz-nota"><th colspan="2">Sin permanencia: terminas avisando con 15 días</th></tr>
               <tr><th>Pauta en anuncios <small>Pagada directo a Meta y Google</small></th><td id="cz-v-pauta">$150.000 / mes</td></tr>
             </table>
             <div class="cz-totales">
-              <div><span>Primer mes</span><b id="cz-t-mes">$435.600</b><small id="cz-t-mes-d">Cuota 1 + pauta del mes</small></div>
-              <div><span>Total 90 días</span><b id="cz-t-90">$1.306.800</b><small>Plan con IVA + 3 meses de pauta</small></div>
+              <div><span>Cada mes</span><b id="cz-t-mes">$390.000</b><small>Plan + pauta del mes</small></div>
+              <div><span>Pagas a Manyobra</span><b id="cz-t-90">$240.000</b><small>La pauta va directo a Meta y Google</small></div>
             </div>
             <div class="cz-incluye"><span class="cz-inc-tit" id="cz-inc-tit">Qué incluye el plan</span><div id="cz-inc"></div></div>
             <p class="cz-letra">Valores en pesos chilenos. La pauta no incluye impuestos que apliquen Meta o Google. Cotización válida por 30 días.</p>
@@ -2134,7 +2230,6 @@
       var g = JSON.parse(localStorage.getItem('manyobra-cotizador') || 'null');
       if (g) {
         var r = cz.querySelector('input[name=cz-plan][value="' + g.plan + '"]'); if (r) r.checked = true;
-        var q = cz.querySelector('input[name=cz-pago][value="' + g.pago + '"]'); if (q) q.checked = true;
         if (g.pauta) rango.value = g.pauta;
       }
     } catch (e) {}
@@ -2142,30 +2237,24 @@
     $('cz-fecha').textContent = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
     var calc = function () {
       var pl = cz.querySelector('input[name=cz-plan]:checked');
-      var cuotas = cz.querySelector('input[name=cz-pago]:checked').value === 'cuotas';
-      var precio = +pl.getAttribute('data-precio'), cuota = +pl.getAttribute('data-cuota');
+      var precio = +pl.getAttribute('data-precio');
       var pauta = +rango.value;
-      var iva = precio * .19, totPlan = precio + iva, cuotaIva = Math.round(cuota * 1.19);
-      var mes = (cuotas ? cuotaIva : totPlan) + pauta;
+      var mes = precio + pauta;
       $('cz-monto').textContent = peso(pauta);
       rango.style.setProperty('--p', ((pauta - rango.min) / (rango.max - rango.min) * 100) + '%');
-      $('cz-l-plan').textContent = 'Plan ' + pl.value + ' · sistema de 90 días';
-      $('cz-v-plan').textContent = peso(precio);
-      $('cz-v-iva').textContent = peso(iva);
-      $('cz-v-totplan').textContent = peso(totPlan);
-      $('cz-l-pago').textContent = cuotas ? 'En 3 cuotas sin interés de ' + peso(cuotaIva) + ' (IVA incluido)' : 'Pago al contado al partir';
+      $('cz-l-plan').textContent = 'Plan ' + pl.value + ' · mensual, IVA incluido';
+      $('cz-v-plan').textContent = peso(precio) + ' / mes';
       $('cz-v-pauta').textContent = peso(pauta) + ' / mes';
       $('cz-t-mes').textContent = peso(mes);
-      $('cz-t-mes-d').textContent = cuotas ? 'Cuota 1 + pauta del mes' : 'Plan completo + pauta del mes';
-      $('cz-t-90').textContent = peso(totPlan + pauta * 3);
+      $('cz-t-90').textContent = peso(precio);
       $('cz-conv').textContent = 'entre ' + Math.round(pauta / 2055) + ' y ' + Math.round(pauta / 750) + ' conversaciones al mes';
       cz.querySelectorAll('.cz-rapidos button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === pauta); });
       var msg = 'Hola Sebastián, revisé la propuesta' + (para ? ' para ' + para : '') + '. Quiero partir con:\n' +
-        '• Plan ' + pl.value + (cuotas ? ' en 3 cuotas de ' + peso(cuotaIva) + ' IVA incluido' : ' al contado, ' + peso(totPlan) + ' IVA incluido') + '\n' +
+        '• Plan ' + pl.value + ': ' + peso(precio) + ' al mes, IVA incluido\n' +
         '• Pauta en anuncios: ' + peso(pauta) + ' al mes\n' +
-        '• Primer mes: ' + peso(mes) + '\n¿Cómo seguimos?';
+        '• Total al mes: ' + peso(mes) + '\n¿Cómo seguimos?';
       $('cz-wa').href = 'https://wa.me/56956747949?text=' + encodeURIComponent(msg);
-      try { localStorage.setItem('manyobra-cotizador', JSON.stringify({ plan: pl.value, pago: cuotas ? 'cuotas' : 'contado', pauta: pauta })); } catch (e) {}
+      try { localStorage.setItem('manyobra-cotizador', JSON.stringify({ plan: pl.value, pauta: pauta })); } catch (e) {}
     };
     var calcBase = calc;
     // Detalle del plan elegido, tomado de su tarjeta.
@@ -2433,6 +2522,137 @@
       el.textContent = (el.getAttribute('data-pre') || '') + (+el.getAttribute('data-count')).toLocaleString('es-CL') + (el.getAttribute('data-suf') || '');
     });
   });
+
+  // "Desde $X al mes": se toma del plan más barato para no repetir precios a mano.
+  (function () {
+    var precios = [].map.call(document.querySelectorAll('.planes .plan .valor > b'), function (b) { return +b.textContent.replace(/\D/g, ''); }).filter(Boolean);
+    if (!precios.length) return;
+    var monto = '$' + Math.min.apply(null, precios).toLocaleString('es-CL');
+    document.querySelectorAll('[data-desde]').forEach(function (el) { el.textContent = el.tagName === 'B' ? 'Desde ' + monto + '/mes' : 'Desde ' + monto + ' al mes, IVA incluido. Sin permanencia.'; });
+  })();
+
+  // Celular: un plan a la vez con pestañas, partiendo por el recomendado.
+  (function () {
+    var cont = document.querySelector('.planes');
+    if (!cont) return;
+    var cards = [].slice.call(cont.querySelectorAll(':scope > .plan'));
+    if (cards.length < 2) return;
+    var tabs = document.createElement('div');
+    tabs.className = 'plan-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Elegir plan');
+    var botones = cards.map(function (card, i) {
+      var nombre = card.querySelector('h3').firstChild.textContent.trim();
+      var precio = (card.querySelector('.valor > b') || {}).textContent || '';
+      card.id = card.id || 'plan-' + i;
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', card.id);
+      b.innerHTML = '<span></span><small></small>';
+      b.firstChild.textContent = nombre; b.lastChild.textContent = precio;
+      b.addEventListener('click', function () { elegir(i, true); });
+      tabs.appendChild(b);
+      return b;
+    });
+    function elegir(i, mover) {
+      cards.forEach(function (c, k) { c.classList.toggle('activo', k === i); });
+      botones.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+      if (mover && tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView({ block: 'start' });
+    }
+    tabs.addEventListener('keydown', function (e) {
+      var i = botones.indexOf(document.activeElement);
+      if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      var j = (i + (e.key === 'ArrowRight' ? 1 : botones.length - 1)) % botones.length;
+      elegir(j, false); botones[j].focus(); e.preventDefault();
+    });
+    cont.parentNode.insertBefore(tabs, cont);
+    cont.classList.add('con-tabs');
+    var top = cards.findIndex(function (c) { return c.classList.contains('top'); });
+    elegir(top < 0 ? 0 : top, false);
+  })();
+
+  // Barra fija en celular: aparece después de la portada y se esconde sobre
+  // los planes, el cierre y cuando el cotizador está abierto.
+  (function () {
+    var barra = document.querySelector('.barra-accion');
+    var hero = document.querySelector('.hero');
+    if (!barra || !hero || !('IntersectionObserver' in window)) return;
+    var estado = { hero: true, planes: false, cierre: false };
+    var zonas = [[hero, 'hero'], [document.getElementById('planes'), 'planes'], [document.querySelector('.cierre'), 'cierre']];
+    var modal = document.getElementById('cz-modal');
+    function pintar() { barra.classList.toggle('ver', !estado.hero && !estado.planes && !estado.cierre && !(modal && modal.open)); }
+    zonas.forEach(function (z) {
+      if (!z[0]) return;
+      new IntersectionObserver(function (es) { estado[z[1]] = es[0].isIntersecting; pintar(); }).observe(z[0]);
+    });
+    if (modal) new MutationObserver(pintar).observe(modal, { attributes: true, attributeFilter: ['open'] });
+  })();
+
+  // Celular: aviso "Desliza" sobre los carruseles (resultados y beneficios de Selder).
+  document.querySelectorAll('.casos, .modulos.beneficios').forEach(function (c) {
+    var p = document.createElement('p'); p.className = 'desliza-hint'; p.setAttribute('aria-hidden', 'true');
+    p.textContent = 'Desliza para ver más →'; c.parentNode.insertBefore(p, c);
+  });
+
+  // ── Medición: qué hace la gente en la propuesta ──
+  // Meta (Pixel) y Google Analytics 4. Nunca se manda el nombre de ?para=:
+  // es el nombre de la empresa del prospecto y no tiene por qué salir de aquí.
+  (function () {
+    function ga(nombre, datos) { if (window.gtag) gtag('event', nombre, datos || {}); }
+    function meta(nombre, datos, propio) { if (window.fbq) fbq(propio ? 'trackCustom' : 'track', nombre, datos || {}); }
+    var planDe = function (el) {
+      var card = el && el.closest && el.closest('.plan');
+      var h = card && card.querySelector('h3');
+      return h ? h.firstChild.textContent.trim() : '';
+    };
+    var origenDe = function (el) {
+      if (el.closest('.hero')) return 'portada';
+      if (el.closest('.topbar')) return 'barra_superior';
+      if (el.closest('.barra-accion')) return 'barra_movil';
+      if (el.closest('.cz-modal')) return 'cotizador';
+      if (el.closest('.plan')) return 'tarjeta_plan';
+      if (el.closest('.cierre')) return 'cierre';
+      return 'otro';
+    };
+
+    // Abrir la propuesta: público "vio la propuesta y no escribió".
+    meta('ViewContent', { content_category: 'Propuesta', content_name: 'Método Maestro' });
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      if (/wa\.me\//.test(href)) {
+        var plan = el.id === 'cz-wa' ? ((document.querySelector('input[name=cz-plan]:checked') || {}).value || '') : planDe(el);
+        var datos = { content_name: plan || 'General', content_category: el.id === 'cz-wa' ? 'Cotización' : 'Propuesta' };
+        meta('Contact', datos);
+        ga('whatsapp_click', { plan: plan || 'general', origen: origenDe(el) });
+        return;
+      }
+      if (href === '#planes') { ga('ver_planes', { origen: origenDe(el) }); meta('VerPlanes', { origen: origenDe(el) }, true); return; }
+      if (el.matches('.plan-tabs button')) { var n = el.firstChild.textContent; ga('ver_plan', { plan: n }); meta('VerPlan', { plan: n }, true); return; }
+      if (el.hasAttribute('data-cotizar')) { var pc = el.getAttribute('data-cotizar') || 'sin_elegir'; ga('abrir_cotizador', { plan: pc, origen: origenDe(el) }); meta('AbrirCotizador', { plan: pc }, true); return; }
+      if (el.hasAttribute('data-pdf-cot')) { ga('descargar_cotizacion'); meta('DescargarCotizacion', {}, true); return; }
+      if (el.hasAttribute('data-pdf')) { ga('descargar_propuesta'); return; }
+      if (el.classList.contains('pp-link')) { ga('ver_resultados', { origen: 'bajo_planes' }); }
+    }, true);
+
+    // Llegar a ver los precios es intención alta (una vez por visita).
+    var planes = document.getElementById('planes');
+    if (planes && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        ga('llego_a_planes'); meta('LlegoAPlanes', {}, true);
+      }, { threshold: 0.15 });
+      io.observe(planes);
+    }
+
+    // Ver un video (testimonio) es señal de interés real.
+    document.addEventListener('play', function (e) {
+      var v = e.target;
+      if (v.tagName !== 'VIDEO' || v.dataset.medido) return;
+      v.dataset.medido = '1';
+      ga('ver_testimonio'); meta('VerTestimonio', {}, true);
+    }, true);
+  })();
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
