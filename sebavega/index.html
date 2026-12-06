@@ -115,6 +115,9 @@
     .yo-card ul { list-style: none; margin-top: 1.6rem; border-top: 1px solid var(--line); }
     .yo-card li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
     .yo-card li span { color: var(--faint); }
+    .certs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.4rem; }
+    .cert { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line-2); border-radius: 100px; padding: .4rem .85rem; font-size: .8rem; font-weight: 600; }
+    .cert::before { content: '✓'; color: var(--accent); font-weight: 800; }
     .yo-texto p { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.2rem; }
     .yo-texto p b { color: var(--bone); font-weight: 600; }
     .cita { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; color: var(--bone); margin: 2rem 0; padding-left: 1.4rem; border-left: 2px solid var(--accent); }
@@ -156,12 +159,21 @@
     .rubro span { color: var(--muted); font-size: .9rem; }
 
     /* 06 Trabajo real */
-    .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .portafolio-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 56px 0 18px; }
+    .portafolio-head h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+    .flechas { display: flex; gap: 8px; }
+    .flechas button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--bone); font-size: 1.1rem; cursor: pointer; transition: border-color .2s, color .2s; }
+    .flechas button:hover { border-color: var(--accent); color: var(--accent); }
+    .reels { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 42px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+    .reels::-webkit-scrollbar { display: none; }
+    .reels .reel { scroll-snap-align: start; }
+    .reel-vid.ajustar video { object-fit: contain; }
     .reel { border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: var(--ink-2); }
     .reel-vid { position: relative; aspect-ratio: 9 / 16; background: var(--ink-3); }
     .reel-vid.cuadrado { aspect-ratio: 1 / 1; }
     .reel-vid video { width: 100%; height: 100%; object-fit: cover; }
     .reel-play { position: absolute; inset: 0; border: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)); cursor: pointer; display: grid; place-items: center; }
+    .reel-play[hidden] { display: none; }
     .reel-play i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.94); display: grid; place-items: center; transition: transform .2s, background .2s; }
     .reel-play:hover i { transform: scale(1.08); background: var(--accent); }
     .reel-play svg { width: 22px; height: 22px; fill: var(--ink); margin-left: 3px; }
@@ -228,7 +240,7 @@
       .yo-card { position: static; }
       .dolores, .rubros { grid-template-columns: 1fr 1fr; }
       .metodo, .servicios { grid-template-columns: 1fr 1fr; }
-      .reels { grid-template-columns: repeat(2, 1fr); }
+      .reels { grid-auto-columns: calc((100% - 28px) / 3); }
       .testimonios { grid-template-columns: 1fr; }
       .pasos { grid-template-columns: 1fr 1fr; row-gap: 36px; }
     }
@@ -244,7 +256,8 @@
       .rubros-cinta { margin-top: 48px; }
       .dolores, .metodo, .servicios, .compromisos, .pasos { grid-template-columns: 1fr; }
       .rubros { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
-      .reels { gap: 10px; }
+      .reels { gap: 10px; grid-auto-columns: 62%; }
+      .flechas { display: none; }
       .reel-info { padding: 10px 12px 12px; }
       .reel-info b { font-size: .85rem; }
       .testimonio { grid-template-columns: 1fr; }
@@ -294,7 +307,7 @@
           <li><a href="#problema"><span>02</span>Lo que frena a tu negocio</a></li>
           <li><a href="#metodo"><span>03</span>El método</a></li>
           <li><a href="#servicios"><span>04</span>Qué hago</a></li>
-          <li><a href="#trabajo"><span>05</span>Trabajo real</a></li>
+          <li><a href="#trabajo"><span>05</span>Trabajo real y portafolio</a></li>
           <li><a href="#partir"><span>06</span>Cómo partimos</a></li>
           <li><a href="#preguntas"><span>07</span>Preguntas</a></li>
         </ol>
@@ -320,14 +333,19 @@
         <ul>
           <li><span>Base</span>Chile</li>
           <li><span>Trabajo con</span>Pymes de todo rubro</li>
+          <li><span>Certificado</span>Meta y Google Ads</li>
           <li><span>Modalidad</span>Mes a mes</li>
           <li><span>Contacto</span>+56 9 5674 7949</li>
         </ul>
+        <div class="certs" aria-label="Certificaciones">
+          <span class="cert">Certificado Meta</span>
+          <span class="cert">Certificado Google Ads</span>
+        </div>
       </aside>
       <div class="yo-texto rv">
         <div class="eyebrow">01 · Quién soy</div>
         <h2>No vendo likes. <span class="dim">Vendo clientes nuevos.</span></h2>
-        <p>Llevo años ayudando a negocios chilenos a crecer en redes: desde un local de sushi en Villa Alemana hasta empresas de construcción en todo el país. Fundé y dirijo una agencia de marketing, y ahora abro mi trabajo a <b>negocios de cualquier rubro</b>.</p>
+        <p>Llevo años ayudando a negocios chilenos a crecer en redes: desde un local de sushi en Villa Alemana hasta empresas de construcción en todo el país. Fundé y dirijo una agencia de marketing, y ahora abro mi trabajo a <b>negocios de cualquier rubro</b>. Estoy <b>certificado por Meta y Google Ads</b>, así que tus campañas las maneja alguien que conoce las plataformas por dentro.</p>
         <p>Lo que aprendí es simple: a la mayoría no le falta publicar más. Le falta <b>un sistema</b> que conecte lo que publica con lo que vende. Eso es lo que armo contigo.</p>
         <p class="cita">“Si no se traduce en mensajes, cotizaciones o ventas, no está funcionando.”</p>
         <p>Trabajo cerca, con reportes claros y sin letra chica. Tú apruebas; yo produzco, publico, mido y mejoro cada mes.</p>
@@ -398,7 +416,7 @@
     </div>
     <div class="servicios">
       <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Contenido</h3><p>Guiones, grabación y edición de reels, más piezas gráficas e historias con la cara de tu marca.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></div><h3>Anuncios en Meta y Google</h3><p>Campañas en Instagram, Facebook y Google pensadas para traer mensajes y ventas, no solo vistas.</p></div>
+      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></div><h3>Anuncios en Meta y Google</h3><p>Campañas en Instagram, Facebook y Google pensadas para traer mensajes y ventas, no solo vistas. Manejadas por un especialista certificado.</p></div>
       <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Página web</h3><p>Una web o landing rápida, clara y hecha para convertir visitas en contactos.</p></div>
       <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>Agente IA en WhatsApp</h3><p>Responde al instante, filtra consultas y agenda, las 24 horas, con el tono de tu negocio.</p></div>
       <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><h3>Automatizaciones</h3><p>Seguimiento a quien no contestó, recordatorios, pedido de reseñas en Google y reactivación de clientes.</p></div>
@@ -434,7 +452,7 @@
     <div class="head rv">
       <div class="eyebrow">05 · Trabajo real</div>
       <h2>Lo dicen mejor <span class="serif">mis clientes</span> que yo.</h2>
-      <p class="lead">Testimonios y contenido hecho para negocios con los que trabajo. Toca un video para verlo con sonido.</p>
+      <p class="lead">Testimonios y un portafolio con videos hechos para negocios de distintos rubros. Toca un video para verlo con sonido.</p>
     </div>
 
     <div class="testimonios">
@@ -464,22 +482,40 @@
       </article>
     </div>
 
-    <div class="reels">
-      <article class="reel rv">
+    <div class="portafolio-head rv">
+      <div><span class="label">Portafolio</span><h3>Videos que hemos hecho</h3></div>
+      <div class="flechas"><button type="button" data-dir="-1" aria-label="Videos anteriores">←</button><button type="button" data-dir="1" aria-label="Videos siguientes">→</button></div>
+    </div>
+    <!-- Para sumar un video: copia un <article class="reel">, cambia el archivo, el rubro y el nombre.
+         Usa la clase "ajustar" si el video no es vertical 9:16. -->
+    <div class="reels rv" id="portafolio">
+      <article class="reel">
         <div class="reel-vid"><video src="/testimonios/reels/landspace-1.mp4" poster="/testimonios/reels/landspace-1.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Landspace"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
         <div class="reel-info"><span class="label">Arquitectura</span><b>Landspace</b></div>
       </article>
-      <article class="reel rv">
+      <article class="reel">
         <div class="reel-vid"><video src="/testimonios/reels/aridos-lomas.mp4" poster="/testimonios/reels/aridos-lomas.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Áridos Lomas Blancas"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
         <div class="reel-info"><span class="label">Áridos</span><b>Áridos Lomas Blancas</b></div>
       </article>
-      <article class="reel rv">
-        <div class="reel-vid"><video src="/testimonios/reels/jn-piscinas.mp4" poster="/testimonios/reels/jn-piscinas.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de JN Piscinas"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+      <article class="reel">
+        <div class="reel-vid ajustar"><video src="/testimonios/reels/jn-piscinas.mp4" poster="/testimonios/reels/jn-piscinas.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de JN Piscinas"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
         <div class="reel-info"><span class="label">Piscinas</span><b>JN Piscinas</b></div>
       </article>
-      <article class="reel rv">
+      <article class="reel">
+        <div class="reel-vid"><video src="/testimonios/reels/cj1.mp4" poster="/testimonios/reels/cj1.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de CJ1"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+        <div class="reel-info"><span class="label">Construcción</span><b>CJ1</b></div>
+      </article>
+      <article class="reel">
         <div class="reel-vid"><video src="/testimonios/reels/pedro-campos.mp4" poster="/testimonios/reels/pedro-campos.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Pedro Campos"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
         <div class="reel-info"><span class="label">Carpintería</span><b>Pedro Campos</b></div>
+      </article>
+      <article class="reel">
+        <div class="reel-vid"><video src="/testimonios/reels/landspace-2.mp4" poster="/testimonios/reels/landspace-2.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Landspace"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+        <div class="reel-info"><span class="label">Arquitectura</span><b>Landspace</b></div>
+      </article>
+      <article class="reel">
+        <div class="reel-vid ajustar"><video src="/testimonios/reels/aridos-agosto.mp4" poster="/testimonios/reels/aridos-agosto.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Áridos Lomas Blancas"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+        <div class="reel-info"><span class="label">Áridos</span><b>Áridos Lomas Blancas</b></div>
       </article>
     </div>
 
@@ -592,6 +628,14 @@
     } else {
       els.forEach(function (el) { el.classList.add('in'); });
     }
+
+    // Flechas del portafolio
+    var carril = document.getElementById('portafolio');
+    document.querySelectorAll('.flechas button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        carril.scrollBy({ left: Number(b.dataset.dir) * carril.clientWidth * 0.9, behavior: 'smooth' });
+      });
+    });
 
     // Videos: uno a la vez, con sonido
     var videos = document.querySelectorAll('.reel-vid video');
