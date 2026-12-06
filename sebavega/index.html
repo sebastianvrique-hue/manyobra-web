@@ -206,10 +206,18 @@
     .pasos .label { display: block; margin-bottom: .5rem; }
     .pasos h3 { margin-bottom: .45rem; }
     .pasos p { color: var(--muted); font-size: .93rem; }
-    .compromisos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 56px; }
-    .compromiso { background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 14px; padding: 22px 24px; }
-    .compromiso b { display: block; margin-bottom: .25rem; }
-    .compromiso span { color: var(--muted); font-size: .9rem; }
+    .embudo-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: center; margin-top: 80px; padding-top: 56px; border-top: 1px solid var(--line); }
+    .embudo-head h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; margin: .5rem 0 .6rem; }
+    .embudo-head p { color: var(--muted); }
+    .embudo { list-style: none; display: grid; gap: 8px; justify-items: center; }
+    .embudo li { width: var(--w); min-width: 240px; text-align: center; padding: 16px 20px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,107,74,.10), rgba(255,107,74,.22), rgba(255,107,74,.10)); border: 1px solid rgba(255,107,74,.35); }
+    .embudo li:last-child { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+    .embudo li:last-child span { color: rgba(11,11,11,.75); }
+    .embudo b { display: block; font-size: 1.02rem; }
+    .embudo span { display: block; font-size: .84rem; color: var(--muted); line-height: 1.35; margin-top: .15rem; }
+    .compromisos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 56px; }
+    .compromisos li { border: 1px solid var(--line-2); border-radius: 100px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; }
+    .compromisos li::before { content: '✓ '; color: var(--accent); }
 
     /* 08 Preguntas */
     .faq { max-width: 820px; }
@@ -251,6 +259,7 @@
       .reels { grid-auto-columns: calc((100% - 28px) / 3.3); }
       .testimonios { grid-template-columns: 1fr; }
       .pasos { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+      .embudo-wrap { grid-template-columns: 1fr; gap: 32px; margin-top: 56px; }
     }
     @media (max-width: 640px) {
       body { font-size: 16px; }
@@ -262,7 +271,9 @@
       .hero { padding: 44px 0 64px; }
       .indice { display: none; }
       .rubros-cinta { margin-top: 48px; }
-      .dolores, .metodo, .servicios, .compromisos, .pasos { grid-template-columns: 1fr; }
+      .dolores, .metodo, .servicios, .pasos { grid-template-columns: 1fr; }
+      .embudo li { min-width: 0; width: calc(var(--w) * .45 + 55%); padding: 14px; }
+      .embudo span { font-size: .8rem; }
       .rubros { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
       .reels { gap: 10px; grid-auto-columns: 58%; }
       .carril::after { width: 48px; }
@@ -602,19 +613,35 @@
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">06 · Cómo partimos</div>
-      <h2>De la primera conversación <span class="dim">a tu primera campaña.</span></h2>
+      <h2>Cuatro pasos <span class="dim">y estás vendiendo.</span></h2>
     </div>
     <ol class="pasos rv">
-      <li><span class="label">Paso 1</span><h3>Conversación</h3><p>30 minutos para conocer tu negocio, tus clientes y tus metas. Sin compromiso.</p></li>
-      <li><span class="label">Paso 2</span><h3>Diagnóstico</h3><p>Reviso tus redes, tu competencia y lo que hoy te trae clientes.</p></li>
-      <li><span class="label">Paso 3</span><h3>Plan a tu medida</h3><p>Te propongo qué hacer, en qué orden y cuánto cuesta. Claro y por escrito.</p></li>
-      <li><span class="label">Paso 4</span><h3>Lanzamiento</h3><p>Producimos, lanzamos y cada mes mejoramos con los números en la mano.</p></li>
+      <li><span class="label">Paso 1</span><h3>Conversamos</h3><p>30 minutos, sin compromiso.</p></li>
+      <li><span class="label">Paso 2</span><h3>Diagnóstico</h3><p>Reviso tus redes y tu competencia.</p></li>
+      <li><span class="label">Paso 3</span><h3>Propuesta</h3><p>Qué hacer y cuánto cuesta, por escrito.</p></li>
+      <li><span class="label">Paso 4</span><h3>Lanzamos</h3><p>Y mejoramos cada mes con números.</p></li>
     </ol>
-    <div class="compromisos">
-      <div class="compromiso rv"><b>Mes a mes</b><span>Sin contratos largos ni permanencia mínima.</span></div>
-      <div class="compromiso rv"><b>Tú apruebas todo</b><span>Nada se publica sin tu visto bueno.</span></div>
-      <div class="compromiso rv"><b>Todo es tuyo</b><span>El contenido, las cuentas y los datos quedan en tu negocio.</span></div>
+
+    <div class="embudo-wrap">
+      <div class="embudo-head rv">
+        <span class="label">Lo que armamos</span>
+        <h3>Tu embudo de ventas</h3>
+        <p>Cada pieza empuja a la gente un paso más cerca de comprarte.</p>
+      </div>
+      <ol class="embudo rv">
+        <li style="--w:100%"><b>Alcance</b><span>Reels y anuncios que te hacen visible en tu zona</span></li>
+        <li style="--w:86%"><b>Interés</b><span>Contenido que muestra por qué elegirte</span></li>
+        <li style="--w:72%"><b>Conversación</b><span>Te escriben y el agente IA responde al instante</span></li>
+        <li style="--w:58%"><b>Venta</b><span>Seguimiento hasta cerrar</span></li>
+        <li style="--w:44%"><b>Recompra</b><span>Reseñas, referidos y clientes que vuelven</span></li>
+      </ol>
     </div>
+
+    <ul class="compromisos rv">
+      <li>Mes a mes, sin permanencia</li>
+      <li>Tú apruebas todo</li>
+      <li>El contenido y las cuentas son tuyos</li>
+    </ul>
   </div>
 </section>
 
