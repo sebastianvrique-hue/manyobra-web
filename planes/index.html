@@ -1583,6 +1583,32 @@
       .plan, .plan.top { box-shadow: none !important; }
       .datos-clave { background: none; backdrop-filter: none; }
     }
+
+    /* Planes compactos: el detalle se pliega y se abre con "Ver todo lo que incluye" */
+    .planes.plegable .plan ul.entregables.pro { overflow: hidden; transition: max-height .75s cubic-bezier(.2,.7,.2,1); }
+    .planes.plegable.plegado .plan ul.entregables.pro { max-height: var(--tope, 380px); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+    .ver-todo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; margin: -.2rem 0 1.1rem; padding: .75rem 1rem; border: 1px dashed rgba(214,196,143,.5); border-radius: 12px; font-size: .88rem; font-weight: 700; color: var(--gold); text-align: center; transition: background .2s, border-color .2s; }
+    .ver-todo:hover { background: rgba(214,196,143,.08); border-style: solid; }
+    .ver-todo:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .ver-todo small { font-size: .78rem; font-weight: 600; color: var(--faint); }
+    .ver-todo svg { width: 14px; height: 14px; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .ver-todo[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    /* Barra fija en celular: sobre los planes muestra el plan abierto y su botón */
+    .barra-accion .ba-plan, .barra-accion .ba-wa { display: none; }
+    .barra-accion.modo-plan > p:not(.ba-plan), .barra-accion.modo-plan > a[href="#planes"], .barra-accion.modo-plan > .wa-ico { display: none; }
+    .barra-accion.modo-plan .ba-plan { display: block; animation: ba-entra .35s ease; }
+    .barra-accion.modo-plan .ba-wa { display: inline-flex; animation: ba-entra .35s ease; }
+    .barra-accion .ba-plan b { display: block; color: var(--bone); font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .barra-accion .ba-plan span { font-size: .8rem; color: var(--gold); font-weight: 700; }
+    .barra-accion .ba-wa svg { width: 18px; height: 18px; }
+    .barra-accion.modo-plan { border-color: rgba(214,196,143,.45); box-shadow: 0 14px 40px -10px rgba(0,0,0,.8), 0 0 30px -12px rgba(214,196,143,.45); }
+    @keyframes ba-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    @media print {
+      .planes.plegable .plan ul.entregables.pro { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; overflow: visible !important; }
+      .ver-todo { display: none !important; }
+    }
   </style>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9JF1L3ZJD"></script>
@@ -2691,21 +2717,144 @@
     elegir(top < 0 ? 0 : top, false);
   })();
 
-  // Barra fija en celular: aparece después de la portada y se esconde sobre
-  // los planes, el cierre y cuando el cotizador está abierto.
+  // Barra fija en celular. Antes de los planes invita a verlos; desde los
+  // planes en adelante muestra el plan abierto en las pestañas y su botón de
+  // WhatsApp (con el mismo mensaje que el botón de la tarjeta). Se esconde en
+  // la portada, en el cierre, con el cotizador abierto y cuando el botón
+  // "Elegir" de la tarjeta ya está a la vista.
   (function () {
     var barra = document.querySelector('.barra-accion');
     var hero = document.querySelector('.hero');
+    var seccion = document.getElementById('planes');
     if (!barra || !hero || !('IntersectionObserver' in window)) return;
-    var estado = { hero: true, planes: false, cierre: false };
-    var zonas = [[hero, 'hero'], [document.getElementById('planes'), 'planes'], [document.querySelector('.cierre'), 'cierre']];
+    var estado = { hero: true, cierre: false, elegir: false };
     var modal = document.getElementById('cz-modal');
-    function pintar() { barra.classList.toggle('ver', !estado.hero && !estado.planes && !estado.cierre && !(modal && modal.open)); }
-    zonas.forEach(function (z) {
+    var info = document.createElement('p'); info.className = 'ba-plan'; info.innerHTML = '<b></b><span></span>';
+    var wa = document.createElement('a'); wa.className = 'btn btn-main ba-wa'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.innerHTML = '<svg aria-hidden="true"><use href="#wa"/></svg>Confirmar';
+    barra.insertBefore(info, barra.firstChild); barra.appendChild(wa);
+    var visibles = new Set();
+    function activa() { return document.querySelector('.planes > .plan.activo') || document.querySelector('.planes > .plan.top'); }
+    function pintar() {
+      var card = activa();
+      var enPlanes = seccion && seccion.getBoundingClientRect().top < innerHeight * .6;
+      var boton = card && card.querySelector(':scope > a[data-plan]');
+      barra.classList.toggle('modo-plan', !!(enPlanes && card && boton));
+      if (enPlanes && card && boton) {
+        var nombre = boton.getAttribute('data-plan');
+        info.firstChild.textContent = nombre;
+        info.lastChild.textContent = ((card.querySelector('.valor > b') || {}).textContent || '') + ' al mes';
+        wa.href = boton.href; wa.setAttribute('data-plan', nombre);
+        wa.setAttribute('aria-label', 'Confirmar el plan ' + nombre + ' por WhatsApp');
+      }
+      var tapado = enPlanes && boton && visibles.has(boton);
+      barra.classList.toggle('ver', !estado.hero && !estado.cierre && !tapado && !(modal && modal.open));
+    }
+    [[hero, 'hero'], [document.querySelector('.cierre'), 'cierre']].forEach(function (z) {
       if (!z[0]) return;
       new IntersectionObserver(function (es) { estado[z[1]] = es[0].isIntersecting; pintar(); }).observe(z[0]);
     });
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); });
+      pintar();
+    });
+    document.querySelectorAll('.planes > .plan > a[data-plan]').forEach(function (b) { vo.observe(b); });
+    var pend = false;
+    window.addEventListener('scroll', function () {
+      if (pend) return; pend = true;
+      requestAnimationFrame(function () { pend = false; pintar(); });
+    }, { passive: true });
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.plan-tabs button')) setTimeout(pintar, 0); });
     if (modal) new MutationObserver(pintar).observe(modal, { attributes: true, attributeFilter: ['open'] });
+    pintar();
+  })();
+
+  // Planes compactos: cada tarjeta muestra lo esencial y el detalle se
+  // despliega con "Ver todo lo que incluye". Se abren y cierran juntas para
+  // poder comparar lado a lado.
+  (function () {
+    var cont = document.querySelector('.planes');
+    if (!cont) return;
+    var listas = [].slice.call(cont.querySelectorAll(':scope > .plan > ul.entregables.pro'));
+    if (!listas.length) return;
+    var TOPE = 380;
+    var flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    cont.classList.add('plegable', 'plegado');
+    var botones = listas.map(function (ul, k) {
+      ul.id = ul.id || 'incluye-' + k;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ver-todo';
+      b.setAttribute('aria-controls', ul.id); b.setAttribute('aria-expanded', 'false');
+      ul.parentNode.insertBefore(b, ul.nextSibling);
+      b.addEventListener('click', function () { alternar(b); });
+      return b;
+    });
+    function ocultos(ul, corte) {
+      // Medido con todo abierto: ítems que quedan bajo el corte.
+      var tope = ul.getBoundingClientRect().top + corte - 20, n = 0;
+      [].forEach.call(ul.children, function (li) { if (!li.classList.contains('grupo') && li.getBoundingClientRect().bottom > tope) n++; });
+      return n;
+    }
+    function rotular(abierto) {
+      if (abierto === undefined) abierto = !cont.classList.contains('plegado');
+      botones.forEach(function (b, k) {
+        var n = b._n;
+        b.innerHTML = abierto ? 'Ver menos ' + flecha : 'Ver todo lo que incluye' + (n ? ' <small>+' + n + '</small>' : '') + ' ' + flecha;
+        b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      });
+    }
+    function medir() {
+      var plegado = cont.classList.contains('plegado');
+      cont.classList.remove('plegado');
+      // En escritorio las tres tarjetas van lado a lado: el corte de cada una
+      // se ajusta para que los botones queden alineados.
+      var tops = listas.map(function (ul) { ul.style.transition = 'none'; ul.style.maxHeight = 'none'; return ul.getBoundingClientRect().top; });
+      var cards = listas.map(function (ul) { return ul.closest('.plan').getBoundingClientRect().top; });
+      var enFila = cards.every(function (c) { return Math.abs(c - cards[0]) < 60; }); // el recomendado va 18px más arriba
+      var maxTop = Math.max.apply(null, tops);
+      listas.forEach(function (ul, k) {
+        var corte = enFila ? TOPE + (maxTop - tops[k]) : TOPE;
+        ul.style.setProperty('--tope', corte + 'px');
+        botones[k]._n = ocultos(ul, corte);
+      });
+      listas.forEach(function (ul) { ul.style.maxHeight = ''; void ul.offsetHeight; ul.style.transition = ''; });
+      if (plegado) cont.classList.add('plegado');
+      rotular();
+    }
+    function alternar(b) {
+      var abrir = cont.classList.contains('plegado');
+      if (abrir) {
+        listas.forEach(function (ul) { ul.style.maxHeight = ul.scrollHeight + 'px'; });
+        cont.classList.remove('plegado');
+        setTimeout(function () { listas.forEach(function (ul) { ul.style.maxHeight = 'none'; }); }, 800);
+      } else {
+        listas.forEach(function (ul) { ul.style.maxHeight = ul.scrollHeight + 'px'; void ul.offsetHeight; });
+        requestAnimationFrame(function () {
+          listas.forEach(function (ul) { ul.style.maxHeight = ''; });
+          cont.classList.add('plegado');
+        });
+        setTimeout(function () {
+          var r = b.getBoundingClientRect();
+          if (r.top < 80 || r.bottom > innerHeight) window.scrollBy({ top: r.top - innerHeight * .55, behavior: 'smooth' });
+        }, 780);
+      }
+      rotular(abrir);
+      if (window.gtag) gtag('event', abrir ? 'ver_detalle_planes' : 'ocultar_detalle_planes');
+    }
+    medir();
+    window.addEventListener('load', medir);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(medir, 200); });
+    // En celular las tarjetas ocultas por las pestañas no se pueden medir: se recalcula al cambiar de plan.
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.plan-tabs button') && cont.classList.contains('plegado')) setTimeout(medir, 0); });
+    var antesDeImprimir = null;
+    window.addEventListener('beforeprint', function () {
+      antesDeImprimir = cont.classList.contains('plegado');
+      cont.classList.remove('plegado'); listas.forEach(function (ul) { ul.style.maxHeight = 'none'; }); rotular(true);
+    });
+    window.addEventListener('afterprint', function () {
+      if (antesDeImprimir) { listas.forEach(function (ul) { ul.style.maxHeight = ''; }); cont.classList.add('plegado'); rotular(false); }
+      antesDeImprimir = null;
+    });
   })();
 
   // Celular: aviso "Desliza" sobre los carruseles (resultados y beneficios de Selder).
@@ -2721,6 +2870,8 @@
     function ga(nombre, datos) { if (window.gtag) gtag('event', nombre, datos || {}); }
     function meta(nombre, datos, propio) { if (window.fbq) fbq(propio ? 'trackCustom' : 'track', nombre, datos || {}); }
     var planDe = function (el) {
+      var dp = el && el.getAttribute && el.getAttribute('data-plan');
+      if (dp) return dp;
       var card = el && el.closest && el.closest('.plan');
       var h = card && card.querySelector('h3');
       return h ? h.firstChild.textContent.trim() : '';
