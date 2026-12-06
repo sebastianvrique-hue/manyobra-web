@@ -29,6 +29,8 @@ deployment:
     - /bin/cp agente-ia/index.html $DEPLOYPATH/agente-ia/
     - /bin/mkdir -p $DEPLOYPATH/construccion
     - /bin/cp construccion/index.html $DEPLOYPATH/construccion/
+    - /bin/mkdir -p $DEPLOYPATH/sebavega
+    - /bin/cp sebavega/index.html $DEPLOYPATH/sebavega/
     - /bin/cp logo.png $DEPLOYPATH
     - /bin/cp favicon.svg $DEPLOYPATH
     - /bin/cp apple-touch-icon.png $DEPLOYPATH
