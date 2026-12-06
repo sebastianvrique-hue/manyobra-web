@@ -371,6 +371,50 @@
     .embudo-wrap.solo h2 { margin: .2rem 0 .8rem; }
     .reel-info .label.acc { color: var(--accent); }
 
+
+    /* ===== Ronda 2 de diseño ===== */
+    body::after { content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    .topbar { transition: padding .3s, border-color .3s, background .3s; }
+    .topbar.scrolled { padding: 14px 0; background: rgba(11,11,11,.9); }
+    .topbar .mono { transition: transform .3s; }
+    .topbar.scrolled .mono { transform: scale(.9); }
+
+    #planes { position: relative; overflow: hidden; }
+    #planes::before { content: ''; position: absolute; width: 900px; height: 600px; left: 50%; top: 55%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(255,107,74,.12), rgba(255,107,74,0) 65%); pointer-events: none; }
+    #planes .wrap { position: relative; }
+    .plan-precio b { font-variant-numeric: tabular-nums; }
+
+    .reel-vid video { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .reel:hover .reel-vid video { transform: scale(1.04); }
+    .reel-vid.previa .reel-play { background: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(0,0,0,.45)); }
+    .reel-vid.previa .reel-play i { transform: scale(.85); opacity: .85; }
+    .reel { transition: border-color .25s, transform .35s cubic-bezier(.2,.7,.2,1); }
+    .reel:hover { border-color: rgba(255,107,74,.6); }
+    .reel-sonido { position: absolute; top: 10px; right: 10px; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(0,0,0,.6); border-radius: 100px; padding: .25rem .55rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .reel-vid.previa .reel-sonido { opacity: 1; }
+
+    .logos { display: block; margin-top: 48px; padding-top: 32px; }
+    .logos .label { display: block; text-align: center; margin-bottom: 18px; }
+    .logos-cinta { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .logos-track { display: flex; align-items: center; gap: 56px; width: max-content; animation: cinta 30s linear infinite; }
+    .logos-cinta:hover .logos-track { animation-play-state: paused; }
+    .logos-track img { height: 48px; }
+
+    .faq details { transition: background .3s; }
+    .faq summary { transition: color .2s, padding .3s; }
+    .faq summary:hover { color: var(--accent); }
+    .faq details .resp { overflow: hidden; height: 0; transition: height .4s cubic-bezier(.2,.7,.2,1); }
+    .faq details[open] .resp { height: auto; }
+
+    .mock { transform-style: preserve-3d; will-change: transform; }
+    .mock.tilt { animation: none; transition: transform .15s ease-out; }
+    .hero .grid > div:last-child { perspective: 1000px; }
+    .magnet { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+
+    .eyebrow::before { animation: punto-vivo 2.4s ease-in-out infinite; }
+    @keyframes punto-vivo { 50% { box-shadow: 0 0 0 5px rgba(255,107,74,.18); } }
+
     /* Barra fija en celular */
     .barra-movil { display: none; }
 
@@ -386,6 +430,8 @@
       .titulo-anim .w { animation: none; opacity: 1; transform: none; filter: none; }
       .js .embudo li { transform: none; opacity: 1; }
       .gotas { display: none; }
+      .logos-track, .eyebrow::before { animation: none !important; }
+      body::after { display: none; }
       html { scroll-behavior: auto; }
     }
 
@@ -438,6 +484,8 @@
       .plan:hover { transform: none; }
       .planes-hint { display: block; }
       .mock-chart { display: none; }
+      .logos-track { gap: 36px; }
+      .logos-track img { height: 36px; }
       .barra-movil { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; gap: 8px; padding: 8px; border-radius: 100px; background: rgba(20,20,20,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line-2); }
       .barra-movil a { flex: 1; text-align: center; padding: .8rem; border-radius: 100px; font-weight: 700; font-size: .92rem; text-decoration: none; }
       .barra-movil a:first-child { background: var(--bone); color: var(--ink); }
@@ -653,12 +701,21 @@
     </div>
 
     <div class="logos rv" aria-label="Algunas marcas con las que trabajo">
+      <span class="label">Marcas con las que trabajo</span>
+      <div class="logos-cinta"><div class="logos-track">
       <img src="/assets/marcas/s-sudamericana.webp" alt="Sudamericana" loading="lazy">
       <img src="/assets/marcas/pavimentos-myc.png" alt="Pavimentos M&amp;C" loading="lazy">
       <img src="/assets/marcas/piscinas-hormigon.jpg" alt="Piscinas Hormigón" loading="lazy">
       <img src="/assets/marcas/aridos-lomas-blancas.png" alt="Áridos Lomas Blancas" loading="lazy">
       <img src="/assets/marcas/landspace.png" alt="Landspace" loading="lazy">
       <img src="/assets/marcas/pedro-campos.png" alt="Pedro Campos Obras Menores" loading="lazy">
+      <img src="/assets/marcas/s-sudamericana.webp" aria-hidden="true" alt="Sudamericana" loading="lazy">
+      <img src="/assets/marcas/pavimentos-myc.png" aria-hidden="true" alt="Pavimentos M&amp;C" loading="lazy">
+      <img src="/assets/marcas/piscinas-hormigon.jpg" aria-hidden="true" alt="Piscinas Hormigón" loading="lazy">
+      <img src="/assets/marcas/aridos-lomas-blancas.png" aria-hidden="true" alt="Áridos Lomas Blancas" loading="lazy">
+      <img src="/assets/marcas/landspace.png" aria-hidden="true" alt="Landspace" loading="lazy">
+      <img src="/assets/marcas/pedro-campos.png" aria-hidden="true" alt="Pedro Campos Obras Menores" loading="lazy">
+      </div></div>
     </div>
   </div>
 </section>
@@ -691,9 +748,9 @@
       <h2>Lo que más me preguntan.</h2>
     </div>
     <div class="faq rv">
-      <details><summary>¿Trabajas con mi rubro?</summary><p>Muy probablemente sí. El método funciona en cualquier negocio que venda un producto o servicio; lo que cambia es el mensaje y los canales. En la primera conversación te digo con honestidad si te puedo ayudar.</p></details>
-      <details><summary>¿La inversión en anuncios está incluida?</summary><p>No. Lo que se paga a Meta o Google va aparte y lo pagas tú directo a la plataforma. Te recomiendo un monto según tu zona y tu meta, y lo puedes subir o bajar cuando quieras.</p></details>
-      <details><summary>¿Qué pasa si quiero terminar?</summary><p>Me avisas con 15 días de anticipación y listo. Sin multas, y todo lo creado sigue siendo tuyo.</p></details>
+      <details><summary>¿Trabajas con mi rubro?</summary><div class="resp"><p>Muy probablemente sí. El método funciona en cualquier negocio que venda un producto o servicio; lo que cambia es el mensaje y los canales. En la primera conversación te digo con honestidad si te puedo ayudar.</p></div></details>
+      <details><summary>¿La inversión en anuncios está incluida?</summary><div class="resp"><p>No. Lo que se paga a Meta o Google va aparte y lo pagas tú directo a la plataforma. Te recomiendo un monto según tu zona y tu meta, y lo puedes subir o bajar cuando quieras.</p></div></details>
+      <details><summary>¿Qué pasa si quiero terminar?</summary><div class="resp"><p>Me avisas con 15 días de anticipación y listo. Sin multas, y todo lo creado sigue siendo tuyo.</p></div></details>
     </div>
   </div>
 </section>
@@ -812,6 +869,84 @@
       emb.appendChild(g);
     }
 
+
+    // Precios que cuentan al aparecer
+    var fmt = new Intl.NumberFormat('es-CL');
+    var precios = document.querySelectorAll('.plan-precio b');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var vistos = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          vistos.unobserve(e.target);
+          var el = e.target, fin = Number(el.textContent.replace(/[^0-9]/g, '')), t0 = null;
+          if (!fin) return;
+          function paso(t) {
+            if (!t0) t0 = t;
+            var k = Math.min((t - t0) / 1100, 1), v = 1 - Math.pow(1 - k, 3);
+            el.textContent = '$' + fmt.format(Math.round(fin * v / 1000) * 1000);
+            if (k < 1) requestAnimationFrame(paso); else el.textContent = '$' + fmt.format(fin);
+          }
+          requestAnimationFrame(paso);
+        });
+      }, { threshold: .6 });
+      precios.forEach(function (p) { vistos.observe(p); });
+    }
+
+    // Vista previa de video al pasar el mouse (solo con mouse)
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('#portafolio .reel-vid').forEach(function (rv) {
+        var v = rv.querySelector('video'), et = document.createElement('span');
+        et.className = 'reel-sonido'; et.textContent = 'Vista previa · sin sonido'; rv.appendChild(et);
+        rv.addEventListener('mouseenter', function () {
+          if (v.controls) return;
+          v.muted = true; v.preload = 'auto'; rv.classList.add('previa');
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        });
+        rv.addEventListener('mouseleave', function () {
+          if (v.controls) return;
+          v.pause(); rv.classList.remove('previa');
+        });
+      });
+    }
+
+    // Preguntas que se abren suave
+    document.querySelectorAll('.faq details').forEach(function (d) {
+      var r = d.querySelector('.resp'), sm = d.querySelector('summary');
+      sm.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (d.open) {
+          r.style.height = r.scrollHeight + 'px';
+          requestAnimationFrame(function () { r.style.height = '0px'; });
+          setTimeout(function () { d.open = false; r.style.height = ''; }, 400);
+        } else {
+          d.open = true; r.style.height = '0px';
+          requestAnimationFrame(function () { r.style.height = r.scrollHeight + 'px'; });
+          setTimeout(function () { r.style.height = 'auto'; }, 400);
+        }
+      });
+    });
+
+    // Mockup 3D y botones magnéticos (solo con mouse)
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var mk = document.querySelector('.mock');
+      if (mk) {
+        mk.addEventListener('pointermove', function (e) {
+          var r = mk.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          mk.classList.add('tilt');
+          mk.style.transform = 'rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateZ(0)';
+        });
+        mk.addEventListener('pointerleave', function () { mk.style.transform = ''; mk.classList.remove('tilt'); });
+      }
+      document.querySelectorAll('.btn-main').forEach(function (b) {
+        b.classList.add('magnet');
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
+    }
+
     // Barra superior con borde al bajar
     var top = document.querySelector('.topbar');
     addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 10); }, { passive: true });
@@ -855,7 +990,7 @@
         var v = btn.parentNode.querySelector('video');
         videos.forEach(function (o) { if (o !== v) { o.pause(); } });
         document.querySelectorAll('.reel-play').forEach(function (b) { b.hidden = false; });
-        v.controls = true; btn.hidden = true; v.play();
+        v.muted = false; v.parentNode.classList.remove('previa'); v.controls = true; btn.hidden = true; v.play();
       });
     });
   })();
