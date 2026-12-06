@@ -41,6 +41,7 @@
   <meta name="twitter:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
   <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro, mes a mes y sin permanencia, con contenido, Meta Ads, Google Ads, página web, agente IA en WhatsApp y Selder, nuestra app." />
 
+  <link rel="preload" as="image" href="/planes/img/maestro-hero.webp" fetchpriority="high" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0A0A0A" />
 
@@ -1609,6 +1610,20 @@
       .planes.plegable .plan ul.entregables.pro { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; overflow: visible !important; }
       .ver-todo { display: none !important; }
     }
+
+    .planes .plan ul.entregables { grid-template-columns: minmax(0, 1fr); }
+    /* Tablet horizontal y laptops chicos: los tres planes lado a lado, compactos */
+    @media (min-width: 900px) and (max-width: 1080px) {
+      .planes { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: none; gap: 12px; row-gap: 12px; }
+      .planes .plan { padding: 28px 16px 20px; }
+      .planes .plan.top { margin: -14px 0; padding-top: 42px; }
+      .planes .plan h3 { font-size: 1.2rem; }
+      .planes .plan .valor b { font-size: 2.15rem; }
+      .planes .badge { left: 16px; }
+      .planes .plan .auto-cab { flex-wrap: wrap; }
+      .planes .plan .spec { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; }
+      .planes .plan .spec span { min-width: 0; padding-left: 2px; padding-right: 2px; font-size: .66rem; }
+    }
   </style>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9JF1L3ZJD"></script>
@@ -1652,7 +1667,7 @@
 
 <!-- PORTADA -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/planes/maestro-hero.jpg" alt="" width="1920" height="1080" fetchpriority="high" /></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/planes/img/maestro-hero.webp" alt="" width="1920" height="1080" fetchpriority="high" /></div>
   <div class="hero-sweep" aria-hidden="true"></div>
   <div class="wrap">
     <div>
@@ -1927,19 +1942,19 @@
 
     <div class="casos rv stagger">
       <article class="caso">
-        <div class="caso-cab"><img src="/assets/marcas/pavimentos-myc.png" alt="Logo de Pavimentos M&amp;C" loading="lazy" /><div><b>Pavimentos M&amp;C</b><span>Pavimentación · Santiago</span></div></div>
+        <div class="caso-cab"><img src="/planes/img/pavimentos-myc.webp" alt="Logo de Pavimentos M&amp;C" loading="lazy" /><div><b>Pavimentos M&amp;C</b><span>Pavimentación · Santiago</span></div></div>
         <div class="caso-num"><b data-count="886">886</b><span>conversaciones en 90 días</span><em class="sube">+98% vs. trimestre anterior</em></div>
         <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$1.058</i><i class="ahora" style="--w:71%"><em>Ahora</em>$750</i></div></div>
         <p class="caso-dato">Mejor campaña: <b>Proyecto Maipú, 386 conversaciones a $471 cada una.</b></p>
       </article>
       <article class="caso">
-        <div class="caso-cab"><img src="/assets/marcas/landspace.png" alt="Logo de Landspace" loading="lazy" /><div><b>Landspace</b><span>Casas llave en mano</span></div></div>
+        <div class="caso-cab"><img src="/planes/img/landspace.webp" alt="Logo de Landspace" loading="lazy" /><div><b>Landspace</b><span>Casas llave en mano</span></div></div>
         <div class="caso-num"><b data-count="262">262</b><span>conversaciones en 90 días</span><em class="sube">+93% vs. trimestre anterior</em></div>
         <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$2.039</i><i class="ahora" style="--w:100%"><em>Ahora</em>$2.055</i></div></div>
         <p class="caso-dato">Casi el doble de consultas para obras de alto valor, <b>al mismo costo por contacto.</b></p>
       </article>
       <article class="caso">
-        <div class="caso-cab"><img src="/assets/marcas/pedro-campos.png" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><div><b>Pedro Campos</b><span>Carpintería y obras menores · Temuco</span></div></div>
+        <div class="caso-cab"><img src="/planes/img/pedro-campos.webp" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><div><b>Pedro Campos</b><span>Carpintería y obras menores · Temuco</span></div></div>
         <div class="caso-num"><b data-count="242">242</b><span>conversaciones en 90 días</span><em class="sube">+20% vs. trimestre anterior</em></div>
         <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$1.245</i><i class="ahora" style="--w:73%"><em>Ahora</em>$910</i></div></div>
         <p class="caso-dato">Más consultas <b>invirtiendo menos que el trimestre anterior.</b></p>
@@ -1956,11 +1971,11 @@
     <div class="prueba">
       <div class="logos rv stagger">
         <figure><img src="/assets/marcas/s-sudamericana.webp" alt="Logo de S Sudamericana" loading="lazy" /><figcaption><b>S Sudamericana</b><span>Ingeniería eléctrica, obras civiles y montaje industrial para empresas</span></figcaption></figure>
-        <figure><img src="/assets/marcas/pavimentos-myc.png" alt="Logo de Pavimentos M&amp;C" loading="lazy" /><figcaption><b>Pavimentos M&amp;C</b><span>Pavimentación</span></figcaption></figure>
-        <figure><img src="/assets/marcas/piscinas-hormigon.jpg" alt="Logo de Piscinas Hormigón" loading="lazy" /><figcaption><b>Piscinas Hormigón</b><span>Construcción de piscinas de hormigón</span></figcaption></figure>
-        <figure><img src="/assets/marcas/aridos-lomas-blancas.png" alt="Logo de Áridos Lomas Blancas" loading="lazy" /><figcaption><b>Áridos Lomas Blancas</b><span>Venta y despacho de áridos</span></figcaption></figure>
-        <figure><img src="/assets/marcas/landspace.png" alt="Logo de Landspace" loading="lazy" /><figcaption><b>Landspace</b><span>Arquitectura y construcción de casas llave en mano</span></figcaption></figure>
-        <figure><img src="/assets/marcas/pedro-campos.png" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><figcaption><b>Pedro Campos</b><span>Carpintería y obras menores en Temuco</span></figcaption></figure>
+        <figure><img src="/planes/img/pavimentos-myc.webp" alt="Logo de Pavimentos M&amp;C" loading="lazy" /><figcaption><b>Pavimentos M&amp;C</b><span>Pavimentación</span></figcaption></figure>
+        <figure><img src="/planes/img/piscinas-hormigon.webp" alt="Logo de Piscinas Hormigón" loading="lazy" /><figcaption><b>Piscinas Hormigón</b><span>Construcción de piscinas de hormigón</span></figcaption></figure>
+        <figure><img src="/planes/img/aridos-lomas-blancas.webp" alt="Logo de Áridos Lomas Blancas" loading="lazy" /><figcaption><b>Áridos Lomas Blancas</b><span>Venta y despacho de áridos</span></figcaption></figure>
+        <figure><img src="/planes/img/landspace.webp" alt="Logo de Landspace" loading="lazy" /><figcaption><b>Landspace</b><span>Arquitectura y construcción de casas llave en mano</span></figcaption></figure>
+        <figure><img src="/planes/img/pedro-campos.webp" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><figcaption><b>Pedro Campos</b><span>Carpintería y obras menores en Temuco</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -2167,19 +2182,19 @@
       </div>
       <div class="guias">
         <div class="guia">
-          <span class="regalo-portada"><img src="playbook-portada.jpg" alt="Portada del playbook Cierra más obras por WhatsApp en 5 pasos" loading="lazy" width="700" height="990"></span>
+          <span class="regalo-portada"><img src="/planes/img/playbook-portada.webp" alt="Portada del playbook Cierra más obras por WhatsApp en 5 pasos" loading="lazy" width="700" height="990"></span>
           <span class="num">N°1</span>
           <b>Cierra más obras por WhatsApp</b>
           <small>Responder, calificar, agendar la visita y hacer seguimiento.</small>
         </div>
         <div class="guia">
-          <span class="regalo-portada"><img src="playbook-cotizacion-portada.jpg" alt="Portada del playbook Cotizaciones que cierran obras en 6 pasos" loading="lazy" width="700" height="990"></span>
+          <span class="regalo-portada"><img src="/planes/img/playbook-cotizacion-portada.webp" alt="Portada del playbook Cotizaciones que cierran obras en 6 pasos" loading="lazy" width="700" height="990"></span>
           <span class="num">N°2</span>
           <b>Cotizaciones que cierran obras</b>
           <small>Calcular tu precio, armarla clara, dar 3 opciones y presentarla.</small>
         </div>
         <div class="guia">
-          <span class="regalo-portada"><img src="playbook-cierre-portada.jpg" alt="Portada del playbook Cierra la obra en 5 pasos" loading="lazy" width="700" height="990"></span>
+          <span class="regalo-portada"><img src="/planes/img/playbook-cierre-portada.webp" alt="Portada del playbook Cierra la obra en 5 pasos" loading="lazy" width="700" height="990"></span>
           <span class="num">N°3</span>
           <b>Cierra la obra</b>
           <small>Pedir el sí, responder objeciones y cobrar el anticipo.</small>
