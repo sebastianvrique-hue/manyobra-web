@@ -234,6 +234,7 @@
     .plan li { font-size: .93rem; padding-left: 1.5rem; position: relative; }
     .plan li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
     .plan .btn { justify-content: center; }
+    .planes-hint { display: none; text-align: center; font-size: .82rem; color: var(--faint); margin-top: 10px; }
 
     /* 08 Preguntas */
     .faq { max-width: 820px; }
@@ -362,6 +363,14 @@
     .cierre::before { animation: respirar 8s ease-in-out infinite; }
     @keyframes respirar { 50% { transform: translate(-50%, -50%) scale(1.15); opacity: .7; } }
 
+
+    .sellos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.6rem; }
+    .sellos li { font-size: .82rem; font-weight: 600; border: 1px solid var(--line-2); border-radius: 100px; padding: .4rem .85rem; background: rgba(20,20,20,.6); }
+    .sellos li::before { content: '✓ '; color: var(--accent); font-weight: 800; }
+    .embudo-wrap.solo { margin-top: 0; padding-top: 0; border-top: 0; }
+    .embudo-wrap.solo h2 { margin: .2rem 0 .8rem; }
+    .reel-info .label.acc { color: var(--accent); }
+
     /* Barra fija en celular */
     .barra-movil { display: none; }
 
@@ -423,6 +432,12 @@
       .cierre { padding: 88px 0 120px; }
       .acciones .btn { width: 100%; justify-content: center; }
       footer { padding-bottom: 96px; }
+      .planes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; max-width: none; margin: 0 -22px; padding: 16px 22px 8px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .planes::-webkit-scrollbar { display: none; }
+      .plan { scroll-snap-align: center; padding: 26px 22px; }
+      .plan:hover { transform: none; }
+      .planes-hint { display: block; }
+      .mock-chart { display: none; }
       .barra-movil { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; gap: 8px; padding: 8px; border-radius: 100px; background: rgba(20,20,20,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line-2); }
       .barra-movil a { flex: 1; text-align: center; padding: .8rem; border-radius: 100px; font-weight: 700; font-size: .92rem; text-decoration: none; }
       .barra-movil a:first-child { background: var(--bone); color: var(--ink); }
@@ -454,11 +469,16 @@
         <div class="eyebrow">Presentación · Sebastián Vega Riquelme</div>
         <h1 class="titulo-anim">Hago que tu negocio <span class="serif">se vea,</span> se elija <span class="acc">y venda.</span></h1>
         <div class="rota" aria-live="off">Para <span class="rota-w"><span class="on">restaurantes</span><span>clínicas y estética</span><span>tiendas y comercio</span><span>constructoras</span><span>inmobiliarias</span><span>profesionales</span></span></div>
-        <p class="lead">Contenido, anuncios y sistemas de venta para negocios de cualquier rubro. Tú atiendes a tus clientes; yo me encargo de que lleguen más, y de que lleguen listos para comprar.</p>
+        <p class="lead">Contenido, anuncios y WhatsApp con IA para que te lleguen más clientes. Mes a mes, sin permanencia.</p>
         <div class="acciones">
-          <a class="btn btn-main wa" href="https://wa.me/56956747949" target="_blank" rel="noopener">Hablemos de tu negocio →</a>
-          <a class="btn" href="#metodo">Ver cómo trabajo</a>
+          <a class="btn btn-main" href="#planes">Ver planes y precios →</a>
+          <a class="btn wa" href="https://wa.me/56956747949" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
         </div>
+        <ul class="sellos">
+          <li>Certificado Meta</li>
+          <li>Certificado Google Ads</li>
+          <li>Mes a mes</li>
+        </ul>
       </div>
       <div class="mock rv" aria-hidden="true">
         <div class="mock-top"><span class="mock-dot"></span><b>Tu WhatsApp</b><span class="mock-hoy">hoy</span><em>Ejemplo</em></div>
@@ -475,20 +495,6 @@
       </div>
     </div>
   </div>
-  <div class="wrap">
-    <nav class="indice" aria-label="Contenido de la presentación">
-                <ol>
-          <li><a href="#yo"><span>01</span>Quién soy</a></li>
-          <li><a href="#problema"><span>02</span>Lo que frena a tu negocio</a></li>
-          <li><a href="#metodo"><span>03</span>El método</a></li>
-          <li><a href="#servicios"><span>04</span>Qué hago</a></li>
-          <li><a href="#trabajo"><span>05</span>Trabajo real y portafolio</a></li>
-          <li><a href="#partir"><span>06</span>Cómo partimos</a></li>
-          <li><a href="#planes"><span>07</span>Planes</a></li>
-          <li><a href="#preguntas"><span>08</span>Preguntas</a></li>
-        </ol>
-      </nav>
-  </div>
   <div class="rubros-cinta" aria-hidden="true">
     <div class="track">
       <span>Restaurantes</span><span>Construcción</span><span>Salud y estética</span><span>Comercio</span><span>Servicios profesionales</span><span>Inmobiliarias</span><span>Educación</span><span>Turismo</span><span>Talleres y oficios</span><span>Tiendas online</span>
@@ -497,127 +503,40 @@
   </div>
 </section>
 
-<!-- 01 QUIÉN SOY -->
-<section id="yo">
-  <div class="wrap">
-    <div class="yo">
-      <aside class="yo-card rv">
-        <div class="mono" aria-hidden="true">SV</div>
-        <h3>Sebastián Vega Riquelme</h3>
-        <p>Estratega de marketing y ventas. Creo contenido, lanzo anuncios y armo los sistemas que convierten seguidores en clientes.</p>
-        <ul>
-          <li><span>Base</span>Chile</li>
-          <li><span>Trabajo con</span>Pymes de todo rubro</li>
-          <li><span>Certificado</span>Meta y Google Ads</li>
-          <li><span>Modalidad</span>Mes a mes</li>
-          <li><span>Contacto</span>+56 9 5674 7949</li>
-        </ul>
-        <div class="certs" aria-label="Certificaciones">
-          <span class="cert">Certificado Meta</span>
-          <span class="cert">Certificado Google Ads</span>
-        </div>
-      </aside>
-      <div class="yo-texto rv">
-        <div class="eyebrow">01 · Quién soy</div>
-        <h2>No vendo likes. <span class="dim">Vendo clientes nuevos.</span></h2>
-        <p>Soy Sebastián Vega Riquelme, pero todos me dicen Seba. Llevo años ayudando a negocios chilenos a crecer en redes: desde un local de sushi en Villa Alemana hasta empresas de construcción en todo el país. Fundé y dirijo una agencia de marketing, y ahora abro mi trabajo a <b>negocios de cualquier rubro</b>. Estoy <b>certificado por Meta y Google Ads</b>, así que tus campañas las maneja alguien que conoce las plataformas por dentro.</p>
-        <p>Lo que aprendí es simple: a la mayoría no le falta publicar más. Le falta <b>un sistema</b> que conecte lo que publica con lo que vende. Eso es lo que armo contigo.</p>
-        <p class="cita">“Si no se traduce en mensajes, cotizaciones o ventas, no está funcionando.”</p>
-        <p>Trabajo cerca, con reportes claros y sin letra chica. Tú apruebas; yo produzco, publico, mido y mejoro cada mes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 EL PROBLEMA -->
-<section id="problema">
+<!-- PLANES -->
+<section id="planes">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow">02 · Lo que frena a tu negocio</div>
-      <h2>Tienes un buen producto. <span class="dim">El problema es que no se nota.</span></h2>
-      <p class="lead">Estos cuatro problemas se repiten en casi todos los negocios que conozco, sin importar el rubro.</p>
+      <div class="eyebrow">Planes y precios</div>
+      <h2>Tres planes. <span class="dim">Mes a mes, sin permanencia.</span></h2>
+      <p class="lead">Partes con el que calce con tu etapa y subes cuando lo necesites.</p>
     </div>
-    <div class="dolores rv">
-      <div class="dolor"><span class="num">01</span><h3>Publicas sin estrategia</h3><p>Subes cosas cuando hay tiempo, sin saber a quién le hablas ni qué quieres que haga.</p><span class="fix">Contenido con un objetivo por pieza</span></div>
-      <div class="dolor"><span class="num">02</span><h3>Los anuncios gastan, no venden</h3><p>“Promocionas” publicaciones y llegan likes, pero no clientes.</p><span class="fix">Campañas armadas para vender</span></div>
-      <div class="dolor"><span class="num">03</span><h3>Los mensajes se enfrían</h3><p>Llegan consultas a cualquier hora y se responden tarde, o nunca.</p><span class="fix">Respuesta y seguimiento automático</span></div>
-      <div class="dolor"><span class="num">04</span><h3>No sabes qué funciona</h3><p>No hay números claros: no sabes cuánto te cuesta cada cliente.</p><span class="fix">Reporte mensual con cifras reales</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 MÉTODO -->
-<section id="metodo">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">03 · El método</div>
-      <h2>Tres pasos para convertir <span class="serif">desconocidos</span> en clientes.</h2>
-      <p class="lead">Nadie compra la primera vez que te ve. Por eso cada pieza de contenido y cada anuncio tiene un lugar en el camino.</p>
-    </div>
-    <div class="metodo">
-      <article class="paso rv">
-        <div class="n">1</div>
-        <h3>Atención</h3>
-        <div class="sub">Que te vean</div>
-        <p>Contenido que detiene el scroll y anuncios que llegan a la gente correcta en tu zona.</p>
-        <ul><li>Reels y videos cortos</li><li>Anuncios de alcance</li><li>Ganchos que se recuerdan</li></ul>
+    <div class="planes">
+      <article class="plan rv">
+        <h3>Base</h3>
+        <p class="plan-desc">Para partir con contenido y anuncios.</p>
+        <div class="plan-precio"><b>$60.000</b><span>al mes · IVA incluido</span></div>
+        <ul><li>2 videos + 2 piezas gráficas al mes</li><li>10 anuncios al mes en Meta y Google</li><li>Instagram y Facebook optimizados</li><li>App para ver tus resultados</li><li>Reporte mensual</li></ul>
+        <a class="btn wa" data-plan="Base" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Base</a>
       </article>
-      <article class="paso rv">
-        <div class="n">2</div>
-        <h3>Confianza</h3>
-        <div class="sub">Que te elijan</div>
-        <p>Mostramos quién está detrás, cómo trabajas y qué dicen tus clientes. Así dejas de competir solo por precio.</p>
-        <ul><li>Testimonios y casos</li><li>Detrás de cámara</li><li>Retargeting a quien ya te vio</li></ul>
+      <article class="plan rv">
+        <h3>Constructor</h3>
+        <p class="plan-desc">Más contenido, más anuncios y tu página web.</p>
+        <div class="plan-precio"><b>$120.000</b><span>al mes · IVA incluido</span></div>
+        <ul><li>4 videos + 4 piezas gráficas al mes</li><li>20 anuncios al mes + retargeting</li><li>Página web con dominio y hosting por 1 año</li><li>Google Maps gestionado y reseñas</li><li>Reporte y reunión mensual</li></ul>
+        <a class="btn wa" data-plan="Constructor" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Constructor</a>
       </article>
-      <article class="paso rv">
-        <div class="n">3</div>
-        <h3>Decisión</h3>
-        <div class="sub">Que te compren</div>
-        <p>Ofertas claras, un llamado directo y un WhatsApp que responde rápido y hace seguimiento.</p>
-        <ul><li>Anuncios de conversión</li><li>Agente IA en WhatsApp</li><li>Seguimiento a quien no contesta</li></ul>
+      <article class="plan destacado rv">
+        <span class="plan-tag">Recomendado</span><h3>Llave en Mano</h3>
+        <p class="plan-desc">El sistema completo funcionando. Tú solo cierras.</p>
+        <div class="plan-precio"><b>$240.000</b><span>al mes · IVA incluido</span></div>
+        <p class="plan-todo">Todo lo de Constructor, y además:</p>
+        <ul><li>30 anuncios al mes en Meta y Google</li><li>Agente IA en tu WhatsApp 24/7</li><li>Seguimiento automático a quien no contesta</li><li>Pedido de reseñas y reactivación de clientes</li></ul>
+        <a class="btn btn-main wa" data-plan="Llave en Mano" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Llave en Mano</a>
       </article>
     </div>
-    <div class="medir rv"><b>Y todo se mide.</b> Cada mes revisamos qué trajo mensajes y ventas, cortamos lo que no rinde y le ponemos más a lo que sí.</div>
-  </div>
-</section>
-
-<!-- 04 SERVICIOS -->
-<section id="servicios">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">04 · Qué hago</div>
-      <h2>Todo lo que necesitas para vender en digital. <span class="dim">En un solo lugar.</span></h2>
-      <p class="lead">Armamos el paquete según tu negocio y tu etapa. Partes con lo esencial y sumas a medida que crece.</p>
-    </div>
-    <div class="servicios">
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Contenido</h3><p>Guiones, grabación y edición de reels, más piezas gráficas e historias con la cara de tu marca.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></div><h3>Anuncios en Meta y Google</h3><p>Campañas en Instagram, Facebook y Google pensadas para traer mensajes y ventas, no solo vistas. Manejadas por un especialista certificado.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Página web</h3><p>Una web o landing rápida, clara y hecha para convertir visitas en contactos.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>Agente IA en WhatsApp</h3><p>Responde al instante, filtra consultas y agenda, las 24 horas, con el tono de tu negocio.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><h3>Automatizaciones</h3><p>Seguimiento a quien no contestó, recordatorios, pedido de reseñas en Google y reactivación de clientes.</p></div>
-      <div class="serv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Reportes y app de seguimiento</h3><p>Ves tus resultados en una app propia y recibes un reporte con lo que funcionó y lo que viene.</p></div>
-    </div>
-    <p class="nota rv">También optimizo tu perfil de Instagram y tu ficha de Google, para que quien te busca encuentre algo que inspire confianza.</p>
-  </div>
-</section>
-
-<!-- RUBROS -->
-<section id="rubros">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">Para quién</div>
-      <h2>Funciona en cualquier negocio <span class="dim">que venda algo que vale la pena.</span></h2>
-    </div>
-    <div class="rubros rv">
-      <div class="rubro"><b>Restaurantes y comida</b><span>Más pedidos y mesas llenas.</span></div>
-      <div class="rubro"><b>Construcción y oficios</b><span>Cotizaciones de clientes serios.</span></div>
-      <div class="rubro"><b>Salud y estética</b><span>Agenda llena, menos horas vacías.</span></div>
-      <div class="rubro"><b>Comercio y tiendas</b><span>Ventas en local y online.</span></div>
-      <div class="rubro"><b>Servicios profesionales</b><span>Abogados, contadores, consultores.</span></div>
-      <div class="rubro"><b>Inmobiliarias</b><span>Interesados reales para cada proyecto.</span></div>
-      <div class="rubro"><b>Educación</b><span>Más matrículas e inscritos.</span></div>
-      <div class="rubro"><b>Turismo</b><span>Reservas directas, sin intermediarios.</span></div>
-    </div>
+    <p class="planes-hint">Desliza para ver los 3 planes →</p>
+    <p class="nota rv">La pauta (lo que pagas a Meta y Google para mostrar tus anuncios) va aparte y directo desde tu tarjeta: desde $50.000 al mes. Tú decides cuánto invertir y lo cambias cuando quieras.</p>
   </div>
 </section>
 
@@ -625,40 +544,13 @@
 <section id="trabajo">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow">05 · Trabajo real</div>
-      <h2>Lo dicen mejor <span class="serif">mis clientes</span> que yo.</h2>
-      <p class="lead">Testimonios y un portafolio con videos hechos para negocios de distintos rubros. Toca un video para verlo con sonido.</p>
+      <div class="eyebrow">Trabajo real</div>
+      <h2>Videos para <span class="serif">clientes reales.</span></h2>
     </div>
 
-    <div class="testimonios">
-      <article class="testimonio rv">
-        <div class="reel-vid">
-          <video src="/testimonios/reels/testimonio-carlos.mp4" poster="/testimonios/reels/testimonio-carlos.jpg" preload="none" playsinline></video>
-          <button type="button" class="reel-play" aria-label="Reproducir testimonio de Carlos"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>
-        </div>
-        <div class="testimonio-txt">
-          <span class="tag">Testimonio</span>
-          <h3>Carlos</h3>
-          <p>Bubble House &amp; Mandala Sushi · Villa Alemana</p>
-          <p class="label" style="margin-top:.6rem">Gastronomía</p>
-        </div>
-      </article>
-      <article class="testimonio rv">
-        <div class="reel-vid">
-          <video src="/testimonios/reels/testimonio-pedro.mp4" poster="/testimonios/reels/testimonio-pedro.jpg" preload="none" playsinline></video>
-          <button type="button" class="reel-play" aria-label="Reproducir testimonio de Pedro Campos"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>
-        </div>
-        <div class="testimonio-txt">
-          <span class="tag">Testimonio</span>
-          <h3>Pedro Campos</h3>
-          <p>Obras Menores · Temuco</p>
-          <p class="label" style="margin-top:.6rem">Construcción y carpintería</p>
-        </div>
-      </article>
-    </div>
 
     <div class="portafolio-head rv">
-      <div><span class="label">Portafolio</span><h3>Videos que hemos hecho</h3></div>
+      <div><span class="label">Toca un video para verlo con sonido</span></div>
       <div class="flechas"><button type="button" data-dir="-1" aria-label="Videos anteriores">←</button><button type="button" data-dir="1" aria-label="Videos siguientes">→</button></div>
     </div>
     <!-- Para sumar un video: copia un <article class="reel">, cambia el archivo, el rubro y el nombre.
@@ -676,6 +568,14 @@
       <article class="reel">
         <div class="reel-vid"><video src="/testimonios/reels/aguas-familia.mp4" poster="/testimonios/reels/aguas-familia.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Aguas al Sur del Mundo"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
         <div class="reel-info"><span class="label">Agua purificada</span><b>Aguas al Sur del Mundo</b></div>
+      </article>
+      <article class="reel">
+        <div class="reel-vid"><video src="/testimonios/reels/testimonio-pedro.mp4" poster="/testimonios/reels/testimonio-pedro.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir testimonio de Pedro Campos"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+        <div class="reel-info"><span class="label acc">Testimonio</span><b>Pedro Campos</b></div>
+      </article>
+      <article class="reel">
+        <div class="reel-vid ajustar"><video src="/testimonios/reels/testimonio-carlos.mp4" poster="/testimonios/reels/testimonio-carlos.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir testimonio de Carlos"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
+        <div class="reel-info"><span class="label acc">Testimonio</span><b>Carlos · Mandala Sushi</b></div>
       </article>
       <article class="reel">
         <div class="reel-vid"><video src="/testimonios/reels/landspace-buin.mp4" poster="/testimonios/reels/landspace-buin.jpg" preload="none" playsinline></video><button type="button" class="reel-play" aria-label="Reproducir video de Landspace"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button></div>
@@ -763,24 +663,13 @@
   </div>
 </section>
 
-<!-- 06 CÓMO PARTIMOS -->
-<section id="partir">
+<!-- CÓMO FUNCIONA -->
+<section id="como">
   <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">06 · Cómo partimos</div>
-      <h2>Cuatro pasos <span class="dim">y estás vendiendo.</span></h2>
-    </div>
-    <ol class="pasos rv">
-      <li><span class="label">Paso 1</span><h3>Conversamos</h3><p>30 minutos, sin compromiso.</p></li>
-      <li><span class="label">Paso 2</span><h3>Diagnóstico</h3><p>Reviso tus redes y tu competencia.</p></li>
-      <li><span class="label">Paso 3</span><h3>Propuesta</h3><p>Qué hacer y cuánto cuesta, por escrito.</p></li>
-      <li><span class="label">Paso 4</span><h3>Lanzamos</h3><p>Y mejoramos cada mes con números.</p></li>
-    </ol>
-
-    <div class="embudo-wrap">
+    <div class="embudo-wrap solo">
       <div class="embudo-head rv">
-        <span class="label">Lo que armamos</span>
-        <h3>Tu embudo de ventas</h3>
+        <div class="eyebrow">Cómo funciona</div>
+        <h2>Tu embudo de ventas, <span class="dim">armado por mí.</span></h2>
         <p>Cada pieza empuja a la gente un paso más cerca de comprarte.</p>
       </div>
       <ol class="embudo rv">
@@ -791,64 +680,19 @@
         <li style="--w:44%"><b>Recompra</b><span>Reseñas, referidos y clientes que vuelven</span></li>
       </ol>
     </div>
-
-    <ul class="compromisos rv">
-      <li>Mes a mes, sin permanencia</li>
-      <li>Tú apruebas todo</li>
-      <li>El contenido y las cuentas son tuyos</li>
-    </ul>
   </div>
 </section>
 
-<!-- 07 PLANES -->
-<section id="planes">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">07 · Planes</div>
-      <h2>Tres planes. <span class="dim">Mes a mes, sin permanencia.</span></h2>
-      <p class="lead">Partes con el que calce con tu etapa y subes cuando lo necesites.</p>
-    </div>
-    <div class="planes">
-      <article class="plan rv">
-        <h3>Base</h3>
-        <p class="plan-desc">Para partir con contenido y anuncios.</p>
-        <div class="plan-precio"><b>$60.000</b><span>al mes · IVA incluido</span></div>
-        <ul><li>2 videos + 2 piezas gráficas al mes</li><li>10 anuncios al mes en Meta y Google</li><li>Instagram y Facebook optimizados</li><li>App para ver tus resultados</li><li>Reporte mensual</li></ul>
-        <a class="btn wa" data-plan="Base" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Base</a>
-      </article>
-      <article class="plan rv">
-        <h3>Constructor</h3>
-        <p class="plan-desc">Más contenido, más anuncios y tu página web.</p>
-        <div class="plan-precio"><b>$120.000</b><span>al mes · IVA incluido</span></div>
-        <ul><li>4 videos + 4 piezas gráficas al mes</li><li>20 anuncios al mes + retargeting</li><li>Página web con dominio y hosting por 1 año</li><li>Google Maps gestionado y reseñas</li><li>Reporte y reunión mensual</li></ul>
-        <a class="btn wa" data-plan="Constructor" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Constructor</a>
-      </article>
-      <article class="plan destacado rv">
-        <span class="plan-tag">Recomendado</span><h3>Llave en Mano</h3>
-        <p class="plan-desc">El sistema completo funcionando. Tú solo cierras.</p>
-        <div class="plan-precio"><b>$240.000</b><span>al mes · IVA incluido</span></div>
-        <p class="plan-todo">Todo lo de Constructor, y además:</p>
-        <ul><li>30 anuncios al mes en Meta y Google</li><li>Agente IA en tu WhatsApp 24/7</li><li>Seguimiento automático a quien no contesta</li><li>Pedido de reseñas y reactivación de clientes</li></ul>
-        <a class="btn btn-main wa" data-plan="Llave en Mano" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Llave en Mano</a>
-      </article>
-    </div>
-    <p class="nota rv">La pauta (lo que pagas a Meta y Google para mostrar tus anuncios) va aparte y directo desde tu tarjeta: desde $50.000 al mes. Tú decides cuánto invertir y lo cambias cuando quieras.</p>
-  </div>
-</section>
-
-<!-- 08 PREGUNTAS -->
+<!-- PREGUNTAS -->
 <section id="preguntas">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow">08 · Preguntas</div>
+      <div class="eyebrow">Preguntas</div>
       <h2>Lo que más me preguntan.</h2>
     </div>
     <div class="faq rv">
       <details><summary>¿Trabajas con mi rubro?</summary><p>Muy probablemente sí. El método funciona en cualquier negocio que venda un producto o servicio; lo que cambia es el mensaje y los canales. En la primera conversación te digo con honestidad si te puedo ayudar.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Los planes van desde $60.000 al mes, IVA incluido, sin permanencia. Después del diagnóstico te recomiendo el que calza con tu negocio, por escrito.</p></details>
       <details><summary>¿La inversión en anuncios está incluida?</summary><p>No. Lo que se paga a Meta o Google va aparte y lo pagas tú directo a la plataforma. Te recomiendo un monto según tu zona y tu meta, y lo puedes subir o bajar cuando quieras.</p></details>
-      <details><summary>¿Tengo que salir en los videos?</summary><p>Ayuda mucho, porque la gente le compra a personas. Pero no es obligatorio: te guío con guiones simples y, si prefieres, mostramos tu equipo, tus productos o tu trabajo.</p></details>
-      <details><summary>¿En cuánto tiempo veo resultados?</summary><p>Los primeros mensajes suelen llegar las primeras semanas de anuncios. Los resultados sólidos se construyen en los primeros meses, a medida que probamos y nos quedamos con lo que mejor funciona.</p></details>
       <details><summary>¿Qué pasa si quiero terminar?</summary><p>Me avisas con 15 días de anticipación y listo. Sin multas, y todo lo creado sigue siendo tuyo.</p></details>
     </div>
   </div>
