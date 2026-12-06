@@ -211,8 +211,8 @@
     .embudo-head p { color: var(--muted); }
     .embudo { list-style: none; display: grid; gap: 8px; justify-items: center; }
     .embudo li { width: var(--w); min-width: 240px; text-align: center; padding: 16px 20px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,107,74,.10), rgba(255,107,74,.22), rgba(255,107,74,.10)); border: 1px solid rgba(255,107,74,.35); }
-    .embudo li:last-child { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-    .embudo li:last-child span { color: rgba(11,11,11,.75); }
+    .embudo li:last-of-type { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+    .embudo li:last-of-type span { color: rgba(11,11,11,.75); }
     .embudo b { display: block; font-size: 1.02rem; }
     .embudo span { display: block; font-size: .84rem; color: var(--muted); line-height: 1.35; margin-top: .15rem; }
     .compromisos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 56px; }
@@ -255,6 +255,113 @@
     footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--faint); font-size: .86rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
+
+    /* ===== Motion y diseño moderno ===== */
+    .progreso { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40; pointer-events: none; }
+    .progreso i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), #FFB199); transform-origin: 0 50%; transform: scaleX(0); }
+
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero::before { display: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+    .orb-1 { width: 560px; height: 560px; right: -140px; top: -180px; background: radial-gradient(circle, rgba(255,107,74,.55), rgba(255,107,74,0) 70%); animation: flotar1 16s ease-in-out infinite alternate; }
+    .orb-2 { width: 420px; height: 420px; left: -160px; bottom: -120px; background: radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,0) 70%); animation: flotar2 20s ease-in-out infinite alternate; }
+    @keyframes flotar1 { to { transform: translate(-120px, 90px) scale(1.12); } }
+    @keyframes flotar2 { to { transform: translate(140px, -60px) scale(1.2); } }
+    .malla { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 10%, transparent 70%); animation: malla 30s linear infinite; }
+    @keyframes malla { to { background-position: 56px 56px; } }
+
+    .titulo-anim .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px); animation: palabra .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+    @keyframes palabra { to { opacity: 1; transform: none; filter: none; } }
+    .no-js .titulo-anim .w { opacity: 1; transform: none; filter: none; }
+    .hero h1 .acc { background: linear-gradient(90deg, var(--accent), #FFC4AE, var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo-txt 5s linear infinite; }
+    @keyframes brillo-txt { to { background-position: -200% 0; } }
+    .hero h1 .acc .w { background: linear-gradient(90deg, var(--accent), #FFC4AE, var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: palabra .9s cubic-bezier(.2,.7,.2,1) forwards, brillo-txt 5s linear infinite; animation-delay: calc(var(--i) * 70ms + 120ms), 0s; }
+
+    .rota { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; font-weight: 600; color: var(--muted); margin: -.4rem 0 1.2rem; height: 1.7em; }
+    .rota-w { position: relative; display: inline-block; height: 1.7em; min-width: 20ch; overflow: hidden; color: var(--bone); }
+    .rota-w span { position: absolute; left: 0; top: 0; line-height: 1.7em; white-space: nowrap; opacity: 0; transform: translateY(100%); transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .55s; border-bottom: 2px solid var(--accent); }
+    .rota-w span.on { opacity: 1; transform: none; }
+    .rota-w span.out { opacity: 0; transform: translateY(-100%); }
+
+    /* Mockup de la portada */
+    .mock { position: relative; border: 1px solid var(--line-2); border-radius: 24px; padding: 18px; background: linear-gradient(180deg, rgba(28,28,28,.92), rgba(16,16,16,.92)); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.03) inset; animation: levitar 7s ease-in-out infinite; }
+    .mock::before { content: ''; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; background: linear-gradient(140deg, rgba(255,107,74,.7), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 70%, rgba(255,107,74,.4)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    @keyframes levitar { 50% { transform: translateY(-10px); } }
+    .mock-top { display: flex; align-items: center; gap: .55rem; font-size: .85rem; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
+    .mock-dot { width: 9px; height: 9px; border-radius: 50%; background: #25D366; box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: latido 2s infinite; }
+    @keyframes latido { 70% { box-shadow: 0 0 0 8px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+    .mock-hoy { color: var(--faint); }
+    .mock-top em { margin-left: auto; font-style: normal; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line-2); border-radius: 100px; padding: .15rem .5rem; }
+    .mock-msgs { display: grid; gap: 10px; padding: 14px 0; min-height: 268px; align-content: start; }
+    .msg { display: flex; gap: 10px; align-items: flex-start; background: var(--ink-3); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: .86rem; line-height: 1.35; opacity: 0; transform: translateY(14px) scale(.97); animation: msg 10s cubic-bezier(.2,.7,.2,1) infinite; }
+    .msg b { display: block; font-size: .7rem; letter-spacing: .04em; color: var(--faint); font-weight: 700; margin-bottom: .1rem; }
+    .msg-av { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--ink-2); display: grid; place-items: center; font-size: .9rem; }
+    .msg.ia { margin-left: 22px; border-radius: 14px 14px 4px 14px; background: rgba(255,107,74,.12); border-color: rgba(255,107,74,.35); }
+    .msg.ia .msg-av { background: var(--accent); color: var(--ink); font-weight: 800; }
+    .m1 { animation-delay: .6s; } .m2 { animation-delay: 1.8s; } .m3 { animation-delay: 3s; } .m4 { animation-delay: 4.2s; }
+    @keyframes msg { 0% { opacity: 0; transform: translateY(14px) scale(.97); } 6%, 82% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(-6px); } }
+    .mock-chart { border-top: 1px solid var(--line); padding: 14px 4px 2px; }
+    .mock-chart-head { display: flex; justify-content: space-between; font-size: .76rem; color: var(--faint); margin-bottom: 10px; }
+    .mock-chart-head b { color: #34D399; font-weight: 700; }
+    .barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; align-items: end; height: 70px; }
+    .barras i { display: block; height: var(--h); border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent), rgba(255,107,74,.25)); transform-origin: bottom; transform: scaleY(.1); animation: barra 10s ease-in-out infinite; }
+    .barras i:nth-child(1) { animation-delay: .1s; } .barras i:nth-child(2) { animation-delay: .2s; } .barras i:nth-child(3) { animation-delay: .3s; } .barras i:nth-child(4) { animation-delay: .4s; } .barras i:nth-child(5) { animation-delay: .5s; } .barras i:nth-child(6) { animation-delay: .6s; } .barras i:nth-child(7) { animation-delay: .7s; }
+    @keyframes barra { 0% { transform: scaleY(.1); } 14%, 84% { transform: scaleY(1); } 96%, 100% { transform: scaleY(.1); } }
+
+    /* Índice como chips */
+    .hero .indice { margin-top: 56px; padding: 0; border: 0; background: none; position: relative; }
+    .hero .indice ol { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero .indice li { border: 0; }
+    .hero .indice a { padding: .5rem .95rem; border: 1px solid var(--line-2); border-radius: 100px; font-size: .84rem; background: rgba(20,20,20,.6); transition: border-color .2s, color .2s, transform .2s, background .2s; }
+    .hero .indice a:hover { border-color: var(--accent); transform: translateY(-2px); background: rgba(255,107,74,.08); }
+    .hero .indice a span { width: auto; }
+    .hero .grid { align-items: center; }
+
+    /* Botones con destello */
+    .btn-main { position: relative; overflow: hidden; }
+    .btn-main::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: destello 4.5s ease-in-out infinite; }
+    @keyframes destello { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
+
+    /* Brillo que sigue al cursor */
+    .luz { position: relative; overflow: hidden; isolation: isolate; }
+    .luz::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,107,74,.14), transparent 60%); pointer-events: none; }
+    .luz:hover::before { opacity: 1; }
+    .serv, .paso, .plan, .yo-card { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .25s, background .25s, box-shadow .35s; }
+    .serv:hover, .paso:hover, .plan:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgba(0,0,0,.8); }
+
+    /* Problemas: número que se enciende */
+    .dolor { position: relative; transition: background .3s; }
+    .dolor:hover { background: var(--ink-2); }
+    .dolor:hover .num { color: var(--accent); }
+
+    /* Método: trazo que se llena */
+    .paso::after { content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), transparent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .3s; }
+    .paso.in::after { transform: scaleX(1); }
+    .paso .n { display: inline-block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .paso:hover .n { transform: scale(1.12) rotate(-6deg); }
+
+    /* Embudo animado */
+    .embudo { position: relative; }
+    .js .embudo li { transform: scaleX(.4); opacity: 0; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s; }
+    .js .embudo.in li { transform: none; opacity: 1; }
+    .embudo li:nth-child(2) { transition-delay: .12s; } .embudo li:nth-child(3) { transition-delay: .24s; } .embudo li:nth-child(4) { transition-delay: .36s; } .embudo li:nth-child(5) { transition-delay: .48s; }
+    .embudo li:last-of-type { box-shadow: 0 0 0 0 rgba(255,107,74,.5); animation: pulso-plan 2.6s ease-out infinite 1.4s; }
+    @keyframes pulso-plan { 70% { box-shadow: 0 0 0 14px rgba(255,107,74,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,74,0); } }
+    .gotas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .gotas i { position: absolute; top: -8px; left: var(--x); width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0; animation: gota var(--d) linear infinite; animation-delay: var(--t); box-shadow: 0 0 10px rgba(255,107,74,.8); }
+    @keyframes gota { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translate(var(--dx), 340px); opacity: 0; } }
+
+    /* Plan destacado con borde vivo */
+    @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    .plan.destacado { border-color: transparent; background: linear-gradient(var(--ink-2), var(--ink-2)) padding-box, conic-gradient(from var(--ang), rgba(255,107,74,.15), var(--accent), #FFC4AE, rgba(255,107,74,.15) 40%, rgba(255,107,74,.15)) border-box; border: 1.5px solid transparent; animation: giro 6s linear infinite; }
+    @keyframes giro { to { --ang: 360deg; } }
+    .plan-precio b { background: linear-gradient(180deg, #fff, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Cierre */
+    .cierre h2 .serif { background: linear-gradient(90deg, var(--bone), var(--accent), var(--bone)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo-txt 6s linear infinite; }
+    .cierre::before { animation: respirar 8s ease-in-out infinite; }
+    @keyframes respirar { 50% { transform: translate(-50%, -50%) scale(1.15); opacity: .7; } }
+
     /* Barra fija en celular */
     .barra-movil { display: none; }
 
@@ -264,6 +371,12 @@
     @media (prefers-reduced-motion: reduce) {
       .js .rv { opacity: 1; transform: none; transition: none; }
       .rubros-cinta .track { animation: none; }
+      .orb, .malla, .mock, .msg, .barras i, .btn-main::after, .gotas, .plan.destacado, .hero h1 .acc, .cierre h2 .serif, .cierre::before, .embudo li:last-of-type { animation: none !important; }
+      .msg { opacity: 1; transform: none; }
+      .barras i { transform: none; }
+      .titulo-anim .w { animation: none; opacity: 1; transform: none; filter: none; }
+      .js .embudo li { transform: none; opacity: 1; }
+      .gotas { display: none; }
       html { scroll-behavior: auto; }
     }
 
@@ -287,7 +400,13 @@
       .topbar { padding: 16px 0; }
       .topbar .btn, .marca span { display: none; }
       .hero { padding: 44px 0 64px; }
-      .indice { display: none; }
+      .hero .indice { margin-top: 36px; }
+      .hero .indice ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; }
+      .hero .indice ol::-webkit-scrollbar { display: none; }
+      .hero .indice a { white-space: nowrap; }
+      .mock-msgs { min-height: 0; }
+      .orb-1 { width: 380px; height: 380px; }
+      .rota { font-size: .98rem; }
       .rubros-cinta { margin-top: 48px; }
       .dolores, .metodo, .servicios, .pasos { grid-template-columns: 1fr; }
       .embudo li { min-width: 0; width: calc(var(--w) * .45 + 55%); padding: 14px; }
@@ -312,6 +431,7 @@
 </head>
 <body>
 
+<div class="progreso" aria-hidden="true"><i id="progreso"></i></div>
 <header class="topbar" id="top">
   <div class="wrap">
     <a class="marca" href="#top" aria-label="Seba Vega, inicio">
@@ -326,21 +446,38 @@
 
 <!-- PORTADA -->
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="malla"></span></div>
   <div class="wrap">
     <div class="grid">
       <div>
         <div class="para" id="para" hidden>Preparado para <b id="para-nombre"></b></div>
         <div class="eyebrow">Presentación · Sebastián Vega Riquelme</div>
-        <h1>Hago que tu negocio <span class="serif">se vea,</span> se elija <span class="acc">y venda.</span></h1>
+        <h1 class="titulo-anim">Hago que tu negocio <span class="serif">se vea,</span> se elija <span class="acc">y venda.</span></h1>
+        <div class="rota" aria-live="off">Para <span class="rota-w"><span class="on">restaurantes</span><span>clínicas y estética</span><span>tiendas y comercio</span><span>constructoras</span><span>inmobiliarias</span><span>profesionales</span></span></div>
         <p class="lead">Contenido, anuncios y sistemas de venta para negocios de cualquier rubro. Tú atiendes a tus clientes; yo me encargo de que lleguen más, y de que lleguen listos para comprar.</p>
         <div class="acciones">
           <a class="btn btn-main wa" href="https://wa.me/56956747949" target="_blank" rel="noopener">Hablemos de tu negocio →</a>
           <a class="btn" href="#metodo">Ver cómo trabajo</a>
         </div>
       </div>
-      <nav class="indice" aria-label="Contenido de la presentación">
-        <div class="label">En esta presentación</div>
-        <ol>
+      <div class="mock rv" aria-hidden="true">
+        <div class="mock-top"><span class="mock-dot"></span><b>Tu WhatsApp</b><span class="mock-hoy">hoy</span><em>Ejemplo</em></div>
+        <div class="mock-msgs">
+          <div class="msg m1"><span class="msg-av">🍔</span><div><b>Nuevo cliente · Restaurante</b>¿Hacen delivery a mi sector?</div></div>
+          <div class="msg m2"><span class="msg-av">💆</span><div><b>Nueva clienta · Estética</b>¿Tienen hora para el viernes?</div></div>
+          <div class="msg m3"><span class="msg-av">🏠</span><div><b>Nuevo cliente · Construcción</b>Quiero cotizar una ampliación</div></div>
+          <div class="msg m4 ia"><span class="msg-av">✦</span><div><b>Tu agente IA</b>¡Hola! Te ayudo al tiro. ¿En qué comuna estás?</div></div>
+        </div>
+        <div class="mock-chart">
+          <div class="mock-chart-head"><span>Contactos de la semana</span><b>↑ subiendo</b></div>
+          <div class="barras"><i style="--h:28%"></i><i style="--h:36%"></i><i style="--h:33%"></i><i style="--h:52%"></i><i style="--h:61%"></i><i style="--h:74%"></i><i style="--h:92%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="indice" aria-label="Contenido de la presentación">
+                <ol>
           <li><a href="#yo"><span>01</span>Quién soy</a></li>
           <li><a href="#problema"><span>02</span>Lo que frena a tu negocio</a></li>
           <li><a href="#metodo"><span>03</span>El método</a></li>
@@ -351,7 +488,6 @@
           <li><a href="#preguntas"><span>08</span>Preguntas</a></li>
         </ol>
       </nav>
-    </div>
   </div>
   <div class="rubros-cinta" aria-hidden="true">
     <div class="track">
@@ -763,6 +899,74 @@
     });
 
     document.getElementById('anio').textContent = new Date().getFullYear();
+
+
+    // Título palabra por palabra
+    var h1 = document.querySelector('.titulo-anim');
+    if (h1) {
+      var i = 0;
+      (function partir(nodo) {
+        Array.prototype.slice.call(nodo.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t; frag.appendChild(w);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1) { partir(n); }
+        });
+      })(h1);
+    }
+
+    // Palabra rotativa
+    var rws = document.querySelectorAll('.rota-w span'), ri = 0;
+    if (rws.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(function () {
+        var act = rws[ri]; act.classList.remove('on'); act.classList.add('out');
+        setTimeout(function () { act.classList.remove('out'); }, 600);
+        ri = (ri + 1) % rws.length; rws[ri].classList.add('on');
+      }, 2200);
+    }
+
+    // Barra de progreso de lectura
+    var prog = document.getElementById('progreso');
+    function leer() { var h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; }
+    addEventListener('scroll', leer, { passive: true }); leer();
+
+    // Brillo que sigue al cursor
+    document.querySelectorAll('.serv, .paso, .plan, .dolor, .yo-card, .testimonio').forEach(function (c) {
+      c.classList.add('luz');
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Aparición escalonada entre hermanos
+    document.querySelectorAll('.rv').forEach(function (el) {
+      var hermanos = Array.prototype.filter.call(el.parentNode.children, function (h) { return h.classList.contains('rv'); });
+      var k = hermanos.indexOf(el);
+      if (k > 0) el.style.transitionDelay = Math.min(k * 90, 450) + 'ms';
+    });
+
+    // Gotas que caen por el embudo
+    var emb = document.querySelector('.embudo');
+    if (emb) {
+      var g = document.createElement('div'); g.className = 'gotas';
+      for (var j = 0; j < 9; j++) {
+        var d = document.createElement('i');
+        var x = 10 + Math.random() * 80;
+        d.style.setProperty('--x', x + '%');
+        d.style.setProperty('--dx', ((50 - x) * 1.6) + 'px');
+        d.style.setProperty('--d', (3.2 + Math.random() * 2.4) + 's');
+        d.style.setProperty('--t', (Math.random() * 4) + 's');
+        g.appendChild(d);
+      }
+      emb.appendChild(g);
+    }
 
     // Barra superior con borde al bajar
     var top = document.querySelector('.topbar');
