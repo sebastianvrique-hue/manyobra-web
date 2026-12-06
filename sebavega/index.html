@@ -219,6 +219,22 @@
     .compromisos li { border: 1px solid var(--line-2); border-radius: 100px; padding: .55rem 1.1rem; font-size: .9rem; font-weight: 600; }
     .compromisos li::before { content: '✓ '; color: var(--accent); }
 
+    /* 07 Planes */
+    .planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .plan { position: relative; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--ink-2); padding: 32px 28px; display: flex; flex-direction: column; }
+    .plan.destacado { border-color: var(--accent); background: linear-gradient(160deg, rgba(255,107,74,.10), rgba(255,107,74,0) 55%), var(--ink-2); }
+    .plan-tag { position: absolute; top: -12px; left: 28px; background: var(--accent); color: var(--ink); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 100px; }
+    .plan h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
+    .plan-desc { color: var(--muted); font-size: .93rem; margin: .3rem 0 1.4rem; min-height: 2.9em; }
+    .plan-precio { padding-bottom: 1.3rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
+    .plan-precio b { display: block; font-size: 2.6rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .plan-precio span { font-size: .84rem; color: var(--faint); }
+    .plan-todo { font-size: .88rem; font-weight: 700; margin-bottom: .7rem; }
+    .plan ul { list-style: none; display: grid; gap: .6rem; margin-bottom: 1.8rem; flex-grow: 1; align-content: start; }
+    .plan li { font-size: .93rem; padding-left: 1.5rem; position: relative; }
+    .plan li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+    .plan .btn { justify-content: center; }
+
     /* 08 Preguntas */
     .faq { max-width: 820px; }
     .faq details { border-bottom: 1px solid var(--line); }
@@ -258,6 +274,8 @@
       .metodo, .servicios { grid-template-columns: 1fr 1fr; }
       .reels { grid-auto-columns: calc((100% - 28px) / 3.3); }
       .testimonios { grid-template-columns: 1fr; }
+      .planes { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 28px; }
+      .plan-desc { min-height: 0; }
       .pasos { grid-template-columns: 1fr 1fr; row-gap: 36px; }
       .embudo-wrap { grid-template-columns: 1fr; gap: 32px; margin-top: 56px; }
     }
@@ -329,7 +347,8 @@
           <li><a href="#servicios"><span>04</span>Qué hago</a></li>
           <li><a href="#trabajo"><span>05</span>Trabajo real y portafolio</a></li>
           <li><a href="#partir"><span>06</span>Cómo partimos</a></li>
-          <li><a href="#preguntas"><span>07</span>Preguntas</a></li>
+          <li><a href="#planes"><span>07</span>Planes</a></li>
+          <li><a href="#preguntas"><span>08</span>Preguntas</a></li>
         </ol>
       </nav>
     </div>
@@ -645,16 +664,52 @@
   </div>
 </section>
 
-<!-- 07 PREGUNTAS -->
+<!-- 07 PLANES -->
+<section id="planes">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">07 · Planes</div>
+      <h2>Tres planes. <span class="dim">Mes a mes, sin permanencia.</span></h2>
+      <p class="lead">Partes con el que calce con tu etapa y subes cuando lo necesites.</p>
+    </div>
+    <div class="planes">
+      <article class="plan rv">
+        <h3>Base</h3>
+        <p class="plan-desc">Para partir con contenido y anuncios.</p>
+        <div class="plan-precio"><b>$60.000</b><span>al mes · IVA incluido</span></div>
+        <ul><li>2 videos + 2 piezas gráficas al mes</li><li>10 anuncios al mes en Meta y Google</li><li>Instagram y Facebook optimizados</li><li>App para ver tus resultados</li><li>Reporte mensual</li></ul>
+        <a class="btn wa" data-plan="Base" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Base</a>
+      </article>
+      <article class="plan rv">
+        <h3>Constructor</h3>
+        <p class="plan-desc">Más contenido, más anuncios y tu página web.</p>
+        <div class="plan-precio"><b>$120.000</b><span>al mes · IVA incluido</span></div>
+        <ul><li>4 videos + 4 piezas gráficas al mes</li><li>20 anuncios al mes + retargeting</li><li>Página web con dominio y hosting por 1 año</li><li>Google Maps gestionado y reseñas</li><li>Reporte y reunión mensual</li></ul>
+        <a class="btn wa" data-plan="Constructor" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Constructor</a>
+      </article>
+      <article class="plan destacado rv">
+        <span class="plan-tag">Recomendado</span><h3>Llave en Mano</h3>
+        <p class="plan-desc">El sistema completo funcionando. Tú solo cierras.</p>
+        <div class="plan-precio"><b>$240.000</b><span>al mes · IVA incluido</span></div>
+        <p class="plan-todo">Todo lo de Constructor, y además:</p>
+        <ul><li>30 anuncios al mes en Meta y Google</li><li>Agente IA en tu WhatsApp 24/7</li><li>Seguimiento automático a quien no contesta</li><li>Pedido de reseñas y reactivación de clientes</li></ul>
+        <a class="btn btn-main wa" data-plan="Llave en Mano" href="https://wa.me/56956747949" target="_blank" rel="noopener">Quiero el plan Llave en Mano</a>
+      </article>
+    </div>
+    <p class="nota rv">La pauta (lo que pagas a Meta y Google para mostrar tus anuncios) va aparte y directo desde tu tarjeta: desde $50.000 al mes. Tú decides cuánto invertir y lo cambias cuando quieras.</p>
+  </div>
+</section>
+
+<!-- 08 PREGUNTAS -->
 <section id="preguntas">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow">07 · Preguntas</div>
+      <div class="eyebrow">08 · Preguntas</div>
       <h2>Lo que más me preguntan.</h2>
     </div>
     <div class="faq rv">
       <details><summary>¿Trabajas con mi rubro?</summary><p>Muy probablemente sí. El método funciona en cualquier negocio que venda un producto o servicio; lo que cambia es el mensaje y los canales. En la primera conversación te digo con honestidad si te puedo ayudar.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites: no es lo mismo partir con contenido y anuncios que sumar web, agente IA y automatizaciones. Después del diagnóstico te envío una propuesta clara, mes a mes, con todo incluido por escrito.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Los planes van desde $60.000 al mes, IVA incluido, sin permanencia. Después del diagnóstico te recomiendo el que calza con tu negocio, por escrito.</p></details>
       <details><summary>¿La inversión en anuncios está incluida?</summary><p>No. Lo que se paga a Meta o Google va aparte y lo pagas tú directo a la plataforma. Te recomiendo un monto según tu zona y tu meta, y lo puedes subir o bajar cuando quieras.</p></details>
       <details><summary>¿Tengo que salir en los videos?</summary><p>Ayuda mucho, porque la gente le compra a personas. Pero no es obligatorio: te guío con guiones simples y, si prefieres, mostramos tu equipo, tus productos o tu trabajo.</p></details>
       <details><summary>¿En cuánto tiempo veo resultados?</summary><p>Los primeros mensajes suelen llegar las primeras semanas de anuncios. Los resultados sólidos se construyen en los primeros meses, a medida que probamos y nos quedamos con lo que mejor funciona.</p></details>
@@ -703,7 +758,8 @@
       document.title = 'Seba Vega · Presentación para ' + para;
     }
     document.querySelectorAll('a.wa').forEach(function (a) {
-      a.href = 'https://wa.me/56956747949?text=' + encodeURIComponent(msg);
+      var m = a.dataset.plan ? 'Hola Seba, vi tu presentación' + (para ? ' (' + para + ')' : '') + ' y me interesa el plan ' + a.dataset.plan + '.' : msg;
+      a.href = 'https://wa.me/56956747949?text=' + encodeURIComponent(m);
     });
 
     document.getElementById('anio').textContent = new Date().getFullYear();
