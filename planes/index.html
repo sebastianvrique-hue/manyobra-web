@@ -740,7 +740,7 @@
     }
 
     /* Resultados reales */
-    .res-total { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; margin-bottom: 18px; background: linear-gradient(180deg, rgba(214,196,143,.08), rgba(214,196,143,.02)); }
+    .res-total { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; margin-bottom: 18px; background: linear-gradient(180deg, rgba(214,196,143,.08), rgba(214,196,143,.02)); }
     .res-total > div { padding: 24px 26px; }
     .res-total > div + div { border-left: 1px dashed var(--line-2); }
     .res-total b { display: block; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
@@ -758,13 +758,6 @@
     .caso-num em { display: inline-block; margin-top: .55rem; font-style: normal; font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 100px; }
     .caso-num .sube { color: #34D399; background: rgba(52,211,153,.12); }
     .caso-num .nuevo { color: var(--gold); background: rgba(214,196,143,.14); }
-    .caso-cpc > span { display: block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
-    .cpc-barras { display: grid; gap: 5px; }
-    .cpc-barras i { display: flex; justify-content: space-between; align-items: center; width: var(--w); min-width: 120px; font-style: normal; font-size: .74rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,.07); color: var(--muted); font-variant-numeric: tabular-nums; transform-origin: left; }
-    .cpc-barras i em { font-style: normal; font-weight: 500; font-size: .66rem; color: var(--faint); }
-    .cpc-barras i.ahora { background: linear-gradient(90deg, rgba(214,196,143,.35), rgba(214,196,143,.15)); color: var(--bone); }
-    .cpc-barras i.ahora em { color: var(--gold); }
-    .js .casos.in .cpc-barras i { animation: crecer .9s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes crecer { from { transform: scaleX(.2); opacity: 0; } to { transform: none; opacity: 1; } }
     .caso-dato { font-size: .8rem; color: var(--muted); margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line-2); line-height: 1.45; }
     .caso-dato b { color: var(--bone); font-weight: 600; }
@@ -772,7 +765,6 @@
     #clientes .prueba { margin-top: 0; }
     @media (max-width: 1020px) { .casos { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) { .casos, .res-total { grid-template-columns: 1fr; } .res-total > div + div { border-left: 0; border-top: 1px dashed var(--line-2); } }
-    @media (prefers-reduced-motion: reduce) { .js .casos.in .cpc-barras i { animation: none; } }
     /* Automatizaciones de seguimiento */
     .entregables.pro li.ia { padding: 16px; }
     .entregables.pro li.ia .ia-cab { gap: .6rem; }
@@ -1367,8 +1359,7 @@
     </div>
 
     <div class="res-total rv">
-      <div><b data-count="1538">1.538</b><span>conversaciones de WhatsApp desde anuncios</span></div>
-      <div><b data-count="998" data-pre="$">$998</b><span>costo promedio por conversación</span></div>
+      <div><b data-count="1538">1.538</b><span>clientes potenciales que escribieron al WhatsApp desde un anuncio</span></div>
       <div><b>4</b><span>empresas de construcción</span></div>
     </div>
 
@@ -1376,25 +1367,21 @@
       <article class="caso">
         <div class="caso-cab"><img src="/assets/marcas/pavimentos-myc.png" alt="Logo de Pavimentos M&amp;C" loading="lazy" /><div><b>Pavimentos M&amp;C</b><span>Pavimentación · Santiago</span></div></div>
         <div class="caso-num"><b data-count="886">886</b><span>conversaciones en 90 días</span><em class="sube">+98% vs. trimestre anterior</em></div>
-        <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$1.058</i><i class="ahora" style="--w:71%"><em>Ahora</em>$750</i></div></div>
-        <p class="caso-dato">Mejor campaña: <b>Proyecto Maipú, 386 conversaciones a $471 cada una.</b></p>
+        <p class="caso-dato">Mejor campaña: <b>Proyecto Maipú, con 386 conversaciones.</b></p>
       </article>
       <article class="caso">
         <div class="caso-cab"><img src="/assets/marcas/landspace.png" alt="Logo de Landspace" loading="lazy" /><div><b>Landspace</b><span>Casas llave en mano</span></div></div>
         <div class="caso-num"><b data-count="262">262</b><span>conversaciones en 90 días</span><em class="sube">+93% vs. trimestre anterior</em></div>
-        <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$2.039</i><i class="ahora" style="--w:100%"><em>Ahora</em>$2.055</i></div></div>
-        <p class="caso-dato">Casi el doble de consultas para obras de alto valor, <b>al mismo costo por contacto.</b></p>
+        <p class="caso-dato">Casi <b>el doble de consultas</b> para obras de alto valor.</p>
       </article>
       <article class="caso">
         <div class="caso-cab"><img src="/assets/marcas/pedro-campos.png" alt="Logo de Pedro Campos Obras Menores" loading="lazy" /><div><b>Pedro Campos</b><span>Carpintería y obras menores · Temuco</span></div></div>
         <div class="caso-num"><b data-count="242">242</b><span>conversaciones en 90 días</span><em class="sube">+20% vs. trimestre anterior</em></div>
-        <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i style="--w:100%"><em>Antes</em>$1.245</i><i class="ahora" style="--w:73%"><em>Ahora</em>$910</i></div></div>
-        <p class="caso-dato">Más consultas <b>invirtiendo menos que el trimestre anterior.</b></p>
+        <p class="caso-dato"><b>20% más consultas</b> que el trimestre anterior.</p>
       </article>
       <article class="caso">
         <div class="caso-cab"><span class="caso-ini">JO</span><div><b>Construcciones Jardín Oriente</b><span>Pisos y remodelación</span></div></div>
         <div class="caso-num"><b data-count="148">148</b><span>conversaciones en sus primeros 90 días</span><em class="nuevo">Cliente nuevo</em></div>
-        <div class="caso-cpc"><span>Costo por conversación</span><div class="cpc-barras"><i class="ahora" style="--w:100%"><em>Promedio</em>$754</i><i class="ahora" style="--w:68%"><em>Mejor</em>$514</i></div></div>
         <p class="caso-dato">Desde cero a <b>casi 50 consultas al mes</b> con su campaña de pisos vinílicos.</p>
       </article>
     </div>
