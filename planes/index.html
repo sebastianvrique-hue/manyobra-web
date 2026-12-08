@@ -30,16 +30,16 @@
   <meta property="og:locale" content="es_CL" />
   <meta property="og:url" content="https://manyobra.cl/planes/" />
   <meta property="og:title" content="Propuesta Manyobra · Método Maestro" />
-  <meta property="og:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta property="og:description" content="Contenido, anuncios en Meta y Google, página web y agente IA para empresas de construcción. Mes a mes, sin permanencia." />
   <meta property="og:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Propuesta comercial Manyobra: Método Maestro, mes a mes y sin permanencia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Propuesta Manyobra · Método Maestro" />
-  <meta name="twitter:description" content="Contenido, anuncios en Meta y Google y Selder, tu app, para empresas de construcción. Mes a mes, sin permanencia." />
+  <meta name="twitter:description" content="Contenido, anuncios en Meta y Google, página web y agente IA para empresas de construcción. Mes a mes, sin permanencia." />
   <meta name="twitter:image" content="https://manyobra.cl/planes/og-propuesta.jpg" />
-  <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro, mes a mes y sin permanencia, con contenido, Meta Ads, Google Ads, página web, agente IA en WhatsApp y Selder, nuestra app." />
+  <meta name="description" content="Propuesta comercial de Manyobra: el Método Maestro, mes a mes y sin permanencia, con contenido, Meta Ads, Google Ads, página web, y agente IA en WhatsApp." />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -130,7 +130,7 @@
     .indice a { display: flex; gap: 1rem; padding: .62rem 0; text-decoration: none; font-weight: 600; font-size: .95rem; transition: color .2s; }
     .indice a span { color: var(--faint); font-variant-numeric: tabular-nums; width: 1.6rem; }
     .indice a:hover { color: var(--gold); }
-    .datos-clave { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
+    .datos-clave { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
     .datos-clave div { padding: 22px 0; }
     .datos-clave div + div { padding-left: 28px; border-left: 1px solid var(--line); }
     .datos-clave b { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
@@ -176,20 +176,11 @@
     .meta div { font-size: .92rem; color: var(--muted); }
     .meta .label { display: block; margin-bottom: .2rem; }
 
-    /* Selder */
-    .app-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 28px; }
-    .selder-logo { height: 34px; width: auto; display: block; }
-    .app-top span { font-size: .85rem; color: var(--muted); }
     .crm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; padding: 18px 22px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--ink-2); }
     .crm .label { margin-right: .6rem; }
     .crm i { font-style: normal; font-size: .85rem; font-weight: 600; padding: .35rem .8rem; border-radius: 100px; border: 1px solid var(--line-2); }
     .crm i:last-of-type { background: var(--bone); color: var(--ink); border-color: var(--bone); }
     .crm b { color: var(--faint); font-weight: 400; }
-    .modulos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .modulo { background: var(--ink-2); border: 1px solid var(--line-2); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: .35rem; }
-    .modulo b { font-size: 1rem; }
-    .modulo span { font-size: .88rem; color: var(--muted); }
-    .modulo em { font-style: normal; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: auto; padding-top: .6rem; }
     /* Automatizaciones (Llave en Mano) */
     .auto { margin-top: 20px; max-width: 880px; border: 1px solid var(--gold); border-radius: var(--radius); padding: 36px; background: linear-gradient(180deg, rgba(214,196,143,.06), rgba(214,196,143,0) 50%), var(--ink-2); }
     .auto-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
@@ -396,7 +387,6 @@
       .flujo { max-width: 260px; }
       .detalle { grid-template-columns: 1fr; gap: 18px; }
       .prueba { grid-template-columns: 1fr; }
-      .modulos { grid-template-columns: 1fr 1fr; }
       .testimonio { justify-self: start; }
       .linea-tiempo { grid-template-columns: 1fr; }
       .linea-tiempo::before { top: 0; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; }
@@ -413,6 +403,7 @@
       .datos-clave div + div { padding-left: 0; border-left: 0; }
       .datos-clave div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
       .datos-clave div:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .datos-clave div:nth-child(3) { grid-column: 1 / -1; }
       .head { margin-bottom: 40px; }
       .flujo { display: none; }
       .etapa { grid-template-columns: 1fr; gap: 0; }
@@ -426,7 +417,7 @@
       .cond { gap: 36px; }
     }
     @media (max-width: 600px) {
-      .dolores, .modulos { grid-template-columns: 1fr; }
+      .dolores { grid-template-columns: 1fr; }
       .reglas li { grid-template-columns: 1fr; gap: 4px; }
       .topbar span { display: none; }
       .btn-pdf { padding: .5rem .85rem; font-size: .8rem; }
@@ -448,7 +439,6 @@
       .head { margin-bottom: 20px; }
       h1 { font-size: 30pt; } h2 { font-size: 20pt; }
       .logo img { filter: invert(1); mix-blend-mode: normal; }
-      .selder-logo { background: #111; padding: 8px 12px; border-radius: 8px; height: 40px; }
       .btn, .indice, .calc-in, .chips.modo, .testimonio video, .top-der span, .flujo, .acciones { display: none !important; }
       .calc { grid-template-columns: 1fr; }
       .js .rv { opacity: 1 !important; transform: none !important; }
@@ -456,7 +446,7 @@
       .etapa.final .banda { background: #111; color: #fff; }
       .barras i.on { background: #ececea; }
       .crm i:last-of-type { background: #111; color: #fff; }
-      .plan, .etapa, .modulo, .dolor, .rol, .bono, .pago, .auto-grid li, .linea-tiempo > li, .faq details, .tabla tr, .logos figure { break-inside: avoid; page-break-inside: avoid; }
+      .plan, .etapa, .dolor, .rol, .bono, .pago, .auto-grid li, .linea-tiempo > li, .faq details, .tabla tr, .logos figure { break-inside: avoid; page-break-inside: avoid; }
       .planes, .tabla-wrap, .auto { max-width: none !important; }
       .tabla { min-width: 0; }
       .faq summary::after { display: none; }
@@ -532,37 +522,7 @@
     .etapa.final .banda-col { animation: brillo 3.2s ease-in-out infinite; }
     @keyframes brillo { 0%, 100% { filter: drop-shadow(0 0 0 rgba(214,196,143,0)); } 50% { filter: drop-shadow(0 0 22px rgba(214,196,143,.45)); } }
 
-    /* Selder: panel ilustrativo animado */
-    .dash { background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line-2); border-radius: 22px; padding: 22px; margin-bottom: 20px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
-    .dash-bar { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .dash-bar img { height: 22px; width: auto; }
-    .dash-bar span { font-size: .82rem; color: var(--muted); }
-    .dash-bar em { margin-left: auto; font-style: normal; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line-2); border-radius: 100px; padding: .3rem .7rem; }
-    .dash-bar .vivo { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(214,196,143,.6); animation: pulso 2s infinite; }
     @keyframes pulso { 70% { box-shadow: 0 0 0 10px rgba(214,196,143,0); } 100% { box-shadow: 0 0 0 0 rgba(214,196,143,0); } }
-    .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
-    .dash-kpis div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-    .dash-kpis span { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
-    .dash-kpis b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: .3rem; }
-    .dash-kpis i { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--gold); }
-    .dash-main { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 12px; }
-    .dash-kpis > *, .dash-main > * { min-width: 0; }
-    .dash-chart, .dash-crm { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-    .dash-chart .label, .dash-crm .label { display: block; margin-bottom: 10px; }
-    .dash-chart svg { display: block; width: 100%; height: auto; }
-    .dash-chart .linea { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .dash-chart .area { fill: url(#gArea); opacity: 0; }
-    .dash-chart .barra { fill: rgba(255,255,255,.12); transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); }
-    .dash-chart .grid line { stroke: rgba(255,255,255,.06); }
-    .dash.in .linea { transition: stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) .4s; stroke-dashoffset: 0; }
-    .dash.in .area { transition: opacity 1.2s ease 1.8s; opacity: 1; }
-    .dash.in .barra { transition: transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 70ms + .2s); transform: none; }
-    .crm-cols { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; height: 150px; }
-    .crm-cols > div { border-radius: 10px; background: rgba(255,255,255,.025); padding: 6px; display: flex; flex-direction: column; gap: 6px; }
-    .crm-cols small { font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 700; text-align: center; padding: 2px 0 4px; }
-    .crm-cols i { display: block; height: 18px; border-radius: 6px; background: rgba(255,255,255,.07); }
-    .crm-viaja { position: absolute; top: 56px; left: 0; width: calc(20% - 4.8px); padding: 0 6px; animation: viaje 9s cubic-bezier(.6,0,.2,1) infinite; }
-    .crm-viaja b { display: block; height: 30px; border-radius: 7px; background: var(--bone); color: var(--ink); font-size: .62rem; font-weight: 800; display: grid; place-items: center; animation: tono 9s step-end infinite; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
     @keyframes viaje { 0%, 14% { left: 0; } 20%, 34% { left: 20%; } 40%, 54% { left: 40%; } 60%, 74% { left: 60%; } 80%, 100% { left: 80%; } }
     @keyframes tono { 0% { background: var(--bone); } 80% { background: var(--gold); } }
 
@@ -622,40 +582,28 @@
       .hero-bg img { object-position: 62% 60%; }
       .hero-bg::after { background: linear-gradient(0deg, var(--ink) 38%, rgba(10,10,10,.8) 70%, rgba(10,10,10,.5)); }
       .hero { padding-top: 130px; }
-      .dash-kpis { grid-template-columns: 1fr 1fr; }
-      .dash-main { grid-template-columns: minmax(0,1fr); }
-      .dash { padding: 14px; }
-      .dash-kpis b { font-size: 1.25rem; }
-      .crm-cols small { font-size: .5rem; letter-spacing: 0; }
-      .crm-viaja b { font-size: .5rem; }
       .scroll-cue { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .hero .datos-clave, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
       .js .head.rv h2 { clip-path: none !important; transform: none !important; }
-      .dash .linea, .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
-      .dash .area { opacity: 1 !important; }
-      .dash .barra { transform: none !important; }
-      .crm-viaja { left: 80%; }
+      .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
       .js .objeciones .objecion h3, .js .objeciones .objecion p, .js .linea-tiempo > li::before { opacity: 1 !important; transform: none !important; }
       .linea-tiempo::after { transform: none !important; }
     }
     @media print {
       .topbar { position: static; }
       .hero { padding-top: 40px; }
-      .dash-chart .barra { fill: #e4e4e0 !important; }
       .js .objeciones .objecion h3, .js .objeciones .objecion p, .js .linea-tiempo > li::before { opacity: 1 !important; transform: none !important; }
       .linea-tiempo::after { display: none; }
       .hero > .wrap { transform: none !important; opacity: 1 !important; }
-      .progreso, .hero-bg, .hero-sweep, .scroll-cue, .banda .p, .crm-viaja { display: none !important; }
+      .progreso, .hero-bg, .hero-sweep, .scroll-cue, .banda .p { display: none !important; }
       .hero { min-height: 0; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .hero .datos-clave, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
       .js .head.rv h2 { clip-path: none !important; transform: none !important; }
-      .dash .linea, .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
-      .dash .area { opacity: 1 !important; }
-      .dash .barra { transform: none !important; }
+      .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
     }
     /* Nombre del metodo como titulo principal */
     .hero h1.metodo { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1; letter-spacing: -.04em; margin-bottom: 1.1rem; max-width: none; }
@@ -681,18 +629,7 @@
     /* ===== Color de producto: Selder (azul-violeta), WhatsApp (verde), Google ===== */
     :root { --s1: #5B7CFA; --s2: #A78BFA; --s-grad: linear-gradient(120deg, #5B7CFA, #A78BFA); --wa: #25D366; --ok: #34D399; }
 
-    /* Selder en cada plan */
-    .app-selder { position: relative; margin: 1.1rem 0 0; padding: 14px 14px 12px; border-radius: 14px; background: linear-gradient(160deg, rgba(91,124,250,.14), rgba(167,139,250,.06) 60%, rgba(11,16,32,.2)); border: 1px solid rgba(167,139,250,.35); overflow: hidden; }
-    .app-selder::before { content: ''; position: absolute; width: 140px; height: 140px; right: -50px; top: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(167,139,250,.35), transparent 70%); animation: halo 6s ease-in-out infinite; pointer-events: none; }
     @keyframes halo { 50% { transform: translate(-20px, 14px) scale(1.15); opacity: .6; } }
-    .app-cab { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .app-cab img { height: 22px; width: auto; }
-    .app-cab span { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--s-grad); padding: .28rem .6rem; border-radius: 100px; white-space: nowrap; }
-    .app-selder p { position: relative; font-size: .84rem; color: #cfd5ea; line-height: 1.4; margin: .6rem 0 .7rem; }
-    .app-selder .mini { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 34px; }
-    .app-selder .mini i { flex: 1; height: var(--h); border-radius: 3px 3px 1px 1px; background: linear-gradient(180deg, #A78BFA, rgba(91,124,250,.35)); transform-origin: bottom; transform: scaleY(.08); }
-    .plan.in .app-selder .mini i { transition: transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 80ms + .5s); transform: none; }
-    .app-selder .mini i:last-child { background: linear-gradient(180deg, #D6C48F, rgba(167,139,250,.5)); }
 
     /* Google Mi Negocio en Constructor */
     .entregables li.destacado.google { border-color: rgba(66,133,244,.45); background: linear-gradient(150deg, rgba(66,133,244,.12), rgba(52,168,83,.06) 55%, rgba(251,188,5,.05)); }
@@ -730,15 +667,7 @@
     @keyframes msg3 { 0%, 38% { opacity: 0; transform: translateY(6px) scale(.97); } 42%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
     @keyframes msg4 { 0%, 55% { opacity: 0; transform: translateY(6px) scale(.9); } 60%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
 
-    /* Panel Selder con color */
-    .dash { border-color: rgba(167,139,250,.28); background: radial-gradient(90% 60% at 100% 0%, rgba(91,124,250,.12), transparent 60%), linear-gradient(180deg, var(--ink-3), var(--ink-2)); }
-    .dash-chart .barra { fill: url(#gBarra); }
-    .dash-kpis i { color: var(--ok); }
-    .dash-kpis div:nth-child(2) i { color: var(--ok); }
-    .crm-viaja b { animation: tono-s 9s step-end infinite; }
     @keyframes tono-s { 0% { background: var(--bone); color: var(--ink); } 80% { background: #34D399; color: #062814; } }
-    .modulo { transition: border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
-    .modulo:hover { border-color: rgba(167,139,250,.45); transform: translateY(-3px); }
 
     /* Como partimos: paso a paso */
     .linea-tiempo.tres > li { padding-right: 40px; }
@@ -771,24 +700,20 @@
     .tipos-camp span:nth-child(2) svg { background: linear-gradient(135deg, #5B7CFA, #A78BFA); }
     .tipos-camp span:nth-child(3) svg { background: #4285F4; }
 
-    /* Selder en la portada */
-    .dato-selder b img { height: 34px; width: auto; display: block; margin: .35rem 0 .25rem; }
 
 
     @media (prefers-reduced-motion: reduce) {
-      .app-selder .mini i, .estrellas i { transform: none !important; }
+      .estrellas i { transform: none !important; }
       .estrellas i { color: #FBBC05 !important; }
       .chat .m { opacity: 1 !important; transform: none !important; }
     }
     @media print {
-      .app-selder, .entregables li.ia { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .app-selder { background: #0B1020 !important; }
-      .app-selder .mini i, .estrellas i { transform: none !important; }
+      .entregables li.ia { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .estrellas i { transform: none !important; }
       .estrellas i { color: #FBBC05 !important; }
       .entregables li.ia { background: #0e1a14 !important; color: #cfd5ea !important; }
       .entregables li.ia .ia-cab b { color: #fff !important; }
       .chat .m { opacity: 1 !important; transform: none !important; }
-      .dato-selder b img { filter: invert(1) hue-rotate(180deg); }
     }
 
     .dolor-puente { margin-top: 28px; text-align: center; color: var(--muted); font-size: 1.02rem; max-width: 860px; text-wrap: balance; margin-left: auto; margin-right: auto; }
@@ -805,7 +730,6 @@
     .eyebrow, .label, .linea-tiempo .cuando { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
     .eyebrow { letter-spacing: .14em; }
     /* Esquineros de plano */
-    .dash { position: relative; }
     .dash::after {
       content: ''; position: absolute; inset: -1px; pointer-events: none; border-radius: inherit;
       --c: rgba(214,196,143,.7);
@@ -878,38 +802,7 @@
     @media (prefers-reduced-motion: reduce) { .js .plan .entregables.pro > li { opacity: 1 !important; transform: none !important; } }
     @media print { .js .plan .entregables.pro > li { opacity: 1 !important; transform: none !important; } .ico, .chips span, .spec span, .entregables.pro .caja, .entregables.pro .todo { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
-    /* Selder explicado */
-    .app-lead { font-size: .84rem; color: var(--muted); margin: .55rem 0 .65rem; line-height: 1.45; }
-    .app-lead b { color: var(--bone); }
-    .app-ves { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .app-ves span { display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 600; color: var(--bone); padding: 6px 7px; border-radius: 8px; background: rgba(10,10,10,.35); border: 1px solid rgba(167,139,250,.22); line-height: 1.2; }
-    .app-ves svg { width: 14px; height: 14px; flex-shrink: 0; color: #A78BFA; }
-    .app-mas { font-size: .78rem; color: var(--muted); margin-top: .6rem; padding-top: .55rem; border-top: 1px dashed rgba(167,139,250,.3); line-height: 1.45; }
-    .app-mas b { color: #C4B5FD; }
-    .sel-sub { display: block; margin: 44px 0 14px; }
-    .beneficios .modulo { gap: .5rem; }
-    .beneficios .modulo .ico { margin-bottom: .3rem; }
-    .beneficios .modulo .ico svg { width: 19px; height: 19px; }
-    .beneficios .modulo > span:not(.ico) { font-size: .88rem; color: var(--muted); }
-    .sel-tabla-wrap { border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--ink-2); }
-    .sel-tabla { width: 100%; border-collapse: collapse; }
-    .sel-tabla th, .sel-tabla td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
-    .sel-tabla tbody tr:last-child th, .sel-tabla tbody tr:last-child td { border-bottom: 0; }
-    .sel-tabla thead th { font-size: .78rem; font-weight: 700; color: var(--muted); background: rgba(255,255,255,.03); }
-    .sel-tabla thead th.top { color: var(--gold); }
-    .sel-tabla tbody th { text-align: left; font-weight: 400; }
-    .sel-tabla tbody th b { display: block; font-size: .92rem; color: var(--bone); font-weight: 600; }
-    .sel-tabla tbody th span { display: block; font-size: .8rem; color: var(--muted); margin-top: .1rem; }
-    .sel-tabla td { width: 120px; font-weight: 800; }
-    .sel-tabla td.si { color: #34D399; font-size: 1rem; }
-    .sel-tabla td.no { color: var(--faint); }
-    .sel-tabla td:last-child { background: rgba(214,196,143,.05); }
     @media (max-width: 680px) {
-      .sel-tabla th, .sel-tabla td { padding: 11px 8px; }
-      .sel-tabla td { width: 54px; }
-      .sel-tabla thead th { font-size: .62rem; }
-      .sel-tabla tbody th span { font-size: .72rem; }
-      .sel-tabla tbody th b { font-size: .82rem; }
     }
 
     /* Resultados reales */
@@ -1137,7 +1030,7 @@
     .cd-demo[data-paso="4"] .pt-selder { transform: none; }
     .cd-demo[data-paso="4"] .pt-hoja { transform: translateY(105%); transition-duration: 0s; }
     .sl-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .sl-top img { height: 16px; width: auto; }
+    .sl-top b { font-size: 12px; font-weight: 800; color: #fff; }
     .sl-top span { font-size: 10px; font-weight: 700; color: #34D399; background: rgba(52,211,153,.14); padding: 3px 8px; border-radius: 100px; }
     .sl-card { border-radius: 14px; padding: 14px; background: linear-gradient(160deg, rgba(91,124,250,.25), rgba(167,139,250,.1)); border: 1px solid rgba(167,139,250,.45); display: flex; flex-direction: column; gap: 3px; }
     .cd-demo[data-paso="4"] .sl-card { animation: entra .6s cubic-bezier(.3,.8,.2,1) .35s both; }
@@ -1451,9 +1344,9 @@
       .prueba-planes .testimonio video { max-height: 340px; }
       .pp-datos li b { font-size: 1.55rem; }
       /* Carruseles en vez de tarjetas apiladas */
-      .casos, .modulos.beneficios { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none; }
-      .casos::-webkit-scrollbar, .modulos.beneficios::-webkit-scrollbar { display: none; }
-      .casos > *, .modulos.beneficios > * { scroll-snap-align: start; }
+      .casos { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none; }
+      .casos::-webkit-scrollbar { display: none; }
+      .casos > * { scroll-snap-align: start; }
       .desliza-hint { display: block; margin: 0 0 12px; font-size: .82rem; font-weight: 700; color: var(--gold); }
       .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .logos figure { padding: 8px; }
@@ -1513,7 +1406,7 @@
       <p class="label metodo-label">Mes a mes, sin permanencia · Manyobra</p>
       <h1 class="metodo">Método <span class="oro">Maestro</span></h1>
       <p class="sub">Convierte tu trabajo en clientes.</p>
-      <p class="lead">Como en una obra bien hecha, cada etapa tiene su orden: te descubren, te prefieren y te escriben con un proyecto real. Tú lo ves todo en tu propia app.</p>
+      <p class="lead">Como en una obra bien hecha, cada etapa tiene su orden: te descubren, te prefieren y te escriben con un proyecto real.</p>
       <div class="hero-cta"><a class="btn btn-main" href="#planes">Ver planes y valores</a><small data-desde>Mes a mes, sin permanencia</small></div>
     </div>
   </div>
@@ -1522,7 +1415,7 @@
       <div><b>Mes a mes</b><span>ajustamos el sistema cada mes, sin permanencia</span></div>
       <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>al mes, probados en Meta y Google</span></div>
       <div><b data-count="7" data-suf=" días">7 días</b><span>para tener tus anuncios funcionando</span></div>
-      <div class="dato-selder"><b><img src="/selder/logo-selder.png" alt="Selder" width="540" height="120" /></b><span>tu app con todo a la vista</span></div>
+      
     </div>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
@@ -1591,12 +1484,12 @@
             <div class="hj-btn">Enviar<i class="tap"></i></div>
             <div class="hj-ok"><b>✓</b><strong>¡Listo, Carolina!</strong><small>Tu empresa te contactará hoy.</small></div>
           </div>
-          <div class="pt pt-selder"><div class="sl-top"><img src="/selder/logo-selder.png" alt="" width="540" height="114" /><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Formulario · Anuncio cocina</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-resp"><span>Necesita: <b>Cocina</b></span><span>Plazo: <b>1 a 3 meses</b></span></div><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
+          <div class="pt pt-selder"><div class="sl-top"><b>Tus contactos</b><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Formulario · Anuncio cocina</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-resp"><span>Necesita: <b>Cocina</b></span><span>Plazo: <b>1 a 3 meses</b></span></div><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
         </div></div>
         <div class="cd-texto">
           <h3>Campañas de formulario</h3>
           <p>Para quien no quiere chatear todavía: deja sus datos sin salir de Instagram o Facebook y tú lo llamas.</p>
-          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Ve tu anuncio</b><small>Alguien de tu zona ve tu obra y toca «Más información».</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Se abre un formulario</b><small>Ahí mismo, sin salir de la app. Su nombre y teléfono ya vienen puestos.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Responde y envía</b><small>Comuna, tipo de obra y para cuándo la necesita. Le toma 15 segundos.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Te llega a Selder</b><small>Con sus datos y respuestas, listo para llamarlo o escribirle.</small></span></button><i class="cd-barra"></i></li></ol>
+          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Ve tu anuncio</b><small>Alguien de tu zona ve tu obra y toca «Más información».</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Se abre un formulario</b><small>Ahí mismo, sin salir de la app. Su nombre y teléfono ya vienen puestos.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Responde y envía</b><small>Comuna, tipo de obra y para cuándo la necesita. Le toma 15 segundos.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Te llega a ti</b><small>Con sus datos y respuestas, listo para llamarlo o escribirle.</small></span></button><i class="cd-barra"></i></li></ol>
         </div>
       </div>
       <div class="cd-demo" data-demo="wa" data-paso="1" role="tabpanel" aria-label="Cómo funciona una campaña de mensajes" hidden>
@@ -1606,12 +1499,12 @@
             <div class="wa-chat"><span class="wa-m yo">Hola, vi su anuncio y quiero cotizar una cocina<time>10:42 ✓✓</time></span><span class="wa-m el">¡Hola! Claro 🙌 ¿En qué comuna es y para cuándo?<time>10:43</time></span></div>
             <div class="wa-input"><span class="wa-txt">Hola, vi su anuncio y quiero cotizar una cocina</span><i class="wa-send">➤<i class="tap"></i></i></div>
           </div>
-          <div class="pt pt-selder"><div class="sl-top"><img src="/selder/logo-selder.png" alt="" width="540" height="114" /><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">WhatsApp · Anuncio cocina</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
+          <div class="pt pt-selder"><div class="sl-top"><b>Tus contactos</b><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">WhatsApp · Anuncio cocina</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
         </div></div>
         <div class="cd-texto">
           <h3>Campañas de mensajes</h3>
           <p>Para quien quiere preguntar altiro: el anuncio abre una conversación directo en tu WhatsApp.</p>
-          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Ve tu anuncio</b><small>Toca el botón «Enviar mensaje».</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Se abre tu WhatsApp</b><small>Con un mensaje ya escrito. Solo tiene que enviarlo.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Empieza la conversación</b><small>Le respondes tú o, en Llave en Mano, tu agente IA.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Queda en Selder</b><small>Sabes de qué anuncio vino y en qué etapa va.</small></span></button><i class="cd-barra"></i></li></ol>
+          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Ve tu anuncio</b><small>Toca el botón «Enviar mensaje».</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Se abre tu WhatsApp</b><small>Con un mensaje ya escrito. Solo tiene que enviarlo.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Empieza la conversación</b><small>Le respondes tú o, en Llave en Mano, tu agente IA.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Queda registrado</b><small>Sabes de qué anuncio vino y en qué etapa va.</small></span></button><i class="cd-barra"></i></li></ol>
         </div>
       </div>
       <div class="cd-demo" data-demo="google" data-paso="1" role="tabpanel" aria-label="Cómo funciona Google" hidden>
@@ -1623,12 +1516,12 @@
               <div class="g-map"><div class="g-mapa"><i style="left:30%;top:40%"></i><i class="tu" style="left:58%;top:55%"></i><i style="left:78%;top:30%"></i></div><div class="g-ficha"><b>Tu empresa</b><small><em>★★★★★</em> 4,9 (38) · Maipú</small></div></div>
             </div>
           </div>
-          <div class="pt pt-selder"><div class="sl-top"><img src="/selder/logo-selder.png" alt="" width="540" height="114" /><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Google · Búsqueda</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
+          <div class="pt pt-selder"><div class="sl-top"><b>Tus contactos</b><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Google · Búsqueda</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llegó hace 1 minuto · desde tu anuncio</p></div>
         </div></div>
         <div class="cd-texto">
           <h3>Búsqueda en Google</h3>
           <p>Para quien ya decidió hacer la obra y está buscando quién se la haga.</p>
-          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Busca en Google</b><small>Escribe lo que necesita y su comuna.</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Apareces arriba</b><small>Tu anuncio sale primero, marcado como «Patrocinado».</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Te llama o te escribe</b><small>Con un toque, desde el mismo resultado.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Queda en Selder</b><small>Cada llamada y contacto, registrado.</small></span></button><i class="cd-barra"></i></li></ol>
+          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Busca en Google</b><small>Escribe lo que necesita y su comuna.</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Apareces arriba</b><small>Tu anuncio sale primero, marcado como «Patrocinado».</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Te llama o te escribe</b><small>Con un toque, desde el mismo resultado.</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Queda registrado</b><small>Cada llamada y contacto, registrado.</small></span></button><i class="cd-barra"></i></li></ol>
           </div>
     </div>
       </div>
@@ -1650,13 +1543,13 @@
               <div class="mp-resena"><b>Javiera R.</b> <em>★★★★★</em><p>"Cumplieron los plazos y dejaron todo limpio. Muy recomendados."</p></div>
             </div>
           </div>
-          <div class="pt pt-selder"><div class="sl-top"><img src="/selder/logo-selder.png" alt="" width="540" height="114" /><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Google Maps · Llamada</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llamó hace 1 minuto · desde tu perfil de Google</p></div>
+          <div class="pt pt-selder"><div class="sl-top"><b>Tus contactos</b><span>Nuevo contacto</span></div><div class="sl-card"><span class="sl-origen">Google Maps · Llamada</span><b>Carolina Muñoz</b><small>+56 9 8123 4567 · Maipú</small><div class="sl-btns"><span>Llamar</span><span class="wa">WhatsApp</span></div></div><p class="sl-pie">Llamó hace 1 minuto · desde tu perfil de Google</p></div>
         </div></div>
         <div class="cd-texto">
           <span class="cd-plan">Desde el plan Constructor</span>
           <h3>Tu perfil en Google Maps</h3>
           <p>Tu ficha de Google Mi Negocio: cuando alguien busca en el mapa lo que haces, apareces tú, con fotos de tus obras y lo que dicen tus clientes.</p>
-          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Busca en Google Maps</b><small>«Remodelaciones cerca de mí» o el nombre de su comuna.</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Apareces en el mapa</b><small>Tu negocio marcado, con tus estrellas a la vista.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Ve tu perfil</b><small>Fotos de tus obras, reseñas, horario y teléfono. Toca «Llamar».</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Te llama y queda en Selder</b><small>Sabes cuántos llamaron o pidieron cómo llegar.</small></span></button><i class="cd-barra"></i></li></ol>
+          <ol class="cd-pasos"><li data-p="1"><button type="button"><span class="cd-n">1</span><span><b>Busca en Google Maps</b><small>«Remodelaciones cerca de mí» o el nombre de su comuna.</small></span></button><i class="cd-barra"></i></li><li data-p="2"><button type="button"><span class="cd-n">2</span><span><b>Apareces en el mapa</b><small>Tu negocio marcado, con tus estrellas a la vista.</small></span></button><i class="cd-barra"></i></li><li data-p="3"><button type="button"><span class="cd-n">3</span><span><b>Ve tu perfil</b><small>Fotos de tus obras, reseñas, horario y teléfono. Toca «Llamar».</small></span></button><i class="cd-barra"></i></li><li data-p="4"><button type="button"><span class="cd-n">4</span><span><b>Te llama o te visita</b><small>Sabes cuántos llamaron o pidieron cómo llegar.</small></span></button><i class="cd-barra"></i></li></ol>
         </div>
       </div>
     </div>
@@ -1703,71 +1596,13 @@
   </div>
 </section>
 
-<!-- 03 SELDER -->
-<section id="selder">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>03 · Selder, tu app</div>
-      <h2>¿Lo que gastas en anuncios <span class="dim">te trae ventas?</span></h2>
-      <p class="lead">Selder es la app de Manyobra, incluida en todos los planes. Ahí ves <b>en tiempo real todo lo que hacemos por ti</b>: cuánto se invirtió, cuántas personas te escribieron, cuánto costó cada contacto y cuántas ventas salieron de los anuncios. Sin esperar el reporte y sin tener que preguntarnos.</p>
-    </div>
-    <div class="dash rv" aria-label="Vista ilustrativa del panel de Selder">
-      <div class="dash-bar"><span class="vivo" aria-hidden="true"></span><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="114" loading="lazy" /><span>Panel · últimos 90 días</span><em>Ejemplo ilustrativo</em></div>
-      <div class="dash-kpis">
-        <div><span>Contactos</span><b data-count="48">48</b><i>↑ 32% vs. mes anterior</i></div>
-        <div><span>Costo por contacto</span><b data-count="3120" data-pre="$">$3.120</b><i>↓ 18%</i></div>
-        <div><span>Reuniones</span><b data-count="14">14</b><i>agendadas</i></div>
-        <div><span>Ventas</span><b data-count="4200000" data-pre="$">$4.200.000</b><i>desde anuncios</i></div>
-      </div>
-      <div class="dash-main">
-        <div class="dash-chart"><span class="label">Contactos por semana</span>
-          <svg viewBox="0 -12 400 162" role="img" aria-label="Gráfico ilustrativo de contactos semanales en alza"><defs><linearGradient id="gBarra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".75"/><stop offset="1" stop-color="#5B7CFA" stop-opacity=".25"/></linearGradient><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6C48F" stop-opacity=".28"/><stop offset="1" stop-color="#D6C48F" stop-opacity="0"/></linearGradient></defs><g class="grid"><line x1="0" x2="400" y1="30" y2="30"/><line x1="0" x2="400" y1="70" y2="70"/><line x1="0" x2="400" y1="110" y2="110"/></g><rect class="barra" style="--i:0" x="0.0" y="108.0" width="18" height="42.0" rx="4"/><rect class="barra" style="--i:1" x="34.7" y="98.7" width="18" height="51.3" rx="4"/><rect class="barra" style="--i:2" x="69.5" y="103.3" width="18" height="46.7" rx="4"/><rect class="barra" style="--i:3" x="104.2" y="84.7" width="18" height="65.3" rx="4"/><rect class="barra" style="--i:4" x="138.9" y="89.3" width="18" height="60.7" rx="4"/><rect class="barra" style="--i:5" x="173.6" y="70.7" width="18" height="79.3" rx="4"/><rect class="barra" style="--i:6" x="208.4" y="77.7" width="18" height="72.3" rx="4"/><rect class="barra" style="--i:7" x="243.1" y="56.7" width="18" height="93.3" rx="4"/><rect class="barra" style="--i:8" x="277.8" y="61.3" width="18" height="88.7" rx="4"/><rect class="barra" style="--i:9" x="312.5" y="40.3" width="18" height="109.7" rx="4"/><rect class="barra" style="--i:10" x="347.3" y="45.0" width="18" height="105.0" rx="4"/><rect class="barra" style="--i:11" x="382.0" y="24.0" width="18" height="126.0" rx="4"/><path class="area" d="M9.0 100.0 L43.7 90.7 L78.5 95.3 L113.2 76.7 L147.9 81.3 L182.6 62.7 L217.4 69.7 L252.1 48.7 L286.8 53.3 L321.5 32.3 L356.3 37.0 L391.0 16.0 L391.0 150 L9.0 150 Z"/><path class="linea" pathLength="1" d="M9.0 100.0 L43.7 90.7 L78.5 95.3 L113.2 76.7 L147.9 81.3 L182.6 62.7 L217.4 69.7 L252.1 48.7 L286.8 53.3 L321.5 32.3 L356.3 37.0 L391.0 16.0"/></svg>
-        </div>
-        <div class="dash-crm"><span class="label">Cada cliente, en su etapa</span>
-          <div class="crm-cols" aria-hidden="true">
-            <div><small>Nuevo</small><i></i><i></i><i></i></div>
-            <div><small>Calificado</small><i></i><i></i></div>
-            <div><small>Agendado</small><i></i><i></i></div>
-            <div><small>Cotizado</small><i></i></div>
-            <div><small>Cliente</small><i></i></div>
-            <span class="crm-viaja"><b>Cocina</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="label sel-sub rv">Para qué te sirve</div>
-    <div class="modulos beneficios rv stagger">
-      <div class="modulo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg></span><b>Sabes si tu plata está trabajando</b><span>Inversión y resultados al día, no a fin de mes. Si algo no funciona, lo ves altiro.</span></div>
-      <div class="modulo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><b>Sabes a quién llamar hoy</b><span>Cada contacto con su etapa y el anuncio del que vino. Ningún cliente se te pierde.</span></div>
-      <div class="modulo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg></span><b>Decides con números</b><span>Qué anuncio, qué servicio y qué comuna te traen más obras. Ahí ponemos la plata.</span></div>
-      <div class="modulo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-form"/></svg></span><b>Todo queda a la vista</b><span>Apruebas el contenido y los anuncios en la app, y ves todo lo que publicamos y ajustamos.</span></div>
-    </div>
-
-    <div class="label sel-sub rv">Qué ves en Selder según tu plan</div>
-    <div class="sel-tabla-wrap rv">
-      <table class="sel-tabla">
-        <thead><tr><th></th><th>Base</th><th>Constructor</th><th class="top">Llave en Mano</th></tr></thead>
-        <tbody>
-          <tr><th><b>Tus campañas en Meta y Google</b><span>Inversión, alcance, contactos y costo por contacto, al día.</span></th><td class="si">✓</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Tus contactos y clientes</b><span>Quién te escribió, de qué anuncio vino y en qué etapa va.</span></th><td class="si">✓</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Tus ventas y retorno</b><span>Cuánto vendiste y cuánto te devolvió cada peso en anuncios.</span></th><td class="si">✓</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Contenido y anuncios para aprobar</b><span>Revisas y apruebas antes de que publiquemos.</span></th><td class="si">✓</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Google Mi Negocio</b><span>Llamadas, visitas a tu ficha, cómo llegar y reseñas.</span></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Tu página web</b><span>Visitas, clics al WhatsApp y formularios recibidos.</span></th><td class="no">—</td><td class="si">✓</td><td class="si">✓</td></tr>
-          <tr><th><b>Tu agente IA</b><span>Cada conversación, a quién filtró y las citas que agendó.</span></th><td class="no">—</td><td class="no">—</td><td class="si">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- 04 CLIENTES -->
+<!-- 03 CLIENTES -->
 <section id="clientes">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>04 · Clientes</div>
+      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>03 · Clientes</div>
       <h2>Empresas reales, <span class="dim">del mismo rubro que tú.</span></h2>
-      <p class="lead">Resultados de sus anuncios en Meta en los últimos 90 días, sacados directo de Selder.</p>
+      <p class="lead">Resultados de sus anuncios en Meta en los últimos 90 días, sacados directo de su cuenta publicitaria.</p>
     </div>
 
     <div class="res-total rv">
@@ -1817,11 +1652,11 @@
   </div>
 </section>
 
-<!-- 05 COMO PARTIMOS -->
+<!-- 04 COMO PARTIMOS -->
 <section id="dias">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>05 · Cómo partimos</div>
+      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>04 · Cómo partimos</div>
       <h2>Tu primer mes, <span class="dim">en tres pasos.</span></h2>
     </div>
     <ol class="linea-tiempo tres rv">
@@ -1833,7 +1668,7 @@
           <li><span class="cuando">Días 1 y 2</span><b>Configuramos tus cuentas</b><span class="txt">Meta Business y cuenta publicitaria, píxel, Google Ads, WhatsApp Business y, desde Constructor, Google Mi Negocio. Todo queda a tu nombre.</span></li>
           <li><span class="cuando">Días 2 a 4</span><b>Oferta y guiones</b><span class="txt">Definimos qué vas a ofrecer en los anuncios y te mandamos los guiones de los primeros videos para que grabes.</span></li>
           <li><span class="cuando">Días 3 a 6</span><b>Contenido y página</b><span class="txt">Editamos tus videos y piezas, armamos los formularios y, en Constructor y Llave en Mano, tu página web.</span></li>
-          <li><span class="cuando">Día 6</span><b>Tú apruebas</b><span class="txt">Revisas los anuncios y textos en Selder. Nada sale sin tu visto bueno.</span></li>
+          <li><span class="cuando">Día 6</span><b>Tú apruebas</b><span class="txt">Te mandamos los anuncios y textos para revisar. Nada sale sin tu visto bueno.</span></li>
         </ol>
       </li>
       <li class="hito">
@@ -1843,7 +1678,7 @@
           <li><span class="cuando">Meta</span><b>Campañas de mensajes</b><span class="txt">Anuncios en Instagram y Facebook que abren una conversación directo en tu WhatsApp.</span></li>
           <li><span class="cuando">Meta</span><b>Campañas de formularios</b><span class="txt">Para quien prefiere dejar sus datos: nombre, teléfono, comuna, tipo de obra y para cuándo la necesita, sin salir de Instagram o Facebook.</span></li>
           <li><span class="cuando">Google</span><b>Búsqueda y Maps</b><span class="txt">Apareces cuando alguien de tu zona busca lo que haces.</span></li>
-          <li><span class="cuando">Selder</span><b>Todo conectado</b><span class="txt">Cada mensaje y formulario llega a Selder con el anuncio que lo trajo. En Llave en Mano, el agente IA ya está atendiendo.</span></li>
+          <li><span class="cuando">Todo</span><b>Conectado</b><span class="txt">Cada mensaje y formulario te llega con el anuncio que lo trajo. En Llave en Mano, el agente IA ya está atendiendo.</span></li>
         </ol>
       </li>
       <li>
@@ -1859,24 +1694,24 @@
     </ol>
     <div class="necesitamos rv">
       <b>Lo que necesitamos de ti:</b>
-      <span>accesos a tus cuentas (o las creamos contigo)</span><span>tu logo y fotos de obras terminadas</span><span>grabar los videos con nuestros guiones</span><span>aprobar en Selder, unos 15 minutos a la semana</span>
+      <span>accesos a tus cuentas (o las creamos contigo)</span><span>tu logo y fotos de obras terminadas</span><span>grabar los videos con nuestros guiones</span><span>aprobar el contenido, unos 15 minutos a la semana</span>
     </div>
-    <p class="aviso rv">Los resultados dependen de tu rubro, tu zona y tu competencia. No garantizamos cifras; sí te mostramos en Selder qué funciona y qué no.</p>
+    <p class="aviso rv">Los resultados dependen de tu rubro, tu zona y tu competencia. No garantizamos cifras; sí te mostramos cada mes qué funciona y qué no.</p>
   </div>
 </section>
 
-<!-- 06 PLANES -->
+<!-- 05 PLANES -->
 <section id="planes">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>06 · Planes y valores</div>
+      <div class="eyebrow"><svg viewBox="0 0 100 70"><use href="#onda"/></svg>05 · Planes y valores</div>
       <h2>Tres planes. <span class="dim">Mes a mes, sin permanencia.</span></h2>
       <p class="lead">Los tres traen clientes desde el primer mes. Base es para partir, Constructor suma más contenido, más anuncios y tu página web, y en Llave en Mano también atendemos y hacemos seguimiento por ti.</p>
     </div>
 
     <div class="pauta-aviso rv">
       <div class="pa-partes">
-        <div class="pa-parte"><span class="pa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-capas"/></svg></span><div><span>El plan</span><b>Nuestro trabajo</b><small>Estrategia, contenido, anuncios, Selder y seguimiento. Es el valor de cada plan.</small></div></div>
+        <div class="pa-parte"><span class="pa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-capas"/></svg></span><div><span>El plan</span><b>Nuestro trabajo</b><small>Estrategia, contenido, anuncios y seguimiento. Es el valor de cada plan.</small></div></div>
         <span class="pa-mas" aria-hidden="true">+</span>
         <div class="pa-parte"><span class="pa-ico meta"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-meta"/></svg></span><div><span>La pauta</span><b>Lo que pagas a Meta y Google</b><small>Para que muestren tus anuncios. Va directo desde tu tarjeta, aparte del plan: desde $50.000 al mes, recomendamos $150.000.</small></div></div>
       </div>
@@ -1888,11 +1723,6 @@
         <h3>Base</h3>
         <p class="lema">Para partir con anuncios y contenido, con lo justo y necesario.</p>
         <div class="valor"><b>$60.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
-        <div class="app-selder">
-          <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
-          <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
-          <div class="app-ves"><span><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg>Inversión y resultados</span><span><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Contactos que llegan</span><span><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg>Costo por contacto</span><span><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg>Clientes por etapa</span></div>
-        </div>
         <ul class="entregables pro">
           <li class="grupo">Contenido</li>
           <li class="it"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-video"/></svg></span><div class="tx"><b>2 videos + 2 piezas gráficas al mes</b><p>Con guion y tomas para cada video.</p></div></li>
@@ -1912,11 +1742,6 @@
         <h3>Constructor</h3>
         <p class="lema">Para empezar a recibir consultas de gente que busca lo que haces.</p>
         <div class="valor"><b>$120.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
-        <div class="app-selder">
-          <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
-          <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
-          <div class="app-ves"><span><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg>Inversión y resultados</span><span><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Contactos que llegan</span><span><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg>Costo por contacto</span><span><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg>Clientes por etapa</span></div><p class="app-mas"><b>+ En tu plan:</b> llamadas y visitas desde Google Maps, y quién te escribe desde tu web.</p>
-        </div>
         <ul class="entregables pro">
           <li class="grupo">Google Maps</li>
           <li class="destacado google"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span><b>Google Mi Negocio gestionado</b>: apareces en Google Maps cuando buscan lo que haces en tu comuna. Optimizamos tu ficha, la actualizamos cada mes con fotos de tus obras y te damos el sistema para sumar reseñas.<span class="estrellas" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><em>Más reseñas, más arriba en Maps</em></span></span></li>
@@ -1925,7 +1750,7 @@
           <li class="grupo">Anuncios</li>
           <li class="it"><span class="ico ads"><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg><svg class="mini-g" viewBox="0 0 48 48"><use href="#i-g"/></svg></span><div class="tx"><b>+20 anuncios al mes en Meta y Google</b><p>Ganchos nuevos cada semana y retargeting a quien ya te vio.</p><div class="chips"><span class="wa"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>Mensajes a WhatsApp</span><span><svg viewBox="0 0 24 24"><use href="#i-form"/></svg>Formularios</span><span>Retargeting</span></div></div></li>
           <li class="grupo">Tu página web</li>
-          <li class="it caja"><span class="ico web"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></span><div class="tx"><b>Página web profesional</b><p>La hacemos y la mantenemos todo el año ante cualquier eventualidad. Con botón de WhatsApp y conectada a Selder.</p><div class="spec"><span><svg viewBox="0 0 24 24"><use href="#i-link"/></svg>Dominio<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-server"/></svg>Hosting<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-tool"/></svg>Soporte<em>1 año</em></span></div></div></li>
+          <li class="it caja"><span class="ico web"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></span><div class="tx"><b>Página web profesional</b><p>La hacemos y la mantenemos todo el año ante cualquier eventualidad. Con botón de WhatsApp.</p><div class="spec"><span><svg viewBox="0 0 24 24"><use href="#i-link"/></svg>Dominio<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-server"/></svg>Hosting<em>1 año</em></span><span><svg viewBox="0 0 24 24"><use href="#i-tool"/></svg>Soporte<em>1 año</em></span></div></div></li>
           <li class="grupo">Redes</li>
           <li class="it"><span class="ico ig"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><div class="tx"><b>Instagram optimizado</b><p>Perfil, destacados y biografía que invitan a escribirte.</p></div></li>
           <li class="it"><span class="ico fb"><svg viewBox="0 0 24 24"><use href="#i-fb"/></svg></span><div class="tx"><b>Facebook optimizado</b><p>Página con portada, datos de contacto y botón a tu WhatsApp.</p></div></li>
@@ -1941,11 +1766,6 @@
         <h3>Llave en Mano <span class="chip-ia">Con IA</span></h3>
         <p class="lema">Te entregamos el sistema funcionando. Tú solo cierras.</p>
         <div class="valor"><b>$240.000</b><span>al mes · IVA incluido</span><small>Sin permanencia: terminas avisando con 15 días</small><em class="valor-pauta">+ pauta en anuncios, desde $50.000/mes</em></div>
-        <div class="app-selder">
-          <div class="app-cab"><img src="/selder/logo-selder.png" alt="Selder by Manyobra" width="540" height="120" loading="lazy" /><span>App incluida</span></div>
-          <p class="app-lead">Todo lo que hacemos por ti, <b>en tiempo real</b> y en tu celular. Sin esperar el reporte.</p>
-          <div class="app-ves"><span><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg>Inversión y resultados</span><span><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Contactos que llegan</span><span><svg viewBox="0 0 24 24"><use href="#i-meta"/></svg>Costo por contacto</span><span><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg>Clientes por etapa</span></div><p class="app-mas"><b>+ En tu plan:</b> todo lo de Constructor, más cada conversación y cita que agenda tu agente IA.</p>
-        </div>
         <ul class="entregables pro">
           <li class="todo"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-capas"/></svg></span><div class="tx"><b>Todo lo de Constructor</b><div class="chips"><span><svg class="gc" viewBox="0 0 48 48"><use href="#i-g"/></svg>Google Mi Negocio</span><span><svg viewBox="0 0 24 24"><use href="#i-web"/></svg>Web, dominio y hosting</span><span><svg viewBox="0 0 24 24"><use href="#i-video"/></svg>4 + 4 contenidos al mes</span><span><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Instagram y Facebook</span></div><p class="ademas">y además:</p></div></li>
           <li class="grupo">Anuncios</li>
@@ -1966,7 +1786,7 @@
             <div class="auto-cab"><span class="ico neu"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><b>Automatizaciones de seguimiento</b><em>Automático</em></div>
             <p>Ningún cliente se enfría por falta de seguimiento. Los mensajes salen solos, en el momento justo.</p>
             <ol class="auto-flujo">
-              <li><span>Al escribir</span>Respuesta al instante y queda registrado en Selder</li>
+              <li><span>Al escribir</span>Respuesta al instante y queda registrado</li>
               <li><span>Antes de la visita</span>Recordatorio de la cita por WhatsApp</li>
               <li><span>Cotización enviada</span>Seguimiento si no responde en 3 días</li>
               <li><span>Obra terminada</span>Pedido de reseña en Google</li>
@@ -2051,13 +1871,13 @@
     <div class="objeciones rv stagger">
       <div class="objecion">
         <q>Ya probé con una agencia y no funcionó.</q>
-        <h3>Ves cada peso, en vivo</h3>
-        <p>En Selder ves cuánto se invirtió, cuántas consultas llegaron y qué anuncio las trajo. Si algo no funciona, lo ves tú y lo cambiamos esa semana.</p>
+        <h3>Ves en qué se va cada peso</h3>
+        <p>Cada mes te mostramos cuánto se invirtió, cuántas consultas llegaron y qué anuncio las trajo. Si algo no funciona, lo cambiamos esa semana.</p>
       </div>
       <div class="objecion">
         <q>No tengo tiempo para esto.</q>
         <h3>Tú grabas con el teléfono, nosotros hacemos el resto</h3>
-        <p>Te damos el guion de cada video, lo grabas en tus trabajos y lo apruebas en Selder. Edición, anuncios, página web y reportes van por nuestra cuenta.</p>
+        <p>Te damos el guion de cada video, lo grabas en tus trabajos y tú lo apruebas. Edición, anuncios, página web y reportes van por nuestra cuenta.</p>
       </div>
       <div class="objecion">
         <q>Es caro.</q>
@@ -2103,7 +1923,7 @@
     <div class="faq rv">
       <details>
         <summary>¿Cuándo empiezo a ver resultados?</summary>
-        <p>Los anuncios salen el día 7 y las campañas aprenden en 7 a 14 días. El primer mes es para ajustar y desde ahí se escala lo que trae consultas. Cada mes ves en Selder qué funcionó y decides si sigues.</p>
+        <p>Los anuncios salen el día 7 y las campañas aprenden en 7 a 14 días. El primer mes es para ajustar y desde ahí se escala lo que trae consultas. Cada mes te mostramos qué funcionó y decides si sigues.</p>
       </details>
       <details>
         <summary>¿Cómo se paga?</summary>
@@ -2263,8 +2083,7 @@
         var h = c.querySelector('h3'); return h && h.firstChild.textContent.trim() === nombre;
       })[0];
       if (!card) return '';
-      var mas = card.querySelector('.app-mas');
-      var out = '<h5>Selder, tu app</h5><ul><li><b>App Selder incluida</b><span>Todo lo que hacemos por ti, en tiempo real: inversión y resultados, contactos que llegan, costo por contacto y clientes por etapa.' + (mas ? ' ' + mas.textContent.replace('+ En tu plan:', 'Además:') : '') + '</span></li>';
+      var out = '<ul>';
       card.querySelectorAll('.entregables > li').forEach(function (li) {
         if (li.classList.contains('grupo')) { out += '</ul><h5>' + li.textContent + '</h5><ul>'; return; }
         var c = li.cloneNode(true);
@@ -2585,7 +2404,7 @@
     if (modal) new MutationObserver(pintar).observe(modal, { attributes: true, attributeFilter: ['open'] });
   })();
 
-  // Celular: aviso "Desliza" sobre los carruseles (resultados y beneficios de Selder).
+  // Celular: aviso "Desliza" sobre los carruseles (resultados).
   document.querySelectorAll('.casos, .modulos.beneficios').forEach(function (c) {
     var p = document.createElement('p'); p.className = 'desliza-hint'; p.setAttribute('aria-hidden', 'true');
     p.textContent = 'Desliza para ver más →'; c.parentNode.insertBefore(p, c);
