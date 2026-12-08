@@ -658,25 +658,10 @@
 
     /* Como partimos: paso a paso */
     .linea-tiempo.tres > li { padding-right: 40px; }
-    .linea-tiempo .pasos-lt { list-style: none; counter-reset: p; margin-top: 1rem; display: grid; gap: .9rem; }
-    .linea-tiempo .pasos-lt li { position: relative; padding: 0 0 0 1.1rem; border-left: 1px solid var(--line-2); transition: border-color .3s; }
-    .linea-tiempo .pasos-lt li::before { display: none; }
-    .linea-tiempo .pasos-lt li:hover { border-left-color: var(--gold); }
-    .pasos-lt .cuando { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-    .pasos-lt b { display: block; font-size: .95rem; margin: .1rem 0 .15rem; }
-    .pasos-lt .txt { display: block; font-size: .86rem; color: var(--muted); line-height: 1.45; }
-    .js .linea-tiempo .pasos-lt li { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), border-color .3s; }
-    .js .linea-tiempo.in .pasos-lt li { opacity: 1; transform: none; }
-    .js .linea-tiempo.in > li:nth-child(1) .pasos-lt li { transition-delay: calc(.5s + var(--d, 0s)); }
-    .js .linea-tiempo.in > li:nth-child(2) .pasos-lt li { transition-delay: calc(1.3s + var(--d, 0s)); }
-    .js .linea-tiempo.in > li:nth-child(3) .pasos-lt li { transition-delay: calc(2.1s + var(--d, 0s)); }
-    .pasos-lt li:nth-child(2) { --d: .1s; } .pasos-lt li:nth-child(3) { --d: .2s; } .pasos-lt li:nth-child(4) { --d: .3s; } .pasos-lt li:nth-child(5) { --d: .4s; }
     .necesitamos { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 20px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--line-2); font-size: .9rem; }
     .necesitamos b { margin-right: 4px; }
     .necesitamos span { color: var(--muted); border: 1px solid var(--line-2); border-radius: 100px; padding: .3rem .75rem; font-size: .84rem; }
     @media (max-width: 1080px) { .linea-tiempo.tres > li { padding: 0 0 34px 36px; } }
-    @media (prefers-reduced-motion: reduce) { .js .linea-tiempo .pasos-lt li { opacity: 1 !important; transform: none !important; } }
-    @media print { .js .linea-tiempo .pasos-lt li { opacity: 1 !important; transform: none !important; } }
 
     /* Tipos de campaña */
     .tipos-camp { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.4rem; }
@@ -1420,33 +1405,17 @@
       <li>
         <span class="label">Días 1 a 7</span>
         <h3>Preparamos todo</h3>
-        <ol class="pasos-lt">
-          <li><span class="cuando">Día 1</span><b>Reunión de inicio</b><span class="txt">Una hora para conocer tus servicios, tu zona, tu cliente ideal y tus mejores obras. Firmamos el contrato.</span></li>
-          <li><span class="cuando">Días 1 y 2</span><b>Configuramos tus cuentas</b><span class="txt">Meta Business y cuenta publicitaria, píxel, Google Ads, WhatsApp Business y, desde Constructor, Google Mi Negocio. Todo queda a tu nombre.</span></li>
-          <li><span class="cuando">Días 2 a 4</span><b>Oferta y guiones</b><span class="txt">Definimos qué vas a ofrecer en los anuncios y te mandamos los guiones de los primeros videos para que grabes.</span></li>
-          <li><span class="cuando">Días 3 a 6</span><b>Contenido y página</b><span class="txt">Editamos tus videos y piezas, armamos los formularios y, en Constructor y Llave en Mano, tu página web.</span></li>
-          <li><span class="cuando">Día 6</span><b>Tú apruebas</b><span class="txt">Te mandamos los anuncios y textos para revisar. Nada sale sin tu visto bueno.</span></li>
-        </ol>
+        <p>Reunión de inicio, configuramos tus cuentas a tu nombre, te mandamos los guiones y editamos el contenido. Tú apruebas antes de que salga nada.</p>
       </li>
       <li class="hito">
         <span class="label">Día 7</span>
         <h3>Lanzamos</h3>
-        <ol class="pasos-lt">
-          <li><span class="cuando">Meta</span><b>Campañas de mensajes</b><span class="txt">Anuncios en Instagram y Facebook que abren una conversación directo en tu WhatsApp.</span></li>
-          <li><span class="cuando">Meta</span><b>Campañas de formularios</b><span class="txt">Para quien prefiere dejar sus datos: nombre, teléfono, comuna, tipo de obra y para cuándo la necesita, sin salir de Instagram o Facebook.</span></li>
-          <li><span class="cuando">Google</span><b>Búsqueda y Maps</b><span class="txt">Apareces cuando alguien de tu zona busca lo que haces.</span></li>
-          <li><span class="cuando">Todo</span><b>Conectado</b><span class="txt">Cada mensaje y formulario te llega con el anuncio que lo trajo. En Llave en Mano, el agente IA ya está atendiendo.</span></li>
-        </ol>
+        <p>Salen tus anuncios en Instagram, Facebook y Google. Las consultas te llegan al WhatsApp y, en Llave en Mano, el agente IA ya está atendiendo.</p>
       </li>
       <li>
         <span class="label">Desde el día 7, cada mes</span>
         <h3>Ajustamos y crecemos</h3>
-        <ol class="pasos-lt">
-          <li><span class="cuando">Cada semana</span><b>Anuncios nuevos</b><span class="txt">Probamos ganchos y textos nuevos, apagamos lo que no trae consultas y le damos más a lo que sí.</span></li>
-          <li><span class="cuando">Cada mes</span><b>Contenido nuevo</b><span class="txt">Te mandamos los guiones del mes, grabas y nosotros editamos y publicamos.</span></li>
-          <li><span class="cuando">Fin de mes</span><b>Reporte y ajuste</b><span class="txt">Revisamos juntos las consultas, el costo por contacto y las obras cerradas, y decidimos qué cambiar.</span></li>
-          <li><span class="cuando">Cada mes</span><b>Tú decides</b><span class="txt">Con los resultados a la vista, sigues, cambias de plan o terminas avisando con 15 días.</span></li>
-        </ol>
+        <p>Anuncios nuevos cada semana, contenido nuevo cada mes y un reporte para decidir qué cambiar. Sigues, cambias de plan o terminas avisando con 15 días.</p>
       </li>
     </ol>
     <div class="necesitamos rv">
