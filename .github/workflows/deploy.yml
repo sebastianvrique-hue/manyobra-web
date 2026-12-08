@@ -10,6 +10,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # /PLANES y /Planes redirigen a /planes/ (el servidor distingue
+      # mayúsculas). Se crean aquí y no en el repo porque en Mac chocan.
+      - name: Redirecciones de /planes en mayúsculas
+        run: |
+          for d in PLANES Planes; do
+            mkdir -p "$d"
+            cp .github/planes-redirect.html "$d/index.html"
+          done
+
       - name: Subir archivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.0
         with:
