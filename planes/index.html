@@ -130,11 +130,6 @@
     .indice a { display: flex; gap: 1rem; padding: .62rem 0; text-decoration: none; font-weight: 600; font-size: .95rem; transition: color .2s; }
     .indice a span { color: var(--faint); font-variant-numeric: tabular-nums; width: 1.6rem; }
     .indice a:hover { color: var(--gold); }
-    .datos-clave { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
-    .datos-clave div { padding: 22px 0; }
-    .datos-clave div + div { padding-left: 28px; border-left: 1px solid var(--line); }
-    .datos-clave b { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
-    .datos-clave span { font-size: .88rem; color: var(--muted); }
 
     /* 01 Punto de partida */
     .dolores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -377,11 +372,6 @@
       section { padding: 76px 0; }
       .hero { padding: 40px 0 72px; }
       .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
-      .datos-clave { grid-template-columns: 1fr 1fr; margin-top: 48px; }
-      .datos-clave div + div { padding-left: 0; border-left: 0; }
-      .datos-clave div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
-      .datos-clave div:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .datos-clave div:nth-child(3) { grid-column: 1 / -1; }
       .head { margin-bottom: 40px; }
       .flujo { display: none; }
       .etapa { grid-template-columns: 1fr; gap: 0; }
@@ -463,12 +453,10 @@
 
     .js .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px); animation: palabra .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--d) * 70ms + 150ms); }
     @keyframes palabra { to { opacity: 1; transform: none; filter: none; } }
-    .js .hero .para, .js .hero .lead, .js .hero .datos-clave { opacity: 0; animation: subir .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .js .hero .para, .js .hero .lead { opacity: 0; animation: subir .9s cubic-bezier(.2,.7,.2,1) forwards; }
     .js .hero .para { animation-delay: .05s; }
     .js .hero .lead { animation-delay: .75s; }
-    .js .hero .datos-clave { animation-delay: 1s; }
     @keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-    .datos-clave b { font-variant-numeric: tabular-nums; }
     .scroll-cue { position: absolute; left: 50%; bottom: 22px; width: 1px; height: 44px; background: linear-gradient(var(--line-2), transparent); overflow: hidden; }
     .scroll-cue::after { content: ''; position: absolute; left: 0; width: 1px; height: 14px; background: var(--gold); animation: cue 2s ease-in-out infinite; }
     @keyframes cue { from { top: -14px; } to { top: 44px; } }
@@ -545,7 +533,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .hero .datos-clave, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
       .js .head.rv h2 { clip-path: none !important; transform: none !important; }
       .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
     }
@@ -556,7 +544,7 @@
       .progreso, .hero-bg, .hero-sweep, .scroll-cue, .banda .p { display: none !important; }
       .hero { min-height: 0; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .hero .datos-clave, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .js .hero h1 .w, .js .hero .para, .js .hero .lead, .js .rv.stagger > *, .js .etapa .banda { opacity: 1 !important; transform: none !important; filter: none !important; }
       .js .head.rv h2 { clip-path: none !important; transform: none !important; }
       .onda-cierre path, .js .head.rv .eyebrow svg { stroke-dashoffset: 0 !important; }
     }
@@ -1234,14 +1222,6 @@
       <p class="sub">Convierte tu trabajo en clientes.</p>
       <p class="lead">Como en una obra bien hecha, cada etapa tiene su orden: te descubren, te prefieren y te escriben con un proyecto real.</p>
       <div class="hero-cta"><a class="btn btn-main" href="#planes">Ver planes y valores</a><small data-desde>Mes a mes, sin permanencia</small></div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="datos-clave">
-      <div><b>Mes a mes</b><span>ajustamos el sistema cada mes, sin permanencia</span></div>
-      <div><b data-count="30" data-pre="Hasta " data-suf=" anuncios">Hasta 30 anuncios</b><span>al mes, probados en Meta y Google</span></div>
-      <div><b data-count="7" data-suf=" días">7 días</b><span>para tener tus anuncios funcionando</span></div>
-      
     </div>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
