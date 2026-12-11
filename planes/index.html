@@ -2098,6 +2098,66 @@
     }, true);
   })();
 
+  // ── Quién abrió la propuesta ──
+  // Si el link trae ?l= (código del lead) o el ?para= que mandó el bot, la
+  // página le avisa a la app de Manyobra que se abrió y qué se hizo: rato,
+  // si llegó a los precios, qué plan miró, PDF, cotizador, WhatsApp. Lo ve
+  // Sebastián en el chat de ese lead. Va solo a la app propia, a nadie más.
+  // Sus propias visitas no cuentan: abrir una vez manyobra.cl/planes/?yo=1 en
+  // cada teléfono o computador suyo lo marca para siempre en ese aparato.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    try {
+      if (q.get('yo') === '1') localStorage.setItem('manyobra-yo', '1');
+      if (q.get('yo') === '0') localStorage.removeItem('manyobra-yo');
+      if (localStorage.getItem('manyobra-yo')) return;
+    } catch (e) {}
+    var l = (q.get('l') || '').toLowerCase();
+    if (!/^[0-9a-f]{8}$/.test(l)) l = '';
+    if (!l && !para) return;
+    if (!navigator.sendBeacon) return;
+    var URL_APP = 'https://app.manyobra.cl/api/propuesta/vista';
+    var v = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    var d = { v: v, l: l || undefined, para: l ? undefined : para, s: 0, planes: false, vio: [], pdf: false, cot: false, wa: false,
+      d: window.matchMedia('(pointer: coarse)').matches ? 'celular' : 'computador' };
+    var visible = 0, desde = document.visibilityState === 'visible' ? Date.now() : 0, abierta = false;
+    var segundos = function () { return Math.round((visible + (desde ? Date.now() - desde : 0)) / 1000); };
+    var avisar = function () {
+      if (!abierta) return;
+      d.s = segundos();
+      try { navigator.sendBeacon(URL_APP, JSON.stringify(d)); } catch (e) {}
+    };
+    // Cuenta como abierta después de 2 s a la vista: así no cuentan las vistas
+    // previas que arma WhatsApp ni un toque por error.
+    var abrir = setInterval(function () {
+      if (segundos() >= 2) { clearInterval(abrir); abierta = true; avisar(); }
+    }, 500);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') desde = Date.now();
+      else { if (desde) visible += Date.now() - desde; desde = 0; avisar(); }
+    });
+    window.addEventListener('pagehide', avisar);
+    setInterval(function () { if (document.visibilityState === 'visible') avisar(); }, 30000);
+
+    var marcar = function (k, val) { if (d[k] === val) return; d[k] = val; avisar(); };
+    var planesEl = document.getElementById('planes');
+    if (planesEl && 'IntersectionObserver' in window) {
+      var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); marcar('planes', true); } }, { rootMargin: '0px 0px -40% 0px' });
+      ob.observe(planesEl);
+    }
+    var vio = function (n) { n = (n || '').trim(); if (n && d.vio.indexOf(n) < 0) { d.vio.push(n); avisar(); } };
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      if (/wa\.me\//.test(href)) marcar('wa', true);
+      if (el.hasAttribute('data-pdf') || el.hasAttribute('data-pdf-cot')) marcar('pdf', true);
+      if (el.hasAttribute('data-cotizar')) { marcar('cot', true); vio(el.getAttribute('data-cotizar')); }
+      if (el.matches('.plan-tabs button')) vio(el.firstChild.textContent);
+      if (el.hasAttribute('data-plan')) vio(el.getAttribute('data-plan'));
+    }, true);
+  })();
+
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
