@@ -252,7 +252,7 @@ dialog form{float:right}dialog h2{font-size:26px;margin-bottom:14px}dialog h3{fo
 
 <script>
 { // ── Videos de clientes ──
-const R=[['landspace-1','Landspace','Arquitectura y construcción'],['jn-piscinas','JN Piscinas','Piscinas'],['aridos-agosto','Áridos Lomas Blancas','Áridos'],['cj1','CJ1','Construcción'],['landspace-2','Landspace','Segunda entrega']];
+const R=[['jardin-oriente-escalera','Construcciones Jardín Oriente','Pisos y escaleras'],['landspace-1','Landspace','Arquitectura y construcción'],['jn-piscinas','JN Piscinas','Piscinas'],['aridos-agosto','Áridos Lomas Blancas','Áridos'],['cj1','CJ1','Construcción'],['landspace-2','Landspace','Segunda entrega']];
 const c=document.getElementById('reels');
 c.innerHTML=R.map(r=>`<figure><div class="v"><video src="/obra/reels/${r[0]}.mp4" data-poster="/obra/reels/${r[0]}.jpg" preload="none" playsinline></video><button aria-label="Reproducir video de ${r[1]}"><span><svg viewBox="0 0 20 22"><path d="M1 1L19 11L1 21Z"/></svg></span></button></div><figcaption><b>${r[1]}</b>${r[2]}</figcaption></figure>`).join('');
 // las portadas de los videos se piden recién cuando la persona se acerca
