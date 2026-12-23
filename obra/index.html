@@ -92,6 +92,11 @@ header .btn{min-height:44px;padding:0 20px}
 .nav button{width:50px;height:50px;border-radius:50%;border:2px solid #000;background:none;cursor:pointer;display:grid;place-items:center}
 .nav button:hover{background:#000;color:#fff}
 .nav svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#clientes{padding-bottom:0}
+#clientes ul{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}
+#clientes li{text-align:center;font-weight:600;line-height:1.3}
+#clientes img{display:block;width:min(100%,150px);height:auto;aspect-ratio:1;margin:0 auto 16px;border-radius:50%;box-shadow:0 0 0 1px #0002}
+#clientes li:last-child img{border-radius:0;box-shadow:none}
 #reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);margin:44px calc(var(--g)*-1) 0;padding:0 var(--g) 14px;scrollbar-width:none}
 #reels figure{flex:none;width:clamp(230px,23vw,310px);margin:0;scroll-snap-align:start}
 #reels .v{position:relative;aspect-ratio:9/16;background:#000;border-radius:22px;overflow:hidden}
@@ -143,6 +148,7 @@ dialog form{float:right}dialog h2{font-size:26px;margin-bottom:14px}dialog h3{fo
  #chat .cab{padding:40px 12px 10px;font-size:14px} #chat p{font-size:13px;margin:6px 8px 0;padding:7px 10px;line-height:1.3}
  #tablero{border-radius:22px;padding:9px;gap:7px} #tablero div{font-size:13px;padding:5px 5px 11px;border-radius:14px} #tablero b{font-size:13px;margin:9px 4px 7px;line-height:1.2;min-height:2.4em} #tablero i{margin:0 4px;height:6px} #tablero span{margin:7px 4px 0}
  #avance{bottom:6px}
+ #clientes ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;gap:28px 14px} #clientes li{font-size:15px} #clientes img{width:min(100%,120px);margin-bottom:12px}
  #metodo ol,#preg .in{grid-template-columns:minmax(0,1fr)} #metodo ol{gap:52px}
 }
 /* sin 3D: la historia queda como texto normal */
@@ -180,6 +186,18 @@ dialog form{float:right}dialog h2{font-size:26px;margin-bottom:14px}dialog h3{fo
   <nav id="riel" aria-label="Partes de una campaña"></nav>
  </div>
 </section>
+
+<section id="clientes" class="band"><div class="in">
+ <h2>Algunos de nuestros clientes</h2>
+ <ul>
+  <li><img src="/obra/logos/s-sudamericana.webp" alt="" width="150" height="150" loading="lazy">S Sudamericana</li>
+  <li><img src="/obra/logos/pavimentos-myc.webp" alt="" width="150" height="150" loading="lazy">Pavimentos M&amp;C</li>
+  <li><img src="/obra/logos/piscinas-hormigon.webp" alt="" width="150" height="150" loading="lazy">Piscinas Hormigón</li>
+  <li><img src="/obra/logos/aridos-lomas-blancas.webp" alt="" width="150" height="150" loading="lazy">Áridos Lomas Blancas</li>
+  <li><img src="/obra/logos/landspace.webp" alt="" width="150" height="150" loading="lazy">Landspace</li>
+  <li><img src="/obra/logos/pedro-campos.webp" alt="" width="150" height="150" loading="lazy">Pedro Campos</li>
+ </ul>
+</div></section>
 
 <section id="obras" class="band"><i id="portafolio"></i><i id="testimonios"></i><div class="in">
  <div class="top"><h2>Anuncios que ya hicimos</h2>
