@@ -216,7 +216,7 @@
       <details><summary>¿Por qué no le pido a alguien conocido que me haga los videos?</summary><p>Puedes, y a veces sale bien. La diferencia no está en grabar: está en a quién se le muestra después. Armamos la pieza pensando en la campaña y la ponemos frente a gente que está buscando lo que tú haces, en tu zona. Un video bonito que no ve nadie no trae obras.</p></details>
       <details><summary>Ya me llegan pegas por recomendación, ¿para qué esto?</summary><p>Por eso mismo. Esto no reemplaza el boca a boca, lo destapa: cuando el referido te busca y encuentra trabajo tuyo bien mostrado, llega convencido. Y en los meses en que las recomendaciones bajan, tienes algo funcionando que no depende de que alguien se acuerde de ti.</p></details>
       <details><summary>¿Tienen contrato de permanencia?</summary><p>No. Trabajamos mes a mes, con aviso previo de 15 días. Nos quedamos porque los resultados hablan.</p></details>
-      <details><summary>¿Qué necesitan de mí para que funcione?</summary><p>Cuatro cosas: responder a quien llega (el agente filtra, pero la reunión la haces tú), mantener la pauta activa, darnos acceso a tu obra para grabar trabajo real y aprobar el contenido a tiempo.</p></details>
+      <details><summary>¿Qué necesitan de mí para que funcione?</summary><p>Cuatro cosas: responder a quien te escribe, mantener la pauta activa, darnos acceso a tu obra para grabar trabajo real y aprobar el contenido a tiempo.</p></details>
     </div>
   </div>
 </section>
@@ -298,7 +298,6 @@
       <ul class="pie-links">
           <li><a href="#portafolio">Portafolio</a></li>
         <li><a href="#servicios">Método Maestro</a></li>
-        <li><a href="/agente-ia/">Agente IA</a></li>
         <li><a href="/selder/">Selder</a></li>
         <li><a href="#contacto">Agendar reunión</a></li>
       </ul>
