@@ -13,6 +13,7 @@ const mez = (a, b, t) => a + (b - a) * t;
 const suave = t => (t = lim(t), t * t * (3 - 2 * t));
 const sale = t => 1 - Math.pow(1 - lim(t), 3);
 
+ren.debug.checkShaderErrors = false; // revisar cada shader obliga a esperar a la tarjeta gráfica
 ren.outputEncoding = THREE.sRGBEncoding;
 ren.toneMapping = THREE.ACESFilmicToneMapping;
 ren.shadowMap.enabled = true;
@@ -247,6 +248,7 @@ const barrasR = NOM.map((n, i) => { const b = document.createElement('button'), 
 
 let W, H, chico, Q; // Q: por toma, recorte visible (x,y,w,h,radio) y foco (cx,cy,ancho en px)
 const poner = (n, x, y, w, h) => Object.assign(n.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+fono.style.translate = 'none'; // desde aquí la posición la pone medir()
 function medir() {
   W = escena.clientWidth; H = escena.clientHeight; chico = W < 900;
   ren.setPixelRatio(Math.min(devicePixelRatio, chico ? 1.6 : 1.75)); ren.setSize(W, H, false);
@@ -339,5 +341,20 @@ function cuadro(ms) {
   if (r.bottom < 80) { cab.style.setProperty('--fg', '#000'); cab.style.setProperty('--bg', '#fff'); oscuro = null; }
   barrasR.forEach((n, k) => n.style.transform = `scaleX(${lim(s - k + 1)})`);
 }
-requestAnimationFrame(cuadro);
+// Preparar los materiales de a uno por cuadro, tapados por la imagen previa.
+// Hacerlo todo junto congelaba la página más de un segundo.
+const tandas = new Map();
+S.traverse(o => { if (!o.isMesh) return; const m = [].concat(o.material)[0], k = [m.type, m.flatShading, !!m.envMap, m.transparent, !!o.isInstancedMesh, !!o.instanceColor].join();
+  if (!tandas.has(k)) tandas.set(k, o); });
+const cola = [...tandas.values()];
+fono.style.opacity = s < .3 ? 1 : 0;
+S.traverse(o => { if (o.isLight) o.layers.enable(1); }); // mismas luces, si no el shader sería otro
+function calentar() {
+  const o = cola.shift();
+  if (!o) { requestAnimationFrame(ms => { cuadro(ms); $('previa').style.opacity = 0; }); return; }
+  const vistos = [], fc = o.frustumCulled; o.frustumCulled = false; for (let p = o; p; p = p.parent) { vistos.push([p, p.visible]); p.visible = true; }
+  o.layers.enable(1); cam.layers.set(1); ren.render(S, cam); cam.layers.set(0); o.layers.disable(1); o.frustumCulled = fc; vistos.forEach(([p, v]) => p.visible = v);
+  setTimeout(calentar, 0);
+}
+calentar();
 })();

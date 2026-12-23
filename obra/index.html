@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Sitio web animado de Manyobra, agencia de marketing para constructoras en Chile. Al bajar se ve un anuncio en un teléfono, un barrio en 3D donde se muestra, los mensajes que llegan, la revisión de los anuncios y una casa que se construye. Blanco, negro y arena. Incluye anuncios de clientes, servicios, preguntas y contacto. Landing page de agencia con scroll 3D.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/obra/previa.webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
 <style>
 :root{color-scheme:light;--arena:#D6C48F;--g:max(5vw,20px)}
@@ -48,8 +49,10 @@ header .btn{min-height:44px;padding:0 20px}
 
 /* teléfono */
 .capa{position:absolute;opacity:0;pointer-events:none}
-#fono{z-index:2;border-radius:46px;box-shadow:0 0 0 9px #000,0 0 0 10.5px #777,0 40px 70px -18px #0008;color:#fff}
+/* mismo lugar que calcula medir() en obra.js: así el teléfono se ve antes de que cargue el 3D */
+#fono{z-index:2;opacity:1;left:71%;top:48.5%;height:min(76%,740px);aspect-ratio:.49;translate:-50% -50%;border-radius:46px;box-shadow:0 0 0 9px #000,0 0 0 10.5px #777,0 40px 70px -18px #0008;color:#fff}
 #fono::before{content:"";position:absolute;z-index:2;top:12px;left:50%;translate:-50%;width:31%;height:25px;border-radius:20px;background:#000}
+#previa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:opacity .5s}
 #anuncio,#chat{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
 #anuncio{background:linear-gradient(#0000 55%,#000c 78%)}
 #anuncio .pie{position:absolute;left:16px;right:62px;bottom:78px;font-size:14px;line-height:1.35}
@@ -80,6 +83,7 @@ header .btn{min-height:44px;padding:0 20px}
 #avance{position:absolute;left:14px;right:14px;bottom:9px;height:3px;border-radius:3px;background:#fff5;overflow:hidden}#avance i{display:block;height:100%;background:#fff;transform-origin:0 0}
 
 /* resto */
+.band>i{display:block}
 .band{padding:clamp(72px,9vw,136px) var(--g)}
 .in{max-width:1320px;margin:auto}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
@@ -122,6 +126,10 @@ details p{padding:0 44px 26px 0;max-width:62ch}
 footer{background:#000;color:#fff;padding:36px var(--g)}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:15px}
 footer a{padding:6px 0;display:inline-block}
+footer button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0;margin-right:18px}
+dialog{border:0;border-radius:24px;padding:30px;width:min(640px,92vw);max-height:84vh;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog form{float:right}dialog h2{font-size:26px;margin-bottom:14px}dialog h3{font-size:17px;margin:18px 0 4px}
 
 @media(max-width:899px){
  header a:not(.logo):not(.btn){display:none}
@@ -130,7 +138,7 @@ footer a{padding:6px 0;display:inline-block}
  .txt .btn{margin-top:18px}
  h1{font-size:clamp(27px,7.3vw,52px)} .txt h2{font-size:clamp(25px,6.2vw,38px)}
  #riel{gap:6px} #riel button{font-size:0;min-height:30px}
- #fono{border-radius:32px} .msj{width:min(45vw,205px);font-size:14px;padding:10px 13px}
+ #fono{border-radius:32px;left:50%;top:80px;height:min(48.5%,480px);translate:-50% 0} .msj{width:min(45vw,205px);font-size:14px;padding:10px 13px}
  #anuncio .pie{font-size:13px;bottom:62px} #anuncio .cta{height:38px;bottom:14px;font-size:14px} #anuncio .ico{gap:11px;bottom:66px} #anuncio .ico svg{width:23px}
  #chat .cab{padding:40px 12px 10px;font-size:14px} #chat p{font-size:13px;margin:6px 8px 0;padding:7px 10px;line-height:1.3}
  #tablero{border-radius:22px;padding:9px;gap:7px} #tablero div{font-size:13px;padding:5px 5px 11px;border-radius:14px} #tablero b{font-size:13px;margin:9px 4px 7px;line-height:1.2;min-height:2.4em} #tablero i{margin:0 4px;height:6px} #tablero span{margin:7px 4px 0}
@@ -161,7 +169,7 @@ footer a{padding:6px 0;display:inline-block}
   <div class="txt"><h2>La venta la haces tú</h2><p>El precio, la visita y la confianza son tuyos. Nuestro trabajo es que más gente llegue a conocerte.</p><a class="btn" href="#hablemos">Hablemos de tu empresa</a></div>
 
   <div id="tablero" class="capa" aria-hidden="true"><div><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M0 104H100V150H0Z" fill="#6b6b67"/><path d="M12 104V66H88V104" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 66L22 50H78L96 66Z" fill="#fff"/><path d="M38 104V84H62V104Z" fill="#D6C48F"/><path d="M46 84V66H54V84Z" fill="#a3a39e"/></svg><b>Quincho</b><i style="--v:42%"></i><span>Se ajusta</span></div><div class="sube"><div id="foto"></div><b>Casa y piscina</b><i style="--v:88%"></i><span>Recibe más</span></div><div><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"><path d="M0 104H100V150H0Z" fill="#6b6b67"/><path d="M8 104V70L34 48L60 70V104Z" fill="#a3a39e"/><path d="M56 104V60H94V104Z" fill="#fff"/><path d="M64 70H86V88H64Z" fill="#D6C48F"/></svg><b>Ampliación</b><i style="--v:17%"></i><span>Se cambia</span></div></div>
-  <div id="fono" class="capa" aria-hidden="true">
+  <div id="fono" class="capa" aria-hidden="true"><img id="previa" src="/obra/previa.webp" alt="">
    <div id="anuncio"><div class="pie"><b>tu empresa</b>Publicidad<br>Construimos tu casa con piscina, del terreno a la entrega</div>
    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A5 5 0 0 1 12 6.3A5 5 0 0 1 21.5 8.4C21.5 12 19 15.5 12 20.5Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-4 16L3.5 20.5L4.6 16.2A8.5 8.5 0 0 1 12 3.5Z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3L14.5 21L10 14L3 9.500Z"/></svg></div><div class="cta">Enviar mensaje</div><div id="avance"><i></i></div></div>
    <div id="chat"><div class="cab"><svg viewBox="520 331 502 163"><use href="#m"/></svg>tu empresa</div><p>Hola, vi el video de la casa con piscina. ¿Trabajan en Colina?</p><p>Hola, sí. ¿Qué quieres construir?</p><p>Una casa de 140 m² y una piscina</p><p>¿Para cuándo la necesitas?</p><p>Tengo el terreno listo, quiero partir en marzo</p></div>
@@ -173,13 +181,13 @@ footer a{padding:6px 0;display:inline-block}
  </div>
 </section>
 
-<section id="obras" class="band"><div class="in">
+<section id="obras" class="band"><i id="portafolio"></i><i id="testimonios"></i><div class="in">
  <div class="top"><h2>Anuncios que ya hicimos</h2>
  <div class="nav"><button id="ant" aria-label="Videos anteriores"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="sig" aria-label="Videos siguientes"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
  <div id="reels" tabindex="0" aria-label="Videos de clientes"></div>
 </div></section>
 
-<section id="metodo" class="band"><div class="in">
+<section id="metodo" class="band"><i id="servicios"></i><div class="in">
  <h2>En qué te ayudamos</h2>
  <ol>
   <li><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M20 150V80L95 30L170 80V150Z" fill="#fff"/><path d="M75 150V100H115V150Z" fill="#000"/><rect x="195" y="40" width="62" height="110" rx="11" fill="#D6C48F"/><path d="M203 128V96L226 78L249 96V128Z" fill="#000"/></svg><h3>Contenido para anunciar</h3><p>Usamos tus obras como prueba. Con lo que registras desde el teléfono armamos las piezas de la campaña.</p></li>
@@ -188,7 +196,7 @@ footer a{padding:6px 0;display:inline-block}
  </ol>
 </div></section>
 
-<section id="preg" class="band"><div class="in">
+<section id="preg" class="band"><i id="faq"></i><div class="in">
  <h2>Antes de partir, lo que más nos preguntan</h2>
  <div>
   <details open><summary>Ya me llegan pegas por recomendación, ¿para qué esto?</summary><p>No reemplaza el boca a boca, lo refuerza. Cuando el referido te busca y encuentra tu trabajo bien mostrado, llega convencido. Y en los meses en que bajan las recomendaciones, tienes algo funcionando.</p></details>
@@ -198,19 +206,38 @@ footer a{padding:6px 0;display:inline-block}
  </div>
 </div></section>
 
-<section id="hablemos" class="band"><div class="in">
+<section id="hablemos" class="band"><i id="contacto"></i><div class="in">
  <h2>¿Qué obras quieres hacer más?</h2>
  <p>Cuéntanos qué construyes y en qué zona, y revisamos si una campaña tiene sentido para ti. El diagnóstico es gratis.</p>
  <div class="acc"><a class="btn" href="https://wa.me/56956747949?text=Hola%20Manyobra%2C%20quiero%20el%20diagn%C3%B3stico">WhatsApp +56 9 5674 7949</a><a href="https://calendly.com/sebastian-vrique/reunion-manyobra-marketing-1-1">Agendar una reunión</a></div>
 </div><svg id="onda" viewBox="520 331 502 163" aria-hidden="true"><use href="#m"/></svg></section>
 </main>
-<footer><div class="in"><span>Manyobra SpA, Chile</span><a href="https://www.instagram.com/manyobra.cl/">Instagram @manyobra.cl</a><a href="mailto:contacto@manyobra.cl">contacto@manyobra.cl</a></div></footer>
+<footer><div class="in"><span>Manyobra SpA, Chile</span><a href="https://www.instagram.com/manyobra.cl/">Instagram @manyobra.cl</a><a href="mailto:contacto@manyobra.cl">contacto@manyobra.cl</a><span><button type="button" onclick="privacidad.showModal()">Privacidad</button> <button type="button" onclick="terminos.showModal()">Términos</button></span></div></footer>
+<dialog id="privacidad"><form method="dialog"><button class="btn">Cerrar</button></form><h2>Política de Privacidad</h2>
+<p><strong>Última actualización:</strong> Abril 2025</p>
+<h3>1. Responsable</h3><p>Manyobra SpA, con domicilio en Chile.</p>
+<h3>2. Datos recopilados</h3><p>Nombre, email, teléfono y mensaje al completar el formulario.</p>
+<h3>3. Finalidad</h3><p>Responder tu consulta, enviarte información si lo autorizas, y mejorar el sitio.</p>
+<h3>4. Conservación</h3><p>Hasta 2 años desde la última interacción.</p>
+<h3>5. Terceros</h3><p>No vendemos ni cedemos datos. Solo proveedores tecnológicos bajo confidencialidad.</p>
+<h3>6. Tus derechos</h3><p>Acceso, rectificación y cancelación: <a href="mailto:contacto@manyobra.cl">contacto@manyobra.cl</a></p>
+<h3>7. Cookies</h3><p>Usamos Meta Pixel y cookies analíticas. Puedes desactivarlas en tu navegador.</p>
+<h3>8. Legislación</h3><p>Ley N° 19.628 de Chile.</p></dialog>
+<dialog id="terminos"><form method="dialog"><button class="btn">Cerrar</button></form><h2>Términos de Servicio</h2>
+<p><strong>Última actualización:</strong> Abril 2025</p>
+<h3>1. Objeto</h3><p>Regulan el uso de manyobra.cl y la contratación de servicios de gestión publicitaria y producción audiovisual.</p>
+<h3>2. Resultados</h3><p>Manyobra no garantiza resultados específicos. Los resultados dependen de factores externos al servicio.</p>
+<h3>3. Inversión publicitaria</h3><p>El presupuesto de pauta es administrado directamente por el cliente en su cuenta Meta.</p>
+<h3>4. Cancelación</h3><p>Con 15 días de aviso previo, sin penalidades.</p>
+<h3>5. Legislación</h3><p>Leyes de Chile. Disputas ante tribunales de Santiago.</p></dialog>
 
 <script>
 { // ── Videos de clientes ──
 const R=[['landspace-1','Landspace','Arquitectura y construcción'],['jn-piscinas','JN Piscinas','Piscinas'],['aridos-agosto','Áridos Lomas Blancas','Áridos'],['cj1','CJ1','Construcción'],['landspace-2','Landspace','Segunda entrega']];
 const c=document.getElementById('reels');
-c.innerHTML=R.map(r=>`<figure><div class="v"><video src="reels/${r[0]}.mp4" poster="reels/${r[0]}.jpg" preload="none" playsinline></video><button aria-label="Reproducir video de ${r[1]}"><span><svg viewBox="0 0 20 22"><path d="M1 1L19 11L1 21Z"/></svg></span></button></div><figcaption><b>${r[1]}</b>${r[2]}</figcaption></figure>`).join('');
+c.innerHTML=R.map(r=>`<figure><div class="v"><video src="/obra/reels/${r[0]}.mp4" data-poster="/obra/reels/${r[0]}.jpg" preload="none" playsinline></video><button aria-label="Reproducir video de ${r[1]}"><span><svg viewBox="0 0 20 22"><path d="M1 1L19 11L1 21Z"/></svg></span></button></div><figcaption><b>${r[1]}</b>${r[2]}</figcaption></figure>`).join('');
+// las portadas de los videos se piden recién cuando la persona se acerca
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){c.querySelectorAll('video').forEach(v=>v.poster=v.dataset.poster);o.disconnect()}},{rootMargin:'1200px'}).observe(c);
 c.onclick=e=>{const b=e.target.closest('.v button');if(!b)return;c.querySelectorAll('video').forEach(v=>v.pause());
  const d=b.parentNode,v=d.firstChild;d.classList.add('play');v.controls=true;v.play().catch(()=>{});v.focus()};
 const ir=d=>c.scrollBy({left:d*c.firstChild.offsetWidth*1.06,behavior:'smooth'});
@@ -219,6 +246,6 @@ c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='ArrowRight'){e.preventDefault
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="obra.js"></script>
+<script src="/obra/obra.js"></script>
 </body>
 </html>
