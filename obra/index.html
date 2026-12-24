@@ -273,9 +273,12 @@ c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='ArrowRight'){e.preventDefault
 }
 </script>
 <script>
-// El 3D parte después de que la página ya se pintó
-requestAnimationFrame(()=>setTimeout(()=>{const f=(u,s)=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=s||null;document.body.append(e)};
-f('/obra/three-r128.min.js',()=>f('/obra/obra.js'))}));
+// El 3D parte cuando el video ya se mueve: prepararlo ocupa el navegador y lo dejaría esperando
+new Promise(r=>{const v=document.getElementById('previa');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return r();
+v.addEventListener('timeupdate',()=>v.currentTime>0&&r());v.addEventListener('error',r);setTimeout(r,2500)
+}).then(()=>requestAnimationFrame(()=>setTimeout(()=>{const f=(u,s)=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=s||null;document.body.append(e)};
+f('/obra/three-r128.min.js',()=>f('/obra/obra.js'))})));
 </script>
 </body>
 </html>
