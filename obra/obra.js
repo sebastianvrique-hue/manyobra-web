@@ -33,11 +33,13 @@ const blanco = M('#f1f1ee'), hormigon = M('#cfcfca'), gris = M('#a3a39e'), negro
 const luzMat = new THREE.MeshStandardMaterial({ color: '#fff', emissive: L('#ffdf9a'), emissiveIntensity: 0 });
 
 // Reflejo de cielo simple para vidrio y agua
-const cielo = new THREE.Scene();
-cielo.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide,
-  vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'varying vec3 p;void main(){float h=p.y*.5+.5;gl_FragColor=vec4(vec3(mix(.25,1.,smoothstep(.35,.75,h))+.8*(1.-smoothstep(.0,.06,abs(p.y-.16)))),1.);\n#include <encodings_fragment>\n}' })));
-const env = new THREE.PMREMGenerator(ren).fromScene(cielo).texture;
+// Se pinta en la CPU: hacerlo con PMREM costaba casi un segundo de shaders en la primera visita.
+const REFLEJO = 1.8, env = new THREE.CubeTexture([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(n => {
+  const N = 64, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = (i + .5) / N * 2 - 1, v = (j + .5) / N * 2 - 1, y = (n[1] ? n[1] : -v) / Math.hypot(1, u, v);
+    const k = (mez(.25, 1, suave((y * .5 + .5 - .35) / .4)) + .8 * (1 - suave(Math.abs(y - .16) / .06))) / REFLEJO * 255, q = (j * N + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = k; im.data[q + 3] = 255; }
+  g.putImageData(im, 0, 0); return c; }));
+env.needsUpdate = true;
 const vidrio = new THREE.MeshStandardMaterial({ color: L('#dfe3e3'), roughness: .04, metalness: .2, transparent: true, opacity: .26, envMap: env, depthWrite: false });
 const agua = new THREE.MeshStandardMaterial({ color: L('#b9c6c7'), roughness: .06, metalness: .25, envMap: env, emissive: L('#ffefc4'), emissiveIntensity: 0, transparent: true, opacity: .9 });
 
@@ -259,7 +261,7 @@ function medir() {
   const llena = [0, 0, W, H, 0, chico ? W * .5 : W * .7, chico ? H * .35 : H * .5, chico ? W * .96 : W * .62], final = llena.slice(); if (!chico) { final[5] = W * .7; final[7] = W * .6; }
   Q = [tel, llena, tel, [kx, ky, k.width, k.height, chico ? 7 : 10, kx + k.width / 2, ky + k.height / 2, k.width], final];
   const mw = hola[0].offsetWidth, iz = Math.max(chico ? 8 : W * .43, x - mw * .74), de = Math.min(W - mw - (chico ? 8 : 24), x + w - mw * .26);
-  const pos = (n, l, t) => { n.style.left = l + 'px'; n.style.top = y + h * t + 'px'; }; pos(hola[0], iz, .16); pos(hola[1], de, .36); pos(cita, chico ? de : iz, chico ? .9 : .8);
+  const pos = (n, l, t) => { n.style.right = 'auto'; n.style.left = l + 'px'; n.style.top = y + h * t + 'px'; }; pos(hola[0], iz, .16); pos(hola[1], de, .36); pos(cita, chico ? de : iz, chico ? .9 : .8);
 }
 addEventListener('resize', medir); medir(); document.fonts && document.fonts.ready.then(medir);
 
@@ -302,7 +304,7 @@ function cuadro(ms) {
   if (i === 3) { b = lim((s - 3.24) / .56); noche = suave((s - 3.76) / .16); az = mez(20, 62, suave((s - 3.1) / .85)); }
   // El anuncio de la portada se reproduce solo: la casa se construye y se prende
   const p0 = 1 - suave((s - .02) / .2); let rep = 0;
-  if (p0 > 0 && !quieto) { rep = (t - inicio) % 15 / 15; const B = rep < .3 ? 1 : lim((rep - .32) / .5), N = rep < .3 ? 1 : suave((rep - .84) / .1); b = mez(b, B, p0); noche = mez(noche, N, p0); az += (rep - .3) * 26 * p0; $('avance').firstChild.style.transform = `scaleX(${(rep + .7) % 1})`; }
+  if (p0 > 0 && !quieto) { rep = (t - inicio + 3.4) % 15 / 15; /* parte casi al final de la pausa: la obra se mueve al segundo */ const B = rep < .3 ? 1 : lim((rep - .32) / .5), N = rep < .3 ? 1 : suave((rep - .84) / .1); b = mez(b, B, p0); noche = mez(noche, N, p0); az += (rep - .3) * 26 * p0; $('avance').firstChild.style.transform = `scaleX(${(rep + .7) % 1})`; }
 
   construir(b);
   if (b > .02 && b < .34) { const c = t * .9 + b * 40, a = Math.sin(c); exc.torre.rotation.y = 1.5 + a * 1.25; exc.b1.rotation.z = .55 + .25 * a; exc.b2.rotation.z = -1.75 - .35 * Math.cos(c); exc.balde.rotation.z = -.5 * a; }
@@ -319,7 +321,7 @@ function cuadro(ms) {
   const h = mez(-.75, .95, b); const lejos = 1 + zona * 2, bor = 26 + zona * 48; if (Math.abs(sol.shadow.camera.right - bor) > .01) { Object.assign(sol.shadow.camera, { left: -bor, right: bor, top: bor, bottom: -bor, far: 130 * lejos }); sol.shadow.camera.updateProjectionMatrix(); }
   sol.position.set(Math.sin(h) * 46, mez(mez(30, 44, 1 - Math.abs(h)), 30, noche), 32); sol.position.multiplyScalar(lejos); sol.intensity = mez(1.42, .1 + zona * .3, noche); sol.color.copy(solD).lerp(solN, noche);
   hemi.intensity = mez(.62, .07 + zona * .1, noche); contra.intensity = noche * .5; piso.material.opacity = .2 * (1 - noche);
-  const luz = suave((noche - .45) / .5); focos.forEach(q => q.p.intensity = q.i * luz * 1.25); luzMat.emissiveIntensity = luz * 2.2; agua.emissiveIntensity = luz * .3; vidrio.envMapIntensity = mez(1, .12, noche); agua.envMapIntensity = mez(1, .1, noche); vidrio.opacity = mez(.3, .12, noche);
+  const luz = suave((noche - .45) / .5); focos.forEach(q => q.p.intensity = q.i * luz * 1.25); luzMat.emissiveIntensity = luz * 2.2; agua.emissiveIntensity = luz * .3; vidrio.envMapIntensity = REFLEJO * mez(1, .12, noche); agua.envMapIntensity = REFLEJO * mez(1, .1, noche); vidrio.opacity = mez(.3, .12, noche);
   ren.setClearColor(fondo.copy(colD).lerp(colN, suave(noche)));
 
   // Cámara
@@ -334,27 +336,31 @@ function cuadro(ms) {
   // El 3D vive dentro de la pantalla que toca: teléfono, tablero o página completa
   ren.domElement.style.clipPath = `inset(${q[1]}px ${W - q[0] - q[2]}px ${H - q[1] - q[3]}px ${q[0]}px round ${q[4]}px)`;
   fono.style.opacity = Math.max(peso(0), peso(2)); $('anuncio').style.opacity = s < 1 ? 1 : 0; chat.style.opacity = s < 1 ? 0 : 1; $('tablero').style.opacity = peso(3);
-  hola.forEach((m, k) => m.classList.toggle('on', s < .2 && t - inicio > .5 + k * .7)); burb.forEach((m, k) => m.classList.toggle('on', s > 1.8 + k * .035)); cita.classList.toggle('on', s > 1.96 && s < 2.2);
+  hola.forEach((m, k) => m.classList.toggle('on', s < .2)); burb.forEach((m, k) => m.classList.toggle('on', s > 1.8 + k * .035)); cita.classList.toggle('on', s > 1.96 && s < 2.2);
 
   txt.forEach((n, k) => { const o = 1 - lim((Math.abs(s - k) - .2) / .16); n.style.opacity = o; n.classList.toggle('on', o > .5); });
   const osc = Math.abs(s - 1) < .42 || s > 3.85; if (osc !== oscuro) { oscuro = osc; for (const n of [viaje, cab]) { n.style.setProperty('--fg', osc ? '#fff' : '#000'); n.style.setProperty('--bg', osc ? '#000' : '#fff'); } }
   if (r.bottom < 80) { cab.style.setProperty('--fg', '#000'); cab.style.setProperty('--bg', '#fff'); oscuro = null; }
   barrasR.forEach((n, k) => n.style.transform = `scaleX(${lim(s - k + 1)})`);
 }
-// Preparar los materiales de a uno por cuadro, tapados por la imagen previa.
-// Hacerlo todo junto congelaba la página más de un segundo.
-const tandas = new Map();
-S.traverse(o => { if (!o.isMesh) return; const m = [].concat(o.material)[0], k = [m.type, m.flatShading, !!m.envMap, m.transparent, !!o.isInstancedMesh, !!o.instanceColor].join();
-  if (!tandas.has(k)) tandas.set(k, o); });
-const cola = [...tandas.values()];
+// Los shaders se mandan a compilar todos juntos y se espera sin bloquear, tapados por la
+// imagen previa; recién ahí se dibuja. Uno por uno congelaban la página en la primera visita.
 fono.style.opacity = s < .3 ? 1 : 0;
-S.traverse(o => { if (o.isLight) o.layers.enable(1); }); // mismas luces, si no el shader sería otro
-function calentar() {
-  const o = cola.shift();
-  if (!o) { requestAnimationFrame(ms => { cuadro(ms); $('previa').style.opacity = 0; }); return; }
-  const vistos = [], fc = o.frustumCulled; o.frustumCulled = false; for (let p = o; p; p = p.parent) { vistos.push([p, p.visible]); p.visible = true; }
-  o.layers.enable(1); cam.layers.set(1); ren.render(S, cam); cam.layers.set(0); o.layers.disable(1); o.frustumCulled = fc; vistos.forEach(([p, v]) => p.visible = v);
-  setTimeout(calentar, 0);
+hola.forEach(m => m.classList.toggle('on', s < .2));
+ren.compile(S, cam);
+{ // los de las sombras: mismas luces, sin sRGB y por la cara de atrás, como los pide el mapa de sombras
+  const e = new THREE.Scene(), m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.BackSide });
+  for (const l of [hemi, sol, contra, ...focos.map(f => f.p)]) e.add(l.clone());
+  e.add(new THREE.Mesh(cubo, m), new THREE.InstancedMesh(cubo, m, 1));
+  const r = new THREE.WebGLRenderTarget(1, 1); ren.setRenderTarget(r); ren.compile(e, cam); ren.setRenderTarget(null); r.dispose();
 }
-calentar();
+const gl = ren.getContext(), par = gl.getExtension('KHR_parallel_shader_compile'), tope = performance.now() + 6000;
+(function esperar() {
+  if (par && performance.now() < tope && ren.info.programs.some(p => !gl.getProgramParameter(p.program, par.COMPLETION_STATUS_KHR))) setTimeout(esperar, 30);
+  else requestAnimationFrame(ms => {
+    // El 3D toma el relevo en el mismo punto en que va el video
+    const v = $('previa'); inicio = (ms / 1000 - v.currentTime) || .001; antes = ms; cuadro(ms);
+    requestAnimationFrame(ms2 => { inicio = (ms2 / 1000 - v.currentTime) || .001; v.style.opacity = 0; setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); }, 600); });
+  });
+})();
 })();
