@@ -1,0 +1,49 @@
+name: Videos del portafolio
+
+# Los videos de /portafolio/ pesan ~235 MB: viven en el release en borrador
+# "portafolio-videos-v1", no en el repo. En un PR solo se revisa el paquete;
+# al llegar a master se suben a manyobra.cl/portafolio/videos/.
+# Para cambiarlos: release nuevo, y actualizar aquí PAQUETE y SHA256.
+on:
+  pull_request:
+    paths: ['.github/workflows/portafolio-videos.yml']
+  push:
+    branches: [master]
+    paths: ['.github/workflows/portafolio-videos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write # necesario para leer un release en borrador
+
+concurrency: portafolio-videos
+
+env:
+  PAQUETE: portafolio-videos-v1
+  SHA256: 13d7581bd3f1f3f50594d2fbcfd6c52ebab7cde9597201ee699cb9f024d60908
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Bajar y revisar el paquete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download "$PAQUETE" -p portafolio-videos.zip
+          echo "$SHA256  portafolio-videos.zip" | sha256sum -c
+          mkdir videos
+          unzip -q portafolio-videos.zip -d videos
+          test "$(ls videos/*.mp4 | wc -l)" -eq 48
+
+      - name: Subir videos por FTP
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.0
+        with:
+          server: ftp.manyobra.cl
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./videos/
+          server-dir: /portafolio/videos/
+          timeout: 120000
