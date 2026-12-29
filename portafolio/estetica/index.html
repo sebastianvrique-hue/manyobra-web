@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<base href="/portafolio/">
+<title>Videos para centros de estética y salud · Manyobra</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Estética y salud: mira lo que hemos hecho y elige tu rubro.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://manyobra.cl/portafolio/estetica/">
+<meta property="og:title" content="Videos para centros de estética y salud">
+<meta property="og:description" content="Estética y salud: mira lo que hemos hecho y elige tu rubro.">
+<meta property="og:image" content="https://manyobra.cl/portafolio/og/estetica.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:#1c1815;font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-stretch:125%;font-weight:650;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,38px)}
+h3{font-size:24px;font-stretch:115%}h4{font-size:17px;line-height:1.25;margin:12px 0 2px}
+p{margin:0;max-width:60ch}small{font-size:15px;color:#5a5148}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(24px,4vw,44px)}
+header img{width:132px;display:block}
+.top{background:#ecdccb;padding-bottom:clamp(28px,4vw,48px)}
+.top p{margin:14px 0 22px;font-size:18px}
+#rubros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#rubros a{display:flex;align-items:center;gap:14px;min-height:76px;padding:8px 14px 8px 8px;background:#fff;border-radius:14px;color:#1c1815;text-decoration:none;font-size:18px;font-weight:650;line-height:1.2}
+#rubros img{flex:none;width:60px;height:60px;border-radius:9px;object-fit:cover}
+#rubros a:hover{background:#fff7ee}
+#rubros a[aria-current]{background:#1c1815;color:#fff}
+.todos{display:inline-block;margin-top:14px;padding:10px 0;color:#1c1815;font-weight:600;text-underline-offset:4px}
+[hidden]{display:none!important}
+#ver{scroll-margin-top:20px}
+.g{display:grid;gap:28px 24px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px}
+.r{margin-top:clamp(36px,5vw,56px)}.otros{margin-top:clamp(56px,8vw,96px)}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#1c1815;border-radius:14px}
+:is(video,a):focus-visible{outline:3px solid #c2410c;outline-offset:3px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#1c1815;color:#fff;text-decoration:none;font-weight:600}
+.end{background:#c2410c;color:#fff}.end p{margin:14px 0 24px}.end .b{background:#fff;color:#1c1815}
+@media(max-width:700px){#rubros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#rubros a{gap:9px;min-height:60px;padding:6px;font-size:15px}#rubros img{width:44px;height:44px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}p{font-size:16px}}
+</style></head><body>
+<section class="band top"><div class="in">
+<header><img src="logo.png" alt="Manyobra"><a class="b" href="https://wa.me/56956747949">Escríbenos</a></header>
+<h1>¿De qué rubro es tu negocio?</h1>
+<p>Elige el tuyo y mira los videos que hemos hecho para negocios parecidos.</p>
+<nav id="rubros" aria-label="Rubros"></nav>
+<a class="todos" id="todos" href="./">Ver un poco de todo</a>
+</div></section>
+<section class="band"><div class="in">
+<h2 id="ver" tabindex="-1" style="outline:0"></h2>
+<div id="lista"></div></div></section>
+<section class="band end"><div class="in"><h2>Hagamos los videos de tu negocio</h2>
+<p>Cuéntanos qué quieres mostrar. WhatsApp +56 9 5674 7949, contacto@manyobra.cl, Instagram @manyobra.cl</p>
+<a class="b" href="https://wa.me/56956747949">Hablar por WhatsApp</a></div></section>
+<script>{
+const D={"r":[["estetica","Estética y salud","Videos para centros de estética y salud","beauty-soul-hifu",[["beauty-soul-hifu","My Beauty Soul","HIFU 12D"],["beauty-soul-facial","My Beauty Soul","Tratamiento facial"],["beauty-soul-depilacion","My Beauty Soul","Depilación láser"],["beauty-soul-cuatro-laser","My Beauty Soul","Cuatro láser en un equipo"],["beauty-soul-laser","My Beauty Soul","¿El láser duele?"],["manuel-leal","Manuel Leal, quiropráctico","Su testimonio"]]],["comida","Comida y bebida","Videos para negocios de comida y bebida","tia-julia-pan",[["tia-julia-pan","Tía Julia","Pan y empanadas"],["tia-julia-carne","Tía Julia","La carne"],["aguas-pov-perro","Aguas al Sur del Mundo","Tu perro probando el agua"],["aguas-perriton","Aguas al Sur del Mundo","¿Cuánto pagas por tu bidón?"],["aguas-familia","Aguas al Sur del Mundo","Para toda la familia"],["aguas-equipo","Aguas al Sur del Mundo","El equipo"],["aguas-lista","Aguas al Sur del Mundo","La lista del 24"],["aguas-24","Aguas al Sur del Mundo","¿Ya tienes agua?"]]],["construccion","Construcción y obras","Videos para empresas de construcción","landspace-vitacura",[["landspace-vitacura","Landspace","Segundo piso en Vitacura"],["landspace-alvar-aalto","Landspace","Antes y después"],["landspace-buin","Landspace","Casa nueva en Buin"],["landspace-las-condes","Landspace","Las Condes, los detalles"],["jardin-escalera","Construcciones Jardín Oriente","Escalera, antes y después"],["jardin-valle","Construcciones Jardín Oriente","Así quedó esta casa"],["jardin-catalogo","Construcciones Jardín Oriente","Un piso real"],["pedro-techos","Pedro Campos Carpintería","Techos y cobertizos"],["pedro-obras","Pedro Campos Carpintería","Obras menores"],["pavimentos-puente-alto","Pavimentos MYC","Obra en Puente Alto"],["pavimentos-lampa","Pavimentos MYC","Obra en Lampa"],["cj-construccion","CJ Construcción","Ampliaciones y terrazas"],["jn-piscinas","JN Construcción","Piscinas"]]],["tiendas","Tiendas y productos","Videos para tiendas y productos","reptilia-cipres",[["reptilia-cipres","Reptilia Chile","Así se prende la parrilla"],["reptilia-asado","Reptilia Chile","Domingo de asado"],["reptilia-navidad","Reptilia Chile","Navidad"],["suples-unboxing","Suples BioSport","Llegó stock nuevo"],["suples-creatinas","Suples BioSport","Creatinas"],["ideasprint-letreros","IdeasPrint","Letreros volumétricos"],["ideasprint-3d","IdeasPrint","Impresora 3D"],["ideasprint-uv","IdeasPrint","Impresión UV"],["ideasprint-cnc","IdeasPrint","Corte CNC"]]],["turismo","Turismo y propiedades","Videos para turismo y propiedades","peyta-camping",[["peyta-camping","Camping Peyta","Un día de camping"],["peyta-todo","Camping Peyta","Todo lo que hay"],["peyta-arriendo","Peyta Propiedades","Arriendo por día en Iquique"],["peyta-venta","Peyta Propiedades","Departamento en venta"]]],["industria","Industria y servicios","Videos para industria y servicios","sudamericana-solar",[["sudamericana-solar","SSudamericana","Planta solar en Rengo"],["sudamericana-padel","SSudamericana","Luces para pádel"],["sudamericana-polo","SSudamericana","Canchas de noche"],["aridos-planta","Áridos Lomas Blancas","Áridos y maquinaria"],["aridos-rey","Áridos Lomas Blancas","Áridos para tu obra"],["aridos-mapa","Áridos Lomas Blancas","Despacho a tu obra"]]]],"m":["beauty-soul-hifu","tia-julia-pan","landspace-vitacura","reptilia-asado","peyta-camping","ideasprint-letreros","sudamericana-solar","aguas-pov-perro"],"t":[["testimonio-pedro-campos","Pedro Campos","Obras menores"],["testimonio-gonzalo","Gonzalo Osses","Construcción"]],"g":"Videos para negocios como el tuyo"},$=i=>document.getElementById(i);
+const base=new URL(document.baseURI).pathname;
+$('rubros').innerHTML=D.r.map(([k,b,,f])=>`<a href="${k}/" data-k="${k}"><img src="videos/${f}.jpg" alt="">${b}</a>`).join('');
+const card=([f,n,t])=>`<article><video src="videos/${f}.mp4" data-p="videos/${f}.jpg" controls playsinline preload="none" aria-label="${n}, ${t}"></video><h4>${n}</h4><small>${t}</small></article>`;
+const grid=l=>`<div class="g">${l.map(card).join('')}</div>`;
+const grupo=(t,l)=>`<div class="r"><h3>${t}</h3>${grid(l)}</div>`;
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.poster=x.target.dataset.p;io.unobserve(x.target)}}),{rootMargin:'900px'});
+const pinta=k=>{
+  const r=D.r.find(x=>x[0]===k),todo=D.r.flatMap(x=>x[4]);
+  const mios=r?r[4]:D.m.map(f=>todo.find(v=>v[0]===f)),ya=new Set(mios.map(v=>v[0]));
+  document.title=(r?r[2]:D.g)+' · Manyobra';
+  $('ver').textContent=r?r[2]:'Un poco de todo';
+  $('lista').innerHTML=grid(mios)+`<h2 class="otros">${r?'También trabajamos con otros rubros':'Más videos por rubro'}</h2>`
+    +D.r.filter(x=>x!==r).map(x=>grupo(x[1],x[4].filter(v=>!ya.has(v[0])))).join('')+grupo('Lo que dicen los clientes',D.t);
+  document.querySelectorAll('#rubros a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('todos').hidden=!r;
+  document.querySelectorAll('video').forEach(v=>io.observe(v));
+};
+const deRuta=()=>location.pathname.slice(base.length).split('/')[0];
+document.querySelector('.top').addEventListener('click',e=>{
+  const a=e.target.closest('#rubros a,#todos');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();history.pushState(null,'',a.href);pinta(a.dataset.k||'');
+  $('ver').focus({preventScroll:true});
+  $('ver').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+addEventListener('popstate',()=>pinta(deRuta()));
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause()),true);
+pinta('estetica');
+}</script></body></html>
