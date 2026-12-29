@@ -7,6 +7,10 @@ deployment:
     # block actually ran, which the deploy log alone has not made clear.
     - export WPTHEME=/home2/manyobra/public_html/wp-content/themes/manyobra/
     - /bin/mkdir -p $WPTHEME/assets
+    - /bin/cp wordpress-theme/manyobra/portada-anterior.php $WPTHEME
+    - /bin/cp wordpress-theme/manyobra/portada-head.php $WPTHEME
+    - /bin/mkdir -p /home2/manyobra/public_html/obra
+    - /bin/cp -R obra/. /home2/manyobra/public_html/obra/
     - /bin/cp wordpress-theme/manyobra/front-page.php $WPTHEME
     - /bin/cp wordpress-theme/manyobra/header.php $WPTHEME
     - /bin/cp wordpress-theme/manyobra/functions.php $WPTHEME
