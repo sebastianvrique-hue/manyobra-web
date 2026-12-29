@@ -3,6 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- El código ?l= del link (dice qué lead abrió la propuesta) se guarda y se
+       saca de la dirección ANTES de cargar Meta y Google: así no les llega, y
+       si el lead copia la dirección para mandarla a otro, no cuenta como él. -->
+  <script>
+  (function () {
+    try {
+      var u = new URL(location.href), l = (u.searchParams.get('l') || '').toLowerCase();
+      if (/^[0-9a-f]{18}$/.test(l)) { window.manyobraLead = l; try { sessionStorage.setItem('manyobra-lead', l); } catch (e) {} }
+      else { try { window.manyobraLead = sessionStorage.getItem('manyobra-lead') || ''; } catch (e) {} }
+      if (u.searchParams.has('l')) { u.searchParams.delete('l'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+    } catch (e) {}
+  })();
+  </script>
   <!-- Meta Pixel. Los eventos de esta página (ViewContent, Contact y los
        propios: VerPlanes, AbrirCotizador...) se disparan al final del <body>. -->
   <script>
@@ -1602,7 +1615,7 @@
     </div>
     <div class="firma">
       <div><b>Sebastián</b> · Fundador y director, Manyobra<br/>+56 9 5674 7949 · contacto@manyobra.cl · manyobra.cl</div>
-      <div>Manyobra SpA · Imagine Lux SpA · RUT 78.213.349-7<br/>Valores mensuales en pesos chilenos, IVA incluido, válidos por 30 días.</div>
+      <div>Manyobra SpA · Imagine Lux SpA · RUT 78.213.349-7<br/>Valores mensuales en pesos chilenos, IVA incluido, válidos por 30 días.<br/>Si abriste esta propuesta desde el link que te mandamos, vemos que la abriste y qué secciones miraste.</div>
     </div>
   </div>
 </section>
@@ -2099,8 +2112,8 @@
   })();
 
   // ── Quién abrió la propuesta ──
-  // Si el link trae ?l= (código del lead) o el ?para= que mandó el bot, la
-  // página le avisa a la app de Manyobra que se abrió y qué se hizo: rato,
+  // Si el link traía ?l= (código firmado del lead, ver el <head>), la página
+  // le avisa a la app de Manyobra que se abrió y qué se hizo: rato,
   // si llegó a los precios, qué plan miró, PDF, cotizador, WhatsApp. Lo ve
   // Sebastián en el chat de ese lead. Va solo a la app propia, a nadie más.
   // Sus propias visitas no cuentan: abrir una vez manyobra.cl/planes/?yo=1 en
@@ -2112,13 +2125,11 @@
       if (q.get('yo') === '0') localStorage.removeItem('manyobra-yo');
       if (localStorage.getItem('manyobra-yo')) return;
     } catch (e) {}
-    var l = (q.get('l') || '').toLowerCase();
-    if (!/^[0-9a-f]{8}$/.test(l)) l = '';
-    if (!l && !para) return;
-    if (!navigator.sendBeacon) return;
+    var l = window.manyobraLead;
+    if (!l || !navigator.sendBeacon || navigator.webdriver) return;
     var URL_APP = 'https://app.manyobra.cl/api/propuesta/vista';
     var v = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    var d = { v: v, l: l || undefined, para: l ? undefined : para, s: 0, planes: false, vio: [], pdf: false, cot: false, wa: false,
+    var d = { v: v, l: l, s: 0, planes: false, vio: [], pdf: false, cot: false, wa: false,
       d: window.matchMedia('(pointer: coarse)').matches ? 'celular' : 'computador' };
     var visible = 0, desde = document.visibilityState === 'visible' ? Date.now() : 0, abierta = false;
     var segundos = function () { return Math.round((visible + (desde ? Date.now() - desde : 0)) / 1000); };
@@ -2127,10 +2138,15 @@
       d.s = segundos();
       try { navigator.sendBeacon(URL_APP, JSON.stringify(d)); } catch (e) {}
     };
-    // Cuenta como abierta después de 2 s a la vista: así no cuentan las vistas
-    // previas que arma WhatsApp ni un toque por error.
+    // Cuenta como abierta con 2 s a la vista Y un gesto de una persona (tocar,
+    // mover el mouse, la rueda o el teclado): las vistas previas de WhatsApp y los
+    // revisores automáticos de correo cargan la página, pero no hacen eso.
+    var gesto = false;
+    ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
+      window.addEventListener(t, function (e) { if (e.isTrusted) gesto = true; }, { passive: true, capture: true });
+    });
     var abrir = setInterval(function () {
-      if (segundos() >= 2) { clearInterval(abrir); abierta = true; avisar(); }
+      if (gesto && segundos() >= 2) { clearInterval(abrir); abierta = true; avisar(); }
     }, 500);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') desde = Date.now();
