@@ -1,0 +1,6 @@
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+<FilesMatch "\.(mp4|jpg|png|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>
